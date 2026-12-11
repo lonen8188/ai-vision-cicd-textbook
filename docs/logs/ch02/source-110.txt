@@ -1,0 +1,21 @@
+mbc320@ai1060-7:~$ sudo ss -lntup 'sport = :18080'
+[sudo] password for mbc320: 
+Netid              State               Recv-Q              Send-Q                           Local Address:Port                            Peer Address:Port              Process              
+tcp                LISTEN              0                   5                                    127.0.0.1:18080                                0.0.0.0:*                  users:(("python3",pid=942572,fd=3))
+mbc320@ai1060-7:~$ curl --noproxy '*' --connect-timeout 3 http://127.0.0.1:18080
+<h1>Host Network Test</h1>
+<p>ai1060-7 - TCP 18080</p>
+mbc320@ai1060-7:~$ sudo docker exec lab-host wget -Y off -T 5 -O- http://127.0.0.1:18080
+Connecting to 127.0.0.1:18080 (127.0.0.1:18080)
+writing to stdout
+-                    100% |********************************|    55  0:00:00 ETA
+written to stdout
+<h1>Host Network Test</h1>
+<p>ai1060-7 - TCP 18080</p>
+mbc320@ai1060-7:~$ sudo docker exec lab-client wget -Y off -T 5 -O- http://127.0.0.1:18080
+Connecting to 127.0.0.1:18080 (127.0.0.1:18080)
+wget: can't connect to remote host (127.0.0.1): Connection refused
+mbc320@ai1060-7:~$ sudo docker exec lab-none wget -Y off -T 5 -O- http://127.0.0.1:18080
+Connecting to 127.0.0.1:18080 (127.0.0.1:18080)
+wget: can't connect to remote host (127.0.0.1): Connection refused
+mbc320@ai1060-7:~$

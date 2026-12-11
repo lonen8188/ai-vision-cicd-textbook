@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+
+metadata:
+  name: storage-study-pvc
+  namespace: k8s-study
+  labels:
+    app: storage-reader
+    lab: storage-study
+
+spec:
+  storageClassName: local-path
+
+  accessModes:
+    - ReadWriteOnce
+
+  volumeMode: Filesystem
+
+  resources:
+    requests:
+      storage: 1Gi

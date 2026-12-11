@@ -1,0 +1,65 @@
+# ============================================================
+# 파일명: 14-runner-rbac.yaml
+# 목적: GitHub Actions Runner 전용 Kubernetes 배포 권한
+# ============================================================
+
+# Runner가 Kubernetes API에 인증할 때 사용할 서비스 계정
+apiVersion: v1
+kind: ServiceAccount
+
+metadata:
+  name: github-runner
+  namespace: python-fullstack
+
+# 불필요한 Pod 자동 토큰 마운트를 방지한다.
+automountServiceAccountToken: false
+
+---
+
+# 특정 Namespace 내부의 작업 권한을 정의한다.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+
+metadata:
+  name: github-runner-deploy
+  namespace: python-fullstack
+
+rules:
+
+  # Frontend와 Backend Deployment만 변경할 수 있다.
+  # kubectl set image 명령에 필요한 권한이다.
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    resourceNames: ["frontend", "backend"]
+    verbs: ["get", "patch"]
+
+  # 배포 상태와 Rolling Update 진행 상황을 조회한다.
+  - apiGroups: ["apps"]
+    resources: ["deployments", "replicasets"]
+    verbs: ["get", "list", "watch"]
+
+  # Pod 실행 상태를 조회할 수 있다.
+  # Pod 생성 및 삭제 권한은 부여하지 않는다.
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list", "watch"]
+
+---
+
+# ServiceAccount와 Role을 연결한다.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+
+metadata:
+  name: github-runner-deploy
+  namespace: python-fullstack
+
+subjects:
+  - kind: ServiceAccount
+    name: github-runner
+    namespace: python-fullstack
+
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: github-runner-deploy

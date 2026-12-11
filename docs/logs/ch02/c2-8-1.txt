@@ -1,0 +1,55 @@
+mbc320@ai1060-7:~$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp2s0           UP             192.168.0.147/24 fe80::1e1b:dff:fe78:be59/64 
+docker0          UP             172.17.0.1/16 fe80::b873:fff:fe84:bc7e/64 
+veth08b1482@if2  UP             fe80::608b:2bff:feba:5aac/64
+
+mbc320@ai1060-7:~$ sudo ss -lntup 'sport = :8080'
+Netid                State                 Recv-Q                Send-Q                               Local Address:Port                               Peer Address:Port                Process                
+tcp                  LISTEN                0                     4096                                     127.0.0.1:8080                                    0.0.0.0:*                    users:(("docker-proxy",pid=923157,fd=8))
+
+mbc320@ai1060-7:~$ curl -I --connect-timeout 3 http://192.168.0.147:8080
+curl: (7) Failed to connect to 192.168.0.147 port 8080 after 0 ms: Couldn't connect to server
+
+mbc320@ai1060-7:~$ sudo ufw status verbose
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+8000/tcp                   ALLOW IN    Anywhere                  
+9090/tcp                   ALLOW IN    Anywhere                  
+9100/tcp                   ALLOW IN    Anywhere                  
+9835/tcp                   ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+8000/tcp (v6)              ALLOW IN    Anywhere (v6)             
+9090/tcp (v6)              ALLOW IN    Anywhere (v6)             
+9100/tcp (v6)              ALLOW IN    Anywhere (v6)             
+9835/tcp (v6)              ALLOW IN    Anywhere (v6)
+
+mbc320@ai1060-7:~$ sudo iptables -t nat -L -n -v
+Chain PREROUTING (policy ACCEPT 29719 packets, 2363K bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+  184 11040 DOCKER     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ADDRTYPE match dst-type LOCAL
+
+Chain INPUT (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain OUTPUT (policy ACCEPT 134 packets, 9262 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    1    60 DOCKER     0    --  *      *       0.0.0.0/0           !127.0.0.0/8          ADDRTYPE match dst-type LOCAL
+
+Chain POSTROUTING (policy ACCEPT 134 packets, 9262 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 MASQUERADE  0    --  *      !docker0  172.17.0.0/16        0.0.0.0/0           
+
+Chain DOCKER (2 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 DNAT       6    --  !docker0 *       0.0.0.0/0            127.0.0.1            tcp dpt:8080 to:172.17.0.2:80
+
+mbc320@ai1060-7:~$ sudo iptables -L DOCKER-USER -n -v
+Chain DOCKER-USER (1 references)
+ pkts bytes target     prot opt in     out     source               destination

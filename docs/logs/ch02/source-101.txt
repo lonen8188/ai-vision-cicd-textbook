@@ -1,0 +1,78 @@
+mbc320@ai1060-7:~$ sudo docker network inspect host
+[
+    {
+        "Name": "host",
+        "Id": "35ddc17f6766188c73cea94f420a3122191903e88907545bc8cf8a0d907831b5",
+        "Created": "2026-11-25T03:18:51.856236166Z",
+        "Scope": "local",
+        "Driver": "host",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": null
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {},
+        "Containers": {},
+        "Status": {
+            "IPAM": {}
+        }
+    }
+]
+mbc320@ai1060-7:~$ sudo docker network inspect none
+[
+    {
+        "Name": "none",
+        "Id": "64ba092255fad1efed2b61972c92de574f7cefec7e4a50807c48b2b0942d3a57",
+        "Created": "2026-11-25T03:18:51.849380585Z",
+        "Scope": "local",
+        "Driver": "null",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": null
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {},
+        "Containers": {},
+        "Status": {
+            "IPAM": {}
+        }
+    }
+]
+mbc320@ai1060-7:~$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp2s0           UP             192.168.0.147/24 fe80::1e1b:dff:fe78:be59/64 
+docker0          UP             172.17.0.1/16 fe80::b873:fff:fe84:bc7e/64 
+veth921794d@if2  UP             fe80::405f:15ff:fec6:15bd/64 
+br-53a18fd70bef  UP             172.30.10.1/24 fe80::5c00:66ff:fe0a:16c0/64 
+vethe346ec4@if2  UP             fe80::58b0:a1ff:fe96:8955/64 
+vethecef072@if2  UP             fe80::58d4:2fff:fe92:9f7/64 
+br-72a849726ca5  UP             172.30.20.1/24 fe80::fc69:d4ff:fe64:f1ab/64 
+veth0356acf@if2  UP             fe80::78c9:e8ff:febc:7787/64 
+mbc320@ai1060-7:~$ ip route
+default via 192.168.0.1 dev enp2s0 proto static 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 
+172.30.10.0/24 dev br-53a18fd70bef proto kernel scope link src 172.30.10.1 
+172.30.20.0/24 dev br-72a849726ca5 proto kernel scope link src 172.30.20.1 
+192.168.0.0/24 dev enp2s0 proto kernel scope link src 192.168.0.147 
+mbc320@ai1060-7:~$ sudo readlink /proc/1/ns/net
+net:[4026531840]

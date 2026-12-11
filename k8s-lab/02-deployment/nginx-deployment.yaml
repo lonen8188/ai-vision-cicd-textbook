@@ -1,0 +1,71 @@
+# Kubernetes API 그룹 및 버전
+apiVersion: apps/v1
+
+# 리소스 종류
+kind: Deployment
+
+# Deployment 기본 정보
+metadata:
+  name: nginx-deployment
+  namespace: k8s-study
+
+  labels:
+    app: nginx
+    lab: deployment-study
+
+spec:
+
+  # 유지할 Pod 개수
+  replicas: 3
+
+  # 관리할 Pod 선택 조건
+  selector:
+    matchLabels:
+      app: nginx
+      lab: deployment-study
+
+  # Pod 생성 템플릿
+  template:
+
+    metadata:
+      labels:
+        app: nginx
+        lab: deployment-study
+
+    spec:
+
+      # 컨테이너 재시작 정책
+      restartPolicy: Always
+
+      # API 접근 토큰 자동 마운트 제외
+      automountServiceAccountToken: false
+
+      containers:
+
+        - name: nginx
+
+          image: nginx:alpine
+
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "32Mi"
+
+            limits:
+              cpu: "200m"
+              memory: "128Mi"
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+
+            initialDelaySeconds: 2
+            periodSeconds: 5

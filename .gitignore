@@ -1,0 +1,52 @@
+# 환경 변수 및 인증 정보
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+*.key
+*.pem
+*.kubeconfig
+kubeconfig
+token
+
+# Node.js 및 Next.js
+node_modules/
+.next/
+out/
+dist/
+build/
+
+# Python 가상환경 및 캐시
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# 운영 백업 및 압축 파일
+backup/
+backups/
+*.tar
+*.tar.gz
+*.zip
+
+# IDE 설정
+.vscode/
+.idea/
+
+# 운영체제 자동 생성 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# TLS 인증 정보
+tls/
+
+# 운영 로그
+*.log
+
+# 웹교재에 필요한 교육용 로그 유지
+!docs/logs/
+!docs/logs/**

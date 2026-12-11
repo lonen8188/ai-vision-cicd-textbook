@@ -1,0 +1,11 @@
+mbc320@ai1060-7:~$ sudo install -m 0755 -d /etc/apt/keyrings
+
+mbc320@ai1060-7:~$ sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+
+mbc320@ai1060-7:~$ sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+mbc320@ai1060-7:~$ ls -l /etc/apt/keyrings/docker.asc
+-rw-r--r-- 1 root root 3817 Nov 25 03:15 /etc/apt/keyrings/docker.asc
+
+mbc320@ai1060-7:~$ head -n 2 /etc/apt/keyrings/docker.asc
+-----BEGIN PGP PUBLIC KEY BLOCK-----

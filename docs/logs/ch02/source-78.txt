@@ -1,0 +1,77 @@
+mbc320@ai1060-7:~$ sudo docker network ls
+[sudo] password for mbc320: 
+NETWORK ID     NAME      DRIVER    SCOPE
+59ca36cf10c7   bridge    bridge    local
+35ddc17f6766   host      host      local
+64ba092255fa   none      null      local
+mbc320@ai1060-7:~$ sudo docker network inspect bridge
+[
+    {
+        "Name": "bridge",
+        "Id": "59ca36cf10c7a72438067fc0d9160e15d3b40a31b0d6995888fadccf85dc5c25",
+        "Created": "2026-11-25T03:18:51.861298843Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.17.0.0/16",
+                    "Gateway": "172.17.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {
+            "com.docker.network.bridge.default_bridge": "true",
+            "com.docker.network.bridge.enable_icc": "true",
+            "com.docker.network.bridge.enable_ip_masquerade": "true",
+            "com.docker.network.bridge.host_binding_ipv4": "0.0.0.0",
+            "com.docker.network.bridge.name": "docker0",
+            "com.docker.network.driver.mtu": "1500"
+        },
+        "Labels": {},
+        "Containers": {
+            "1e50133a805b6830ffd865509f14f8af97151ce56756073dd0a41bdeab60e8d9": {
+                "Name": "nginx-web",
+                "EndpointID": "23c8855b52b892f8ceaf09e155ca87a922d125ceb4f9b66fcd7e1138db30c92e",
+                "MacAddress": "5a:f8:25:16:96:f7",
+                "IPv4Address": "172.17.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.17.0.0/16": {
+                        "IPsInUse": 4,
+                        "DynamicIPsAvailable": 65532
+                    }
+                }
+            }
+        }
+    }
+]
+mbc320@ai1060-7:~$ sudo docker inspect --format='{{json .NetworkSettings.Networks}}' nginx-web
+{"bridge":{"IPAMConfig":null,"Links":null,"Aliases":null,"DriverOpts":null,"GwPriority":0,"NetworkID":"59ca36cf10c7a72438067fc0d9160e15d3b40a31b0d6995888fadccf85dc5c25","EndpointID":"23c8855b52b892f8ceaf09e155ca87a922d125ceb4f9b66fcd7e1138db30c92e","Gateway":"172.17.0.1","IPAddress":"172.17.0.2","MacAddress":"5a:f8:25:16:96:f7","IPPrefixLen":16,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":null}}
+mbc320@ai1060-7:~$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp2s0           UP             192.168.0.147/24 fe80::1e1b:dff:fe78:be59/64 
+docker0          UP             172.17.0.1/16 fe80::b873:fff:fe84:bc7e/64 
+veth921794d@if2  UP             fe80::405f:15ff:fec6:15bd/64 
+mbc320@ai1060-7:~$ ip route
+default via 192.168.0.1 dev enp2s0 proto static 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 
+192.168.0.0/24 dev enp2s0 proto kernel scope link src 192.168.0.147 
+mbc320@ai1060-7:~$ bridge link
+12: veth921794d@enp2s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master docker0 state forwarding priority 32 cost 2 
+mbc320@ai1060-7:~$

@@ -1,0 +1,53 @@
+apiVersion: v1
+kind: Pod
+
+metadata:
+  name: storage-study-pod
+  namespace: k8s-study
+  labels:
+    app: storage-reader
+    lab: storage-study
+
+spec:
+  restartPolicy: Always
+  automountServiceAccountToken: false
+
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    fsGroup: 10001
+
+  containers:
+    - name: storage-reader
+      image: nginx:alpine
+      imagePullPolicy: IfNotPresent
+
+      command:
+        - /bin/sh
+        - -c
+        - sleep infinity
+
+      volumeMounts:
+        - name: persistent-data
+          mountPath: /data
+
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop:
+            - ALL
+
+      resources:
+        requests:
+          cpu: "10m"
+          memory: "16Mi"
+        limits:
+          cpu: "100m"
+          memory: "64Mi"
+
+  volumes:
+    - name: persistent-data
+      persistentVolumeClaim:
+        claimName: storage-study-pvc

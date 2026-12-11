@@ -1,0 +1,24 @@
+[sudo] password for mbc320: 
+{"05eb76920676a44ed1ca69de542dc4efafc554304ef8c0427984880a9e4b6ec5":{"Name":"lab-client","EndpointID":"eff4013c8a8dfbe3bed213ea5661bc2e5932619663ba9ca46a241048bfebf797","MacAddress":"c2:2e:8d:d9:51:a9","IPv4Address":"172.30.10.3/24","IPv6Address":""},"cddbd5e98ebb8d4a40282ad847f6e4cb3ea63f059a2fd414038471949c885a0e":{"Name":"lab-web","EndpointID":"3baa87234899be289602c22ec403d6a99bb6e9bf26624048663c36f52f4f227a","MacAddress":"ca:0a:b6:be:ff:c7","IPv4Address":"172.30.10.2/24","IPv6Address":""}}
+mbc320@ai1060-7:~$ sudo docker network inspect lab-internal --format='{{json .Containers}}'
+{"5236f9bd5dcbaf7a118457d980c71ce10366b065cd3ba8e75146497b6bb67e69":{"Name":"lab-backend","EndpointID":"b735bf2454bac9f1f06629e8514076f623a66374ca8dcff53242843f2523941e","MacAddress":"56:03:ac:bf:96:84","IPv4Address":"172.30.20.2/24","IPv6Address":""}}
+mbc320@ai1060-7:~$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp2s0           UP             192.168.0.147/24 fe80::1e1b:dff:fe78:be59/64 
+docker0          UP             172.17.0.1/16 fe80::b873:fff:fe84:bc7e/64 
+veth921794d@if2  UP             fe80::405f:15ff:fec6:15bd/64 
+br-53a18fd70bef  UP             172.30.10.1/24 fe80::5c00:66ff:fe0a:16c0/64 
+vethe346ec4@if2  UP             fe80::58b0:a1ff:fe96:8955/64 
+vethecef072@if2  UP             fe80::58d4:2fff:fe92:9f7/64 
+br-72a849726ca5  UP             172.30.20.1/24 fe80::fc69:d4ff:fe64:f1ab/64 
+veth0356acf@if2  UP             fe80::78c9:e8ff:febc:7787/64 
+mbc320@ai1060-7:~$ ip route
+default via 192.168.0.1 dev enp2s0 proto static 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 
+172.30.10.0/24 dev br-53a18fd70bef proto kernel scope link src 172.30.10.1 
+172.30.20.0/24 dev br-72a849726ca5 proto kernel scope link src 172.30.20.1 
+192.168.0.0/24 dev enp2s0 proto kernel scope link src 192.168.0.147 
+mbc320@ai1060-7:~$ sudo docker network rm lab-network
+Error response from daemon: error while removing network: network lab-network has active endpoints (name:"lab-web" id:"3baa87234899", name:"lab-client" id:"eff4013c8a8d")
+exit status 1
+mbc320@ai1060-7:~$

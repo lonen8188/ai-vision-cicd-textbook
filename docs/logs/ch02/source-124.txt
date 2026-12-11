@@ -1,0 +1,18 @@
+mbc320@ai1060-7:~$ sudo docker inspect --format='{{.Name}} StopSignal={{.Config.StopSignal}}' lab-web lab-client lab-backend
+/lab-web StopSignal=SIGQUIT
+/lab-client StopSignal=
+/lab-backend StopSignal=SIGQUIT
+mbc320@ai1060-7:~$ sudo docker stop lab-web lab-client lab-backend
+lab-web
+lab-client
+lab-backend
+mbc320@ai1060-7:~$ sudo docker ps
+CONTAINER ID   IMAGE          COMMAND                  CREATED       STATUS       PORTS                        NAMES
+1e50133a805b   nginx:alpine   "/docker-entrypoint.…"   2 hours ago   Up 2 hours   192.168.0.147:8080->80/tcp   nginx-web
+mbc320@ai1060-7:~$ sudo docker ps -a
+CONTAINER ID   IMAGE           COMMAND                  CREATED          STATUS                       PORTS                        NAMES
+5236f9bd5dcb   nginx:alpine    "/docker-entrypoint.…"   47 minutes ago   Exited (0) 14 seconds ago                                 lab-backend
+05eb76920676   alpine:latest   "sleep infinity"         2 hours ago      Exited (137) 4 seconds ago                                lab-client
+cddbd5e98ebb   nginx:alpine    "/docker-entrypoint.…"   2 hours ago      Exited (0) 14 seconds ago                                 lab-web
+1e50133a805b   nginx:alpine    "/docker-entrypoint.…"   2 hours ago      Up 2 hours                   192.168.0.147:8080->80/tcp   nginx-web
+mbc320@ai1060-7:~$

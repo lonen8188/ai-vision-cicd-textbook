@@ -1,0 +1,13 @@
+mbc320@ai1060-7:~$ sudo docker rm lab-web lab-client lab-backend
+lab-web
+lab-client
+lab-backend
+mbc320@ai1060-7:~$ sudo docker ps -a
+CONTAINER ID   IMAGE          COMMAND                  CREATED       STATUS       PORTS                        NAMES
+1e50133a805b   nginx:alpine   "/docker-entrypoint.…"   2 hours ago   Up 2 hours   192.168.0.147:8080->80/tcp   nginx-web
+mbc320@ai1060-7:~$ sudo docker images
+                                                                                                                                                                          i Info →   U  In Use
+IMAGE           ID             DISK USAGE   CONTENT SIZE   EXTRA
+alpine:latest   f59abe656b69         13MB         3.94MB        
+nginx:alpine    b50897d5c7b1        103MB         29.7MB    U   
+mbc320@ai1060-7:~$

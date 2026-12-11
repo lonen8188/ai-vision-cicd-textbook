@@ -1,0 +1,7 @@
+mbc320@ai1060-7:~$ sudo docker exec lab-client nslookup lab-backend
+Server:         127.0.0.11
+Address:        127.0.0.11:53
+
+** server can't find lab-backend: SERVFAIL
+
+** server can't find lab-backend: SERVFAIL

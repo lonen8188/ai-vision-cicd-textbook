@@ -1,0 +1,30 @@
+mbc320@ai1060-7:~$ sudo docker pull nginx:alpine
+alpine: Pulling from library/nginx
+881fc932939e: Pull complete 
+e5f8fe67c1e1: Pull complete 
+272cbe758287: Pull complete 
+fbbe454312b9: Pull complete 
+96001c9779a1: Pull complete 
+85b05bfd25bc: Pull complete 
+e9820988621b: Pull complete 
+3623869d224d: Pull complete 
+d970fb760bb2: Download complete 
+3872ed807ade: Download complete 
+Digest: sha256:b50897d5c7b1aa08067c3d90c5e8b3e47ec4e3c91c91446f67820228f7b41e34
+Status: Downloaded newer image for nginx:alpine
+docker.io/library/nginx:alpine
+
+mbc320@ai1060-7:~$ sudo docker images
+                                                                                                                                                                                           i Info →   U  In Use
+IMAGE          ID             DISK USAGE   CONTENT SIZE   EXTRA
+nginx:alpine   b50897d5c7b1        103MB         29.7MB
+
+mbc320@ai1060-7:~$ sudo docker run -d --name nginx-web -p 127.0.0.1:8080:80 nginx:alpine
+7287cd2456d89a7c7b51eff38c5d66fe0d13952d4a7d7399f0aeb278e3d59b0c
+
+mbc320@ai1060-7:~$ sudo docker ps
+CONTAINER ID   IMAGE          COMMAND                  CREATED         STATUS         PORTS                    NAMES
+7287cd2456d8   nginx:alpine   "/docker-entrypoint.…"   9 seconds ago   Up 8 seconds   127.0.0.1:8080->80/tcp   nginx-web
+
+mbc320@ai1060-7:~$ sudo docker port nginx-web
+80/tcp -> 127.0.0.1:8080

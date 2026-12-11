@@ -1,0 +1,228 @@
+mbc320@ai1060-7:~$ sudo docker pull alpine:latest
+latest: Pulling from library/alpine
+881fc932939e: Already exists 
+86ff264fe568: Download complete 
+c35a7d82b8fa: Download complete 
+Digest: sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+Status: Downloaded newer image for alpine:latest
+docker.io/library/alpine:latest
+
+mbc320@ai1060-7:~$ sudo docker run -d --name lab-client --network lab-network alpine:latest sleep infinity
+05eb76920676a44ed1ca69de542dc4efafc554304ef8c0427984880a9e4b6ec5
+
+mbc320@ai1060-7:~$ sudo docker ps
+CONTAINER ID   IMAGE           COMMAND                  CREATED          STATUS          PORTS                        NAMES
+05eb76920676   alpine:latest   "sleep infinity"         14 seconds ago   Up 13 seconds                                lab-client
+cddbd5e98ebb   nginx:alpine    "/docker-entrypoint.…"   32 seconds ago   Up 31 seconds   80/tcp                       lab-web
+1e50133a805b   nginx:alpine    "/docker-entrypoint.…"   31 minutes ago   Up 31 minutes   192.168.0.147:8080->80/tcp   nginx-web
+
+mbc320@ai1060-7:~$ sudo docker network inspect lab-network
+[
+    {
+        "Name": "lab-network",
+        "Id": "53a18fd70bef3be2fc6d88386974fcac1137d7ca80a829baf94eb24604098c92",
+        "Created": "2026-11-25T04:41:21.496861289Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "172.30.10.0/24",
+                    "Gateway": "172.30.10.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {},
+        "Containers": {
+            "05eb76920676a44ed1ca69de542dc4efafc554304ef8c0427984880a9e4b6ec5": {
+                "Name": "lab-client",
+                "EndpointID": "eff4013c8a8dfbe3bed213ea5661bc2e5932619663ba9ca46a241048bfebf797",
+                "MacAddress": "c2:2e:8d:d9:51:a9",
+                "IPv4Address": "172.30.10.3/24",
+                "IPv6Address": ""
+            },
+            "cddbd5e98ebb8d4a40282ad847f6e4cb3ea63f059a2fd414038471949c885a0e": {
+                "Name": "lab-web",
+                "EndpointID": "3baa87234899be289602c22ec403d6a99bb6e9bf26624048663c36f52f4f227a",
+                "MacAddress": "ca:0a:b6:be:ff:c7",
+                "IPv4Address": "172.30.10.2/24",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.30.10.0/24": {
+                        "IPsInUse": 5,
+                        "DynamicIPsAvailable": 251
+                    }
+                }
+            }
+        }
+    }
+]
+
+mbc320@ai1060-7:~$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp2s0           UP             192.168.0.147/24 fe80::1e1b:dff:fe78:be59/64 
+docker0          UP             172.17.0.1/16 fe80::b873:fff:fe84:bc7e/64 
+veth921794d@if2  UP             fe80::405f:15ff:fec6:15bd/64 
+br-53a18fd70bef  UP             172.30.10.1/24 fe80::5c00:66ff:fe0a:16c0/64 
+vethe346ec4@if2  UP             fe80::58b0:a1ff:fe96:8955/64 
+vethecef072@if2  UP             fe80::58d4:2fff:fe92:9f7/64
+
+mbc320@ai1060-7:~$ ip route
+default via 192.168.0.1 dev enp2s0 proto static 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 
+172.30.10.0/24 dev br-53a18fd70bef proto kernel scope link src 172.30.10.1 
+192.168.0.0/24 dev enp2s0 proto kernel scope link src 192.168.0.147
+
+mbc320@ai1060-7:~$ bridge link
+12: veth921794d@enp2s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master docker0 state forwarding priority 32 cost 2 
+14: vethe346ec4@enp2s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-53a18fd70bef state forwarding priority 32 cost 2 
+15: vethecef072@enp2s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-53a18fd70bef state forwarding priority 32 cost 2
+
+mbc320@ai1060-7:~$ sudo docker inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' lab-web
+172.30.10.2
+
+mbc320@ai1060-7:~$ sudo docker inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' lab-client
+172.30.10.3
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client ping -c 4 172.30.10.2
+PING 172.30.10.2 (172.30.10.2): 56 data bytes
+64 bytes from 172.30.10.2: seq=0 ttl=64 time=0.077 ms
+64 bytes from 172.30.10.2: seq=1 ttl=64 time=0.066 ms
+64 bytes from 172.30.10.2: seq=2 ttl=64 time=0.134 ms
+64 bytes from 172.30.10.2: seq=3 ttl=64 time=0.066 ms
+
+--- 172.30.10.2 ping statistics ---
+4 packets transmitted, 4 packets received, 0% packet loss
+round-trip min/avg/max = 0.066/0.085/0.134 ms
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client wget -qO- http://172.30.10.2:80
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+<style>
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<h1>Welcome to nginx!</h1>
+<p>If you see this page, nginx is successfully installed and working.
+Further configuration is required for the web server, reverse proxy, 
+API gateway, load balancer, content cache, or other features.</p>
+
+<p>For online documentation and support please refer to
+<a href="https://nginx.org/">nginx.org</a>.<br/>
+To engage with the community please visit
+<a href="https://community.nginx.org/">community.nginx.org</a>.<br/>
+For enterprise grade support, professional services, additional 
+security features and capabilities please refer to
+<a href="https://f5.com/nginx">f5.com/nginx</a>.</p>
+
+<p><em>Thank you for using nginx.</em></p>
+</body>
+</html>
+
+mbc320@ai1060-7:~$ sudo docker port lab-web
+
+mbc320@ai1060-7:~$ sudo docker port nginx-web
+80/tcp -> 192.168.0.147:8080
+
+mbc320@ai1060-7:~$ cat /etc/resolv.conf
+# This is /run/systemd/resolve/stub-resolv.conf managed by man:systemd-resolved(8).
+# Do not edit.
+#
+# This file might be symlinked as /etc/resolv.conf. If you're looking at
+# /etc/resolv.conf and seeing this text, you have followed the symlink.
+#
+# This is a dynamic resolv.conf file for connecting local clients to the
+# internal DNS stub resolver of systemd-resolved. This file lists all
+# configured search domains.
+#
+# Run "resolvectl status" to see details about the uplink DNS servers
+# currently in use.
+#
+# Third party programs should typically not access this file directly, but only
+# through the symlink at /etc/resolv.conf. To manage man:resolv.conf(5) in a
+# different way, replace this symlink by a static file or a different symlink.
+#
+# See man:systemd-resolved.service(8) for details about the supported modes of
+# operation for /etc/resolv.conf.
+
+nameserver 127.0.0.53
+options edns0 trust-ad
+search .
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client nslookup lab-web
+Server:         127.0.0.11
+Address:        127.0.0.11:53
+
+Non-authoritative answer:
+
+Non-authoritative answer:
+Name:   lab-web
+Address: 172.30.10.2
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client ping -c 4 lab-web
+PING lab-web (172.30.10.2): 56 data bytes
+64 bytes from 172.30.10.2: seq=0 ttl=64 time=0.044 ms
+64 bytes from 172.30.10.2: seq=1 ttl=64 time=0.149 ms
+64 bytes from 172.30.10.2: seq=2 ttl=64 time=0.152 ms
+64 bytes from 172.30.10.2: seq=3 ttl=64 time=0.061 ms
+
+--- lab-web ping statistics ---
+4 packets transmitted, 4 packets received, 0% packet loss
+round-trip min/avg/max = 0.044/0.101/0.152 ms
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client wget -qO- http://lab-web:80
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+<style>
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<h1>Welcome to nginx!</h1>
+<p>If you see this page, nginx is successfully installed and working.
+Further configuration is required for the web server, reverse proxy, 
+API gateway, load balancer, content cache, or other features.</p>
+
+<p>For online documentation and support please refer to
+<a href="https://nginx.org/">nginx.org</a>.<br/>
+To engage with the community please visit
+<a href="https://community.nginx.org/">community.nginx.org</a>.<br/>
+For enterprise grade support, professional services, additional 
+security features and capabilities please refer to
+<a href="https://f5.com/nginx">f5.com/nginx</a>.</p>
+
+<p><em>Thank you for using nginx.</em></p>
+</body>
+</html>
+
+mbc320@ai1060-7:~$ sudo docker logs --tail 5 lab-web
+2026/11/25 04:43:15 [notice] 1#1: start worker process 31
+2026/11/25 04:43:15 [notice] 1#1: start worker process 32
+2026/11/25 04:43:15 [notice] 1#1: start worker process 33
+172.30.10.3 - - [25/Nov/2026:04:44:39 +0000] "GET / HTTP/1.1" 200 896 "-" "Wget" "-"
+172.30.10.3 - - [25/Nov

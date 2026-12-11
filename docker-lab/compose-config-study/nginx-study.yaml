@@ -1,0 +1,24 @@
+name: nginx-config-study
+
+services:
+  web:
+    image: nginx:alpine
+
+    ports:
+      - "127.0.0.1:3000:80"
+
+    volumes:
+      - "./html:/usr/share/nginx/html:ro"
+
+    networks:
+      - frontend
+
+    restart: unless-stopped
+
+    labels:
+      lab.project: "nginx-config-study"
+      lab.purpose: "compose-yaml-study"
+
+networks:
+  frontend:
+    driver: bridge

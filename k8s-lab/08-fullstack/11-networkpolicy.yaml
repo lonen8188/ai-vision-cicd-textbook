@@ -1,0 +1,81 @@
+# ==================================================
+# Backend 네트워크 접근 제어 정책
+# ==================================================
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+
+metadata:
+  name: backend-network-policy
+  namespace: python-fullstack
+
+  labels:
+    app: python-fullstack
+    component: backend
+
+spec:
+  # 보호할 Backend Pod 선택
+  # Pod IP가 변경되어도 레이블을 기준으로 적용
+  podSelector:
+    matchLabels:
+      app: python-fullstack
+      component: backend
+
+  # Ingress(수신 트래픽)에 대한 접근 제어
+  # Egress(송신 트래픽)는 이번 정책에서 제한하지 않음
+  policyTypes:
+    - Ingress
+
+  ingress:
+    # 동일 Namespace의 Frontend Pod만 접근 허용
+    - from:
+        - podSelector:
+            matchLabels:
+              app: python-fullstack
+              component: frontend
+
+      # Flask Backend 포트만 허용
+      ports:
+        - protocol: TCP
+          port: 5000
+
+---
+# ==================================================
+# MariaDB 네트워크 접근 제어 정책
+# ==================================================
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+
+metadata:
+  name: mariadb-network-policy
+  namespace: python-fullstack
+
+  labels:
+    app: python-fullstack
+    component: database
+
+spec:
+  # 보호할 MariaDB Pod 선택
+  podSelector:
+    matchLabels:
+      app: python-fullstack
+      component: database
+
+  # MariaDB로 들어오는 네트워크 요청 제한
+  policyTypes:
+    - Ingress
+
+  ingress:
+    # 동일 Namespace의 Backend Pod만 접근 허용
+    # Frontend 및 다른 일반 Pod의 직접 접근 차단
+    - from:
+        - podSelector:
+            matchLabels:
+              app: python-fullstack
+              component: backend
+
+      # MariaDB 데이터베이스 포트만 허용
+      ports:
+        - protocol: TCP
+          port: 3306

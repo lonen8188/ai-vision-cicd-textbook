@@ -1,0 +1,44 @@
+# Service(서비스) 리소스에서 사용하는 API 버전
+apiVersion: v1
+
+# Pod에 안정적인 네트워크 접속 주소를 제공
+kind: Service
+
+metadata:
+  # Backend에서 DB_HOST=db로 접속하므로
+  # 기존 프로젝트와 동일한 이름 사용
+  name: db
+
+  # MariaDB Pod와 동일한 네임스페이스
+  namespace: python-fullstack
+
+  # 프로젝트 및 구성 요소 식별용 레이블
+  labels:
+    app: python-fullstack
+    component: database
+
+spec:
+  # ClusterIP(클러스터 내부 IP) 방식
+  # Kubernetes 내부에서 DB에 접속하도록 구성
+  # 외부에 MariaDB 포트를 직접 공개하지 않음
+  type: ClusterIP
+
+  # Service가 요청을 전달할 Pod 선택 조건
+  # MariaDB Deployment의 Pod 레이블과
+  # 정확하게 일치해야 함
+  selector:
+    app: python-fullstack
+    component: database
+
+  ports:
+    # MariaDB 통신 포트 식별 이름
+    - name: mysql
+
+      # MariaDB에서 사용하는 통신 프로토콜
+      protocol: TCP
+
+      # Backend가 Service에 접속할 포트
+      port: 3306
+
+      # 실제 MariaDB Pod에 요청을 전달할 포트
+      targetPort: 3306

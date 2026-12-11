@@ -1,0 +1,14 @@
+mbc320@ai1060-7:~$ sudo docker exec lab-client ping -c 3 -W 2 1.1.1.1
+PING 1.1.1.1 (1.1.1.1): 56 data bytes
+64 bytes from 1.1.1.1: seq=0 ttl=55 time=3.749 ms
+64 bytes from 1.1.1.1: seq=1 ttl=55 time=3.767 ms
+64 bytes from 1.1.1.1: seq=2 ttl=55 time=3.681 ms
+
+--- 1.1.1.1 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 3.681/3.732/3.767 ms
+mbc320@ai1060-7:~$ sudo docker exec lab-backend ping -c 3 -W 2 1.1.1.1
+PING 1.1.1.1 (1.1.1.1): 56 data bytes
+ping: sendto: Network unreachable
+mbc320@ai1060-7:~$ sudo docker exec lab-backend ip route
+172.30.20.0/24 dev eth0 scope link  src 172.30.20.2

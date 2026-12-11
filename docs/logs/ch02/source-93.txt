@@ -1,0 +1,55 @@
+mbc320@ai1060-7:~$ sudo docker exec lab-client nslookup lab-web
+Server:         127.0.0.11
+Address:        127.0.0.11:53
+
+Non-authoritative answer:
+
+Non-authoritative answer:
+Name:   lab-web
+Address: 172.30.10.2
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client nslookup lab-backend
+Server:         127.0.0.11
+Address:        127.0.0.11:53
+
+** server can't find lab-backend: SERVFAIL
+
+** server can't find lab-backend: SERVFAIL
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client nslookup lab-web
+Server:         127.0.0.11
+Address:        127.0.0.11:53
+
+Non-authoritative answer:
+Name:   lab-web
+Address: 172.30.10.2
+
+Non-authoritative answer:
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client nslookup lab-backend
+Server:         127.0.0.11
+Address:        127.0.0.11:53
+
+** server can't find lab-backend: SERVFAIL
+
+** server can't find lab-backend: SERVFAIL
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client nslookup github.com
+Server:         127.0.0.11
+Address:        127.0.0.11:53
+
+Non-authoritative answer:
+
+Non-authoritative answer:
+Name:   github.com
+Address: 20.200.245.247
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client ping -c 3 -W 2 172.30.20.2
+PING 172.30.20.2 (172.30.20.2): 56 data bytes
+
+--- 172.30.20.2 ping statistics ---
+3 packets transmitted, 0 packets received, 100% packet loss
+mbc320@ai1060-7:~$ sudo docker exec lab-client wget -T 5 -O- http://172.30.20.2:80
+Connecting to 172.30.20.2:80 (172.30.20.2:80)
+wget: download timed out
+mbc320@ai1060-7:~$

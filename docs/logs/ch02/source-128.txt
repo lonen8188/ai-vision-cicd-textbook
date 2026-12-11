@@ -1,0 +1,38 @@
+mbc320@ai1060-7:~$ sudo docker images
+                                                                                                                                                                          i Info →   U  In Use
+IMAGE           ID             DISK USAGE   CONTENT SIZE   EXTRA
+alpine:latest   f59abe656b69         13MB         3.94MB        
+nginx:alpine    b50897d5c7b1        103MB         29.7MB    U   
+mbc320@ai1060-7:~$ sudo docker network ls
+NETWORK ID     NAME           DRIVER    SCOPE
+59ca36cf10c7   bridge         bridge    local
+35ddc17f6766   host           host      local
+72a849726ca5   lab-internal   bridge    local
+53a18fd70bef   lab-network    bridge    local
+64ba092255fa   none           null      local
+mbc320@ai1060-7:~$ sudo docker network inspect lab-network --format='{{json .Containers}}'
+{}
+mbc320@ai1060-7:~$ sudo docker network inspect lab-internal --format='{{json .Containers}}'
+{}
+mbc320@ai1060-7:~$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp2s0           UP             192.168.0.147/24 fe80::1e1b:dff:fe78:be59/64 
+docker0          UP             172.17.0.1/16 fe80::b873:fff:fe84:bc7e/64 
+veth921794d@if2  UP             fe80::405f:15ff:fec6:15bd/64 
+br-53a18fd70bef  DOWN           172.30.10.1/24 fe80::5c00:66ff:fe0a:16c0/64 
+br-72a849726ca5  DOWN           172.30.20.1/24 fe80::fc69:d4ff:fe64:f1ab/64 
+mbc320@ai1060-7:~$ ip route
+default via 192.168.0.1 dev enp2s0 proto static 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 
+172.30.10.0/24 dev br-53a18fd70bef proto kernel scope link src 172.30.10.1 linkdown 
+172.30.20.0/24 dev br-72a849726ca5 proto kernel scope link src 172.30.20.1 linkdown 
+192.168.0.0/24 dev enp2s0 proto kernel scope link src 192.168.0.147 
+mbc320@ai1060-7:~$ sudo docker network rm lab-network lab-internal
+lab-network
+lab-internal
+mbc320@ai1060-7:~$ sudo docker network ls
+NETWORK ID     NAME      DRIVER    SCOPE
+59ca36cf10c7   bridge    bridge    local
+35ddc17f6766   host      host      local
+64ba092255fa   none      null      local
+mbc320@ai1060-7:~$

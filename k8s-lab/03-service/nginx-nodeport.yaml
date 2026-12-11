@@ -1,0 +1,35 @@
+# Kubernetes API 버전
+apiVersion: v1
+
+# 리소스 종류
+kind: Service
+
+# Service 기본 정보
+metadata:
+  name: nginx-nodeport
+  namespace: k8s-study
+
+  labels:
+    app: nginx
+    lab: deployment-study
+
+spec:
+
+  # 노드 포트를 통한 외부 접근
+  type: NodePort
+
+  # 연결할 Pod 선택 조건
+  selector:
+    app: nginx
+    lab: deployment-study
+
+  # 외부 트래픽 전달 정책
+  externalTrafficPolicy: Cluster
+
+  # 포트 연결 설정
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: http
+      nodePort: 30080

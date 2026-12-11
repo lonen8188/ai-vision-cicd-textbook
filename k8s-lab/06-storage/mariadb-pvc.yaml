@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+
+metadata:
+  name: mariadb-data
+  namespace: python-fullstack
+  labels:
+    app: python-fullstack
+    component: database
+
+spec:
+  storageClassName: local-path-retain
+
+  accessModes:
+    - ReadWriteOnce
+
+  volumeMode: Filesystem
+
+  resources:
+    requests:
+      storage: 5Gi

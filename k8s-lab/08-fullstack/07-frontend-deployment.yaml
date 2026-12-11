@@ -1,0 +1,184 @@
+# Deployment 리소스 API 버전
+apiVersion: apps/v1
+
+# Frontend Pod 생성 및 복제본 관리
+kind: Deployment
+
+metadata:
+  name: frontend
+  namespace: python-fullstack
+
+  labels:
+    app: python-fullstack
+    component: frontend
+
+spec:
+  # 최초 Frontend Pod 1개 실행
+  # 이후 Scale 및 HPA 실습에서 확장
+  replicas: 1
+
+  # 새로운 이미지 배포 시 점진적으로 교체
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+
+  # Deployment가 관리할 Pod 선택 조건
+  selector:
+    matchLabels:
+      app: python-fullstack
+      component: frontend
+
+  template:
+    metadata:
+      # 이후 Frontend Service에서 사용할 레이블
+      labels:
+        app: python-fullstack
+        component: frontend
+
+    spec:
+      # 불필요한 Kubernetes API 인증 토큰 차단
+      automountServiceAccountToken: false
+
+      # 정상적인 프로세스 종료 대기 시간
+      terminationGracePeriodSeconds: 30
+
+      # GHCR Private Registry 인증 정보
+      imagePullSecrets:
+        - name: ghcr-secret
+
+      # Pod 전체 보안 설정
+      securityContext:
+
+        # root 사용자 실행 금지
+        runAsNonRoot: true
+
+        # 기존 Next.js 이미지의 사용자 및 그룹
+        runAsUser: 10001
+        runAsGroup: 10001
+
+        # 임시 볼륨 접근 그룹 지정
+        fsGroup: 10001
+
+        # 기본 시스템 호출 보안 정책 적용
+        seccompProfile:
+          type: RuntimeDefault
+
+      containers:
+        - name: frontend
+
+          # GitHub Actions에서 빌드한 이미지
+          image: ghcr.io/lonen8188/python-fullstack-frontend:ci-11-1
+
+          # 컨테이너 시작 시 레지스트리에서
+          # 이미지 참조 확인
+          imagePullPolicy: Always
+
+          ports:
+            - name: http
+              containerPort: 3000
+              protocol: TCP
+
+          # Next.js 실행 환경 설정
+          env:
+
+            # 운영 환경으로 실행
+            - name: NODE_ENV
+              value: "production"
+
+            # Next.js 사용 통계 전송 비활성화
+            - name: NEXT_TELEMETRY_DISABLED
+              value: "1"
+
+            # 모든 컨테이너 네트워크 인터페이스에서
+            # HTTP 요청 수신
+            - name: HOSTNAME
+              value: "0.0.0.0"
+
+            # Next.js HTTP 수신 포트
+            - name: PORT
+              value: "3000"
+
+          volumeMounts:
+
+            # Next.js 캐시 저장 공간
+            # 읽기 전용 루트 파일시스템에서도
+            # 캐시 파일을 생성할 수 있도록 구성
+            - name: frontend-cache
+              mountPath: /app/.next/cache
+
+            # Node.js 임시 파일 저장 공간
+            - name: temporary-data
+              mountPath: /tmp
+
+          # 컨테이너 단위 보안 설정
+          securityContext:
+
+            # 실행 중 권한 상승 방지
+            allowPrivilegeEscalation: false
+
+            # 루트 파일시스템 변경 방지
+            readOnlyRootFilesystem: true
+
+            # 불필요한 Linux 커널 권한 제거
+            capabilities:
+              drop:
+                - ALL
+
+          # Startup Probe(시작 상태 검사)
+          # Next.js 서버 초기 실행 확인
+          startupProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 30
+
+          # Readiness Probe(준비 상태 검사)
+          # HTTP 요청 처리 가능 여부 확인
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
+
+          # Liveness Probe(생존 상태 검사)
+          # 반복적으로 실패하면 컨테이너 재시작
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+
+          # CPU 및 메모리 자원 관리
+          resources:
+
+            # Scheduler가 배치 시 고려할 자원량
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+
+            # 컨테이너 최대 자원 사용 한도
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+
+      volumes:
+
+        # Next.js 캐시 전용 임시 볼륨
+        # Pod 삭제 시 캐시 데이터도 제거
+        - name: frontend-cache
+          emptyDir:
+            sizeLimit: 256Mi
+
+        # Node.js 임시 파일 전용 볼륨
+        # Pod 삭제 시 임시 데이터도 제거
+        - name: temporary-data
+          emptyDir:
+            sizeLimit: 128Mi

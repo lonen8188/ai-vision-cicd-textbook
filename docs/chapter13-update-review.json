@@ -1,0 +1,9 @@
+{
+  "chapter01_12_main_preserved": 92,
+  "new_steps": {
+    "13-2": 6,
+    "13-3": 9
+  },
+  "last_figure": 3238,
+  "limitations": "실제 출력 발췌 및 비밀 마스킹; 브라우저 동작 테스트 미실시; 기존 리뷰 파일은 원본 보존"
+}

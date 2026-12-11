@@ -1,0 +1,188 @@
+mbc320@ai1060-7:~$ sudo docker exec lab-client ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: eth0@if15: <BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN> mtu 1500 qdisc noqueue state UP 
+    link/ether c2:2e:8d:d9:51:a9 brd ff:ff:ff:ff:ff:ff
+    inet 172.30.10.3/24 brd 172.30.10.255 scope global eth0
+       valid_lft forever preferred_lft forever
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client ip route
+default via 172.30.10.1 dev eth0 
+172.30.10.0/24 dev eth0 scope link  src 172.30.10.3
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client ping -c 3 -W 2 172.17.0.2
+PING 172.17.0.2 (172.17.0.2): 56 data bytes
+
+--- 172.17.0.2 ping statistics ---
+3 packets transmitted, 0 packets received, 100% packet loss
+
+mbc320@ai1060-7:~$ sudo docker network connect bridge lab-client
+
+mbc320@ai1060-7:~$ sudo docker inspect --format='{{json .NetworkSettings.Networks}}' lab-client
+{"bridge":{"IPAMConfig":{},"Links":null,"Aliases":[],"DriverOpts":{},"GwPriority":0,"NetworkID":"59ca36cf10c7a72438067fc0d9160e15d3b40a31b0d6995888fadccf85dc5c25","EndpointID":"716de061c77c62ec3bce84115f38828dbeb111deff8f05833bcfad5af88322a5","Gateway":"172.17.0.1","IPAddress":"172.17.0.3","MacAddress":"6e:89:c0:db:5c:85","IPPrefixLen":16,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":null},"lab-network":{"IPAMConfig":null,"Links":null,"Aliases":null,"DriverOpts":null,"GwPriority":0,"NetworkID":"53a18fd70bef3be2fc6d88386974fcac1137d7ca80a829baf94eb24604098c92","EndpointID":"eff4013c8a8dfbe3bed213ea5661bc2e5932619663ba9ca46a241048bfebf797","Gateway":"172.30.10.1","IPAddress":"172.30.10.3","MacAddress":"c2:2e:8d:d9:51:a9","IPPrefixLen":24,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["lab-client","05eb76920676"]}}
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: eth0@if15: <BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN> mtu 1500 qdisc noqueue state UP 
+    link/ether c2:2e:8d:d9:51:a9 brd ff:ff:ff:ff:ff:ff
+    inet 172.30.10.3/24 brd 172.30.10.255 scope global eth0
+       valid_lft forever preferred_lft forever
+3: eth1@if16: <BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN> mtu 1500 qdisc noqueue state UP 
+    link/ether 6e:89:c0:db:5c:85 brd ff:ff:ff:ff:ff:ff
+    inet 172.17.0.3/16 brd 172.17.255.255 scope global eth1
+       valid_lft forever preferred_lft forever
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client ip route
+default via 172.17.0.1 dev eth1 
+172.17.0.0/16 dev eth1 scope link  src 172.17.0.3 
+172.30.10.0/24 dev eth0 scope link  src 172.30.10.3
+
+mbc320@ai1060-7:~$ bridge link
+12: veth921794d@enp2s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master docker0 state forwarding priority 32 cost 2 
+14: vethe346ec4@enp2s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-53a18fd70bef state forwarding priority 32 cost 2 
+15: vethecef072@enp2s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-53a18fd70bef state forwarding priority 32 cost 2 
+16: veth0042d74@docker0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master docker0 state forwarding priority 32 cost 2
+
+mbc320@ai1060-7:~$ sudo docker ps
+CONTAINER ID   IMAGE           COMMAND                  CREATED             STATUS             PORTS                        NAMES
+05eb76920676   alpine:latest   "sleep infinity"         38 minutes ago      Up 38 minutes                                   lab-client
+cddbd5e98ebb   nginx:alpine    "/docker-entrypoint.…"   39 minutes ago      Up 39 minutes      80/tcp                       lab-web
+1e50133a805b   nginx:alpine    "/docker-entrypoint.…"   About an hour ago   Up About an hour   192.168.0.147:8080->80/tcp   nginx-web
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client ping -c 3 -W 2 172.17.0.2
+PING 172.17.0.2 (172.17.0.2): 56 data bytes
+64 bytes from 172.17.0.2: seq=0 ttl=64 time=0.070 ms
+64 bytes from 172.17.0.2: seq=1 ttl=64 time=0.051 ms
+64 bytes from 172.17.0.2: seq=2 ttl=64 time=0.136 ms
+
+--- 172.17.0.2 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.051/0.085/0.136 ms
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client ping -c 3 -W 2 172.30.10.2
+PING 172.30.10.2 (172.30.10.2): 56 data bytes
+64 bytes from 172.30.10.2: seq=0 ttl=64 time=0.048 ms
+64 bytes from 172.30.10.2: seq=1 ttl=64 time=0.085 ms
+64 bytes from 172.30.10.2: seq=2 ttl=64 time=0.075 ms
+
+--- 172.30.10.2 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.048/0.069/0.085 ms
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client wget -T 5 -qO- http://172.17.0.2:80
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+<style>
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<h1>Welcome to nginx!</h1>
+<p>If you see this page, nginx is successfully installed and working.
+Further configuration is required for the web server, reverse proxy, 
+API gateway, load balancer, content cache, or other features.</p>
+
+<p>For online documentation and support please refer to
+<a href="https://nginx.org/">nginx.org</a>.<br/>
+To engage with the community please visit
+<a href="https://community.nginx.org/">community.nginx.org</a>.<br/>
+For enterprise grade support, professional services, additional 
+security features and capabilities please refer to
+<a href="https://f5.com/nginx">f5.com/nginx</a>.</p>
+
+<p><em>Thank you for using nginx.</em></p>
+</body>
+</html>
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client wget -T 5 -qO- http://lab-web:80
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+<style>
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<h1>Welcome to nginx!</h1>
+<p>If you see this page, nginx is successfully installed and working.
+Further configuration is required for the web server, reverse proxy, 
+API gateway, load balancer, content cache, or other features.</p>
+
+<p>For online documentation and support please refer to
+<a href="https://nginx.org/">nginx.org</a>.<br/>
+To engage with the community please visit
+<a href="https://community.nginx.org/">community.nginx.org</a>.<br/>
+For enterprise grade support, professional services, additional 
+security features and capabilities please refer to
+<a href="https://f5.com/nginx">f5.com/nginx</a>.</p>
+
+<p><em>Thank you for using nginx.</em></p>
+</body>
+</html>
+
+mbc320@ai1060-7:~$ sudo docker network disconnect bridge lab-client
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: eth0@if15: <BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN> mtu 1500 qdisc noqueue state UP 
+    link/ether c2:2e:8d:d9:51:a9 brd ff:ff:ff:ff:ff:ff
+    inet 172.30.10.3/24 brd 172.30.10.255 scope global eth0
+       valid_lft forever preferred_lft forever
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client ip route
+default via 172.30.10.1 dev eth0 
+172.30.10.0/24 dev eth0 scope link  src 172.30.10.3
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client ping -c 3 -W 2 172.17.0.2
+PING 172.17.0.2 (172.17.0.2): 56 data bytes
+
+--- 172.17.0.2 ping statistics ---
+3 packets transmitted, 0 packets received, 100% packet loss
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client ping -c 3 -W 2 lab-web
+PING lab-web (172.30.10.2): 56 data bytes
+64 bytes from 172.30.10.2: seq=0 ttl=64 time=0.037 ms
+64 bytes from 172.30.10.2: seq=1 ttl=64 time=0.082 ms
+64 bytes from 172.30.10.2: seq=2 ttl=64 time=0.137 ms
+
+--- lab-web ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.037/0.085/0.137 ms
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client wget -T 5 -qO- http://lab-web:80
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+<style>
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<h1>Welcome to nginx!</h1>
+<p>If you see this page, nginx is successfully installed and working.
+Further configuration is required for the web server, reverse proxy, 
+API gateway, load balancer, content cache, or other features.</p>

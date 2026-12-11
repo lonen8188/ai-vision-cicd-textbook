@@ -1,0 +1,94 @@
+# HPA 리소스를 생성하기 위한 Kubernetes API 버전
+# autoscaling/v2는 CPU, 메모리 등 다양한 메트릭과
+# 확장 및 축소 동작 정책을 지원한다.
+apiVersion: autoscaling/v2
+
+# Pod 개수를 자동으로 조절하는 리소스 유형
+kind: HorizontalPodAutoscaler
+
+metadata:
+  # HPA 리소스 이름
+  name: backend-hpa
+
+  # Backend Deployment가 존재하는 Namespace
+  namespace: python-fullstack
+
+  # 리소스 분류 및 관리에 사용하는 레이블
+  labels:
+    app: python-fullstack
+    component: backend
+
+spec:
+
+  # 자동 확장 및 축소 대상 지정
+  scaleTargetRef:
+
+    # Deployment 리소스의 API 버전
+    apiVersion: apps/v1
+
+    # Pod를 관리하는 대상 리소스 유형
+    kind: Deployment
+
+    # 기존 Backend Deployment 이름
+    name: backend
+
+  # 최소 Pod 개수
+  # CPU 사용량이 낮아도 1개는 유지한다.
+  minReplicas: 1
+
+  # 최대 Pod 개수
+  # 실습 서버의 자원 사용량을 제한하기 위해
+  # Backend Pod를 최대 3개까지만 확장한다.
+  maxReplicas: 3
+
+  # 자동 확장 판단에 사용하는 메트릭 설정
+  metrics:
+
+    # CPU와 같은 리소스 사용량을 기준으로 판단
+    - type: Resource
+
+      resource:
+
+        # CPU 사용량을 기준으로 자동 확장
+        name: cpu
+
+        target:
+
+          # CPU Request 대비 사용률을 기준으로 계산
+          type: Utilization
+
+          # 전체 대상 Pod의 평균 CPU 사용률 목표값
+          # 현재 CPU Request가 100m이므로
+          # Pod당 평균 CPU 사용량 50m이 목표이다.
+          averageUtilization: 50
+
+  # 자동 확장 및 축소 동작 정책
+  behavior:
+
+    # Scale Out(수평 확장) 정책
+    scaleUp:
+
+      # 별도의 확장 안정화 대기 시간을 두지 않는다.
+      # 단, 메트릭 수집 및 제어 주기는 적용된다.
+      stabilizationWindowSeconds: 0
+
+      policies:
+
+        # 15초 구간 동안 최대 2개 Pod 추가 허용
+        - type: Pods
+          value: 2
+          periodSeconds: 15
+
+    # Scale In(수평 축소) 정책
+    scaleDown:
+
+      # 부하 감소 후 최근 60초간의 권장 복제본 수를
+      # 고려하여 급격한 Pod 축소를 방지한다.
+      stabilizationWindowSeconds: 60
+
+      policies:
+
+        # 15초 구간 동안 최대 1개 Pod 감소 허용
+        - type: Pods
+          value: 1
+          periodSeconds: 15

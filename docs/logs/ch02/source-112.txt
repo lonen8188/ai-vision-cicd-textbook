@@ -1,0 +1,55 @@
+mbc320@ai1060-7:~$ sudo ss -lntup 'sport = :18080'
+Netid              State              Recv-Q              Send-Q                           Local Address:Port                             Peer Address:Port              Process              
+mbc320@ai1060-7:~$ curl --noproxy '*' --connect-timeout 3 http://127.0.0.1:18080
+curl: (7) Failed to connect to 127.0.0.1 port 18080 after 0 ms: Couldn't connect to server
+mbc320@ai1060-7:~$ sudo docker stop lab-host lab-none
+lab-host
+lab-none
+mbc320@ai1060-7:~$ sudo docker rm lab-host lab-none
+lab-host
+lab-none
+mbc320@ai1060-7:~$ sudo docker ps -a
+CONTAINER ID   IMAGE           COMMAND                  CREATED             STATUS             PORTS                        NAMES
+5236f9bd5dcb   nginx:alpine    "/docker-entrypoint.…"   26 minutes ago      Up 26 minutes      80/tcp                       lab-backend
+05eb76920676   alpine:latest   "sleep infinity"         About an hour ago   Up About an hour                                lab-client
+cddbd5e98ebb   nginx:alpine    "/docker-entrypoint.…"   About an hour ago   Up About an hour   80/tcp                       lab-web
+1e50133a805b   nginx:alpine    "/docker-entrypoint.…"   2 hours ago         Up 2 hours         192.168.0.147:8080->80/tcp   nginx-web
+mbc320@ai1060-7:~$ sudo docker network ls
+NETWORK ID     NAME           DRIVER    SCOPE
+59ca36cf10c7   bridge         bridge    local
+35ddc17f6766   host           host      local
+72a849726ca5   lab-internal   bridge    local
+53a18fd70bef   lab-network    bridge    local
+64ba092255fa   none           null      local
+mbc320@ai1060-7:~$ curl -I --connect-timeout 3 http://192.168.0.147:8080
+HTTP/1.1 200 OK
+Server: nginx/1.31.10
+Date: Wed, 25 Nov 2026 05:52:33 GMT
+Content-Type: text/html
+Content-Length: 896
+Last-Modified: Thu, 19 Nov 2026 19:39:06 GMT
+Connection: keep-alive
+ETag: "6aff505a-380"
+Accept-Ranges: bytes
+
+mbc320@ai1060-7:~$ sudo iptables -L DOCKER-USER -n -v --line-numbers
+Chain DOCKER-USER (1 references)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        0     0 DROP       6    --  *      *      !192.168.0.0/24       0.0.0.0/0            ctorigdst 192.168.0.147 ctorigdstport 8080 ctdir ORIGINAL
+mbc320@ai1060-7:~$ sudo ufw status numbered
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    Anywhere                  
+[ 2] 8000/tcp                   ALLOW IN    Anywhere                  
+[ 3] 9090/tcp                   ALLOW IN    Anywhere                  
+[ 4] 9100/tcp                   ALLOW IN    Anywhere                  
+[ 5] 9835/tcp                   ALLOW IN    Anywhere                  
+[ 6] 22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+[ 7] 8000/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[ 8] 9090/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[ 9] 9100/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[10] 9835/tcp (v6)              ALLOW IN    Anywhere (v6)             
+
+mbc320@ai1060-7:~$

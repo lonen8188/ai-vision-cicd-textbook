@@ -1,0 +1,357 @@
+mbc320@ai1060-7:~$ sudo docker network inspect host
+[
+    {
+        "Name": "host",
+        "Id": "35ddc17f6766188c73cea94f420a3122191903e88907545bc8cf8a0d907831b5",
+        "Created": "2026-11-25T03:18:51.856236166Z",
+        "Scope": "local",
+        "Driver": "host",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": null
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {},
+        "Containers": {},
+        "Status": {
+            "IPAM": {}
+        }
+    }
+]
+
+mbc320@ai1060-7:~$ sudo docker network inspect none
+[
+    {
+        "Name": "none",
+        "Id": "64ba092255fad1efed2b61972c92de574f7cefec7e4a50807c48b2b0942d3a57",
+        "Created": "2026-11-25T03:18:51.849380585Z",
+        "Scope": "local",
+        "Driver": "null",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": null
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {},
+        "Containers": {},
+        "Status": {
+            "IPAM": {}
+        }
+    }
+]
+
+mbc320@ai1060-7:~$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp2s0           UP             192.168.0.147/24 fe80::1e1b:dff:fe78:be59/64 
+docker0          UP             172.17.0.1/16 fe80::b873:fff:fe84:bc7e/64 
+veth921794d@if2  UP             fe80::405f:15ff:fec6:15bd/64 
+br-53a18fd70bef  UP             172.30.10.1/24 fe80::5c00:66ff:fe0a:16c0/64 
+vethe346ec4@if2  UP             fe80::58b0:a1ff:fe96:8955/64 
+vethecef072@if2  UP             fe80::58d4:2fff:fe92:9f7/64 
+br-72a849726ca5  UP             172.30.20.1/24 fe80::fc69:d4ff:fe64:f1ab/64 
+veth0356acf@if2  UP             fe80::78c9:e8ff:febc:7787/64
+
+mbc320@ai1060-7:~$ ip route
+default via 192.168.0.1 dev enp2s0 proto static 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 
+172.30.10.0/24 dev br-53a18fd70bef proto kernel scope link src 172.30.10.1 
+172.30.20.0/24 dev br-72a849726ca5 proto kernel scope link src 172.30.20.1 
+192.168.0.0/24 dev enp2s0 proto kernel scope link src 192.168.0.147
+
+mbc320@ai1060-7:~$ sudo readlink /proc/1/ns/net
+net:[4026531840]
+
+mbc320@ai1060-7:~$ sudo readlink /proc/1/ns/net
+net:[4026531840]
+
+mbc320@ai1060-7:~$ sudo docker run -d --name lab-host --network host alpine:latest sleep infinity
+86adff8169896451887701d9ce16db837a2cffe0c135382fb0ea655f20a09c17
+
+mbc320@ai1060-7:~$ sudo docker run -d --name lab-none --network none alpine:latest sleep infinity
+e90e5093c799354586ed13b40df9ccc55ee3313cb6050ea70b2b042318ab0904
+
+mbc320@ai1060-7:~$ sudo docker ps
+CONTAINER ID   IMAGE           COMMAND                  CREATED          STATUS          PORTS                        NAMES
+e90e5093c799   alpine:latest   "sleep infinity"         4 seconds ago    Up 3 seconds                                 lab-none
+86adff816989   alpine:latest   "sleep infinity"         8 seconds ago    Up 7 seconds                                 lab-host
+5236f9bd5dcb   nginx:alpine    "/docker-entrypoint.…"   16 minutes ago   Up 16 minutes   80/tcp                       lab-backend
+05eb76920676   alpine:latest   "sleep infinity"         58 minutes ago   Up 58 minutes                                lab-client
+cddbd5e98ebb   nginx:alpine    "/docker-entrypoint.…"   59 minutes ago   Up 59 minutes   80/tcp                       lab-web
+1e50133a805b   nginx:alpine    "/docker-entrypoint.…"   2 hours ago      Up 2 hours      192.168.0.147:8080->80/tcp   nginx-web
+
+mbc320@ai1060-7:~$ sudo readlink /proc/1/ns/net
+net:[4026531840]
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client readlink /proc/1/ns/net
+net:[4026532528]
+
+mbc320@ai1060-7:~$ sudo docker exec lab-host readlink /proc/1/ns/net
+net:[4026531840]
+
+mbc320@ai1060-7:~$ sudo docker exec lab-none readlink /proc/1/ns/net
+net:[4026532665]
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: eth0@if15: <BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN> mtu 1500 qdisc noqueue state UP 
+    link/ether c2:2e:8d:d9:51:a9 brd ff:ff:ff:ff:ff:ff
+    inet 172.30.10.3/24 brd 172.30.10.255 scope global eth0
+       valid_lft forever preferred_lft forever
+
+mbc320@ai1060-7:~$ sudo docker exec lab-host ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute 
+       valid_lft forever preferred_lft forever
+2: enp2s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP qlen 1000
+    link/ether 1c:1b:0d:78:be:59 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.0.147/24 brd 192.168.0.255 scope global enp2s0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::1e1b:dff:fe78:be59/64 scope link 
+       valid_lft forever preferred_lft forever
+3: docker0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP 
+    link/ether ba:73:0f:84:bc:7e brd ff:ff:ff:ff:ff:ff
+    inet 172.17.0.1/16 brd 172.17.255.255 scope global docker0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::b873:fff:fe84:bc7e/64 scope link 
+       valid_lft forever preferred_lft forever
+12: veth921794d@enp2s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master docker0 state UP 
+    link/ether 42:5f:15:c6:15:bd brd ff:ff:ff:ff:ff:ff
+    inet6 fe80::405f:15ff:fec6:15bd/64 scope link 
+       valid_lft forever preferred_lft forever
+13: br-53a18fd70bef: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP 
+    link/ether 5e:00:66:0a:16:c0 brd ff:ff:ff:ff:ff:ff
+    inet 172.30.10.1/24 brd 172.30.10.255 scope global br-53a18fd70bef
+       valid_lft forever preferred_lft forever
+    inet6 fe80::5c00:66ff:fe0a:16c0/64 scope link 
+       valid_lft forever preferred_lft forever
+14: vethe346ec4@enp2s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-53a18fd70bef state UP 
+    link/ether 5a:b0:a1:96:89:55 brd ff:ff:ff:ff:ff:ff
+    inet6 fe80::58b0:a1ff:fe96:8955/64 scope link 
+       valid_lft forever preferred_lft forever
+15: vethecef072@enp2s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-53a18fd70bef state UP 
+    link/ether 5a:d4:2f:92:09:f7 brd ff:ff:ff:ff:ff:ff
+    inet6 fe80::58d4:2fff:fe92:9f7/64 scope link 
+       valid_lft forever preferred_lft forever
+18: br-72a849726ca5: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP 
+    link/ether fe:69:d4:64:f1:ab brd ff:ff:ff:ff:ff:ff
+    inet 172.30.20.1/24 brd 172.30.20.255 scope global br-72a849726ca5
+       valid_lft forever preferred_lft forever
+    inet6 fe80::fc69:d4ff:fe64:f1ab/64 scope link 
+       valid_lft forever preferred_lft forever
+19: veth0356acf@enp2s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-72a849726ca5 state UP 
+    link/ether 7a:c9:e8:bc:77:87 brd ff:ff:ff:ff:ff:ff
+    inet6 fe80::78c9:e8ff:febc:7787/64 scope link 
+       valid_lft forever preferred_lft forever
+
+mbc320@ai1060-7:~$ sudo docker exec lab-none ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client ip route
+default via 172.30.10.1 dev eth0 
+172.30.10.0/24 dev eth0 scope link  src 172.30.10.3
+
+mbc320@ai1060-7:~$ sudo docker exec lab-host ip route
+default via 192.168.0.1 dev enp2s0 
+172.17.0.0/16 dev docker0 scope link  src 172.17.0.1 
+172.30.10.0/24 dev br-53a18fd70bef scope link  src 172.30.10.1 
+172.30.20.0/24 dev br-72a849726ca5 scope link  src 172.30.20.1 
+192.168.0.0/24 dev enp2s0 scope link  src 192.168.0.147
+
+mbc320@ai1060-7:~$ sudo docker exec lab-none ip route
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client ping -c 3 -W 2 127.0.0.1
+PING 127.0.0.1 (127.0.0.1): 56 data bytes
+64 bytes from 127.0.0.1: seq=0 ttl=64 time=0.051 ms
+64 bytes from 127.0.0.1: seq=1 ttl=64 time=0.066 ms
+64 bytes from 127.0.0.1: seq=2 ttl=64 time=0.087 ms
+
+--- 127.0.0.1 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.051/0.068/0.087 ms
+
+mbc320@ai1060-7:~$ sudo docker exec lab-host ping -c 3 -W 2 127.0.0.1
+PING 127.0.0.1 (127.0.0.1): 56 data bytes
+64 bytes from 127.0.0.1: seq=0 ttl=64 time=0.043 ms
+64 bytes from 127.0.0.1: seq=1 ttl=64 time=0.147 ms
+64 bytes from 127.0.0.1: seq=2 ttl=64 time=0.147 ms
+
+--- 127.0.0.1 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.043/0.112/0.147 ms
+
+mbc320@ai1060-7:~$ sudo docker exec lab-none ping -c 3 -W 2 127.0.0.1
+PING 127.0.0.1 (127.0.0.1): 56 data bytes
+64 bytes from 127.0.0.1: seq=0 ttl=64 time=0.032 ms
+64 bytes from 127.0.0.1: seq=1 ttl=64 time=0.057 ms
+64 bytes from 127.0.0.1: seq=2 ttl=64 time=0.116 ms
+
+--- 127.0.0.1 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.032/0.068/0.116 ms
+
+mbc320@ai1060-7:~$ sudo docker exec lab-none ip route
+
+mbc320@ai1060-7:~$ sudo docker exec lab-none ip route show table local
+local 127.0.0.0/8 dev lo scope host  src 127.0.0.1 
+local 127.0.0.1 dev lo scope host  src 127.0.0.1 
+broadcast 127.255.255.255 dev lo scope link  src 127.0.0.1
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client ping -c 3 -W 2 1.1.1.1
+PING 1.1.1.1 (1.1.1.1): 56 data bytes
+64 bytes from 1.1.1.1: seq=0 ttl=55 time=3.915 ms
+64 bytes from 1.1.1.1: seq=1 ttl=55 time=3.383 ms
+64 bytes from 1.1.1.1: seq=2 ttl=55 time=4.012 ms
+
+--- 1.1.1.1 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 3.383/3.770/4.012 ms
+
+mbc320@ai1060-7:~$ sudo docker exec lab-host ping -c 3 -W 2 1.1.1.1
+PING 1.1.1.1 (1.1.1.1): 56 data bytes
+64 bytes from 1.1.1.1: seq=0 ttl=56 time=3.393 ms
+64 bytes from 1.1.1.1: seq=1 ttl=56 time=3.419 ms
+64 bytes from 1.1.1.1: seq=2 ttl=56 time=3.724 ms
+
+--- 1.1.1.1 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 3.393/3.512/3.724 ms
+
+mbc320@ai1060-7:~$ sudo docker exec lab-none ping -c 3 -W 2 1.1.1.1
+PING 1.1.1.1 (1.1.1.1): 56 data bytes
+ping: sendto: Network
+
+mbc320@ai1060-7:~$ sudo docker exec lab-none ip route
+
+mbc320@ai1060-7:~$ sudo docker exec lab-none ip route show table local
+local 127.0.0.0/8 dev lo scope host  src 127.0.0.1 
+local 127.0.0.1 dev lo scope host  src 127.0.0.1 
+broadcast 127.255.255.255 dev lo scope link  src 127.0.0.1
+
+mbc320@ai1060-7:~$ sudo ss -lntup 'sport = :18080'
+Netid                State                Recv-Q                Send-Q                               Local Address:Port                                Peer Address:Port                Process
+
+mbc320@ai1060-7:~$ sudo docker exec lab-host busybox httpd --help
+httpd: applet not found
+
+mbc320@ai1060-7:~$ sudo docker exec lab-none ping -c 1 -W 2 1.1.1.1
+PING 1.1.1.1 (1.1.1.1): 56 data bytes
+ping: sendto: Network unreachable
+
+mbc320@ai1060-7:~$ sudo ss -lntup 'sport = :18080'
+[sudo] password for mbc320: 
+Netid              State               Recv-Q              Send-Q                           Local Address:Port                            Peer Address:Port              Process              
+tcp                LISTEN              0                   5                                    127.0.0.1:18080                                0.0.0.0:*                  users:(("python3",pid=942572,fd=3))
+
+mbc320@ai1060-7:~$ curl --noproxy '*' --connect-timeout 3 http://127.0.0.1:18080
+<h1>Host Network Test</h1>
+<p>ai1060-7 - TCP 18080</p>
+
+mbc320@ai1060-7:~$ sudo docker exec lab-host wget -Y off -T 5 -O- http://127.0.0.1:18080
+Connecting to 127.0.0.1:18080 (127.0.0.1:18080)
+writing to stdout
+-                    100% |********************************|    55  0:00:00 ETA
+written to stdout
+<h1>Host Network Test</h1>
+<p>ai1060-7 - TCP 18080</p>
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client wget -Y off -T 5 -O- http://127.0.0.1:18080
+Connecting to 127.0.0.1:18080 (127.0.0.1:18080)
+wget: can't connect to remote host (127.0.0.1): Connection refused
+
+mbc320@ai1060-7:~$ sudo docker exec lab-none wget -Y off -T 5 -O- http://127.0.0.1:18080
+Connecting to 127.0.0.1:18080 (127.0.0.1:18080)
+wget: can't connect to remote host (127.0.0.1): Connection refused
+
+mbc320@ai1060-7:~$ sudo ss -lntup 'sport = :18080'
+Netid              State              Recv-Q              Send-Q                           Local Address:Port                             Peer Address:Port              Process
+
+mbc320@ai1060-7:~$ curl --noproxy '*' --connect-timeout 3 http://127.0.0.1:18080
+curl: (7) Failed to connect to 127.0.0.1 port 18080 after 0 ms: Couldn't connect to server
+
+mbc320@ai1060-7:~$ sudo docker stop lab-host lab-none
+lab-host
+lab-none
+
+mbc320@ai1060-7:~$ sudo docker rm lab-host lab-none
+lab-host
+lab-none
+
+mbc320@ai1060-7:~$ sudo docker ps -a
+CONTAINER ID   IMAGE           COMMAND                  CREATED             STATUS             PORTS                        NAMES
+5236f9bd5dcb   nginx:alpine    "/docker-entrypoint.…"   26 minutes ago      Up 26 minutes      80/tcp                       lab-backend
+05eb76920676   alpine:latest   "sleep infinity"         About an hour ago   Up About an hour                                lab-client
+cddbd5e98ebb   nginx:alpine    "/docker-entrypoint.…"   About an hour ago   Up About an hour   80/tcp                       lab-web
+1e50133a805b   nginx:alpine    "/docker-entrypoint.…"   2 hours ago         Up 2 hours         192.168.0.147:8080->80/tcp   nginx-web
+
+mbc320@ai1060-7:~$ sudo docker network ls
+NETWORK ID     NAME           DRIVER    SCOPE
+59ca36cf10c7   bridge         bridge    local
+35ddc17f6766   host           host      local
+72a849726ca5   lab-internal   bridge    local
+53a18fd70bef   lab-network    bridge    local
+64ba092255fa   none           null      local
+
+mbc320@ai1060-7:~$ curl -I --connect-timeout 3 http://192.168.0.147:8080
+HTTP/1.1 200 OK
+Server: nginx/1.31.10
+Date: Wed, 25 Nov 2026 05:52:33 GMT
+Content-Type: text/html
+Content-Length: 896
+Last-Modified: Thu, 19 Nov 2026 19:39:06 GMT
+Connection: keep-alive
+ETag: "6aff505a-380"
+Accept-Ranges: bytes
+
+mbc320@ai1060-7:~$ sudo iptables -L DOCKER-USER -n -v --line-numbers
+Chain DOCKER-USER (1 references)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        0     0 DROP       6    --  *      *      !192.168.0.0/24       0.0.0.0/0            ctorigdst 192.168.0.147 ctorigdstport 8080 ctdir ORIGINAL
+
+mbc320@ai1060-7:~$ sudo ufw status numbered
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    Anywhere                  
+[ 2] 8000/tcp                   ALLOW IN    Anywhere                  
+[ 3] 9090/tcp                   ALLOW IN    Anywhere                  
+[ 4] 9100/tcp                   ALLOW IN    Anywhere                  
+[ 5] 9835/tcp                   ALLOW IN    Anywhere                  
+[ 6] 22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+[ 7] 8000/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[ 8] 9090/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[ 9] 9100/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[10] 9835/tcp (v6)              ALLOW IN    Anywhere (v6)

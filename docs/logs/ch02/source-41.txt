@@ -1,0 +1,14 @@
+mbc320@ai1060-7:~$ docker --version
+Docker version 29.10.1, build c48360f
+mbc320@ai1060-7:~$ docker compose version
+Docker Compose version v5.8.0
+mbc320@ai1060-7:~$ docker buildx version
+github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25
+mbc320@ai1060-7:~$ containerd --version
+containerd containerd v2.4.2 b7a25261e029d68978bbf290df0a62fc819b3c51
+mbc320@ai1060-7:~$ runc --version
+runc version 1.5.3
+commit: v1.5.3-0-g46365c62
+spec: 1.3.0
+go: go1.27.4
+libseccomp: 2.5.5

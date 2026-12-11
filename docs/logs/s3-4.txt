@@ -1,0 +1,4 @@
+mbc320@ai1060-7:~$ command -v docker containerd kubectl k3s kubeadm kubelet git
+/usr/bin/git
+mbc320@ai1060-7:~$ dpkg -l | grep -Ei 'docker|containerd|runc|kubernetes|kubelet|kubeadm|nvidia-container'
+ii  node-cli-truncate                                2.1.0-5                                          all          Truncate a string to a specific width in the terminal

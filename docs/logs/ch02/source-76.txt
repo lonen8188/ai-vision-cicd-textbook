@@ -1,0 +1,91 @@
+mbc320@ai1060-7:~$ sudo bash -n /usr/local/sbin/docker-lab-firewall.sh
+mbc320@ai1060-7:~$ sudo /usr/local/sbin/docker-lab-firewall.sh
+mbc320@ai1060-7:~$ sudo /usr/local/sbin/docker-lab-firewall.sh
+mbc320@ai1060-7:~$ sudo iptables -L DOCKER-USER -n -v --line-numbers
+Chain DOCKER-USER (1 references)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        0     0 DROP       6    --  *      *      !192.168.0.0/24       0.0.0.0/0            ctorigdst 192.168.0.147 ctorigdstport 8080 ctdir ORIGINAL
+mbc320@ai1060-7:~$ sudo tee /etc/systemd/system/docker-lab-firewall.service > /dev/null <<'EOF'
+[Unit]
+Description=Docker Lab Firewall Rules
+Requires=docker.service
+After=docker.service ufw.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/docker-lab-firewall.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=docker.service
+EOF
+mbc320@ai1060-7:~$ cat /etc/systemd/system/docker-lab-firewall.service
+[Unit]
+Description=Docker Lab Firewall Rules
+Requires=docker.service
+After=docker.service ufw.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/docker-lab-firewall.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=docker.service
+mbc320@ai1060-7:~$ sudo systemd-analyze verify /etc/systemd/system/docker-lab-firewall.service
+mbc320@ai1060-7:~$ sudo systemctl daemon-reload
+mbc320@ai1060-7:~$ sudo systemctl enable --now docker-lab-firewall.service
+Created symlink /etc/systemd/system/docker.service.wants/docker-lab-firewall.service → /etc/systemd/system/docker-lab-firewall.service.
+mbc320@ai1060-7:~$ systemctl is-enabled docker-lab-firewall.service
+enabled
+mbc320@ai1060-7:~$ systemctl is-active docker-lab-firewall.service
+active
+mbc320@ai1060-7:~$ systemctl status docker-lab-firewall.service --no-pager
+● docker-lab-firewall.service - Docker Lab Firewall Rules
+     Loaded: loaded (/etc/systemd/system/docker-lab-firewall.service; enabled; preset: enabled)
+     Active: active (exited) since Wed 2026-11-25 04:18:34 UTC; 18s ago
+    Process: 926450 ExecStart=/usr/local/sbin/docker-lab-firewall.sh (code=exited, status=0/SUCCESS)
+   Main PID: 926450 (code=exited, status=0/SUCCESS)
+        CPU: 3ms
+
+Nov 25 04:18:34 ai1060-7 systemd[1]: Starting docker-lab-firewall.service - Docker Lab Firewall Rules...
+Nov 25 04:18:34 ai1060-7 systemd[1]: Finished docker-lab-firewall.service - Docker Lab Firewall Rules.
+mbc320@ai1060-7:~$ sudo journalctl -u docker-lab-firewall.service -n 20 --no-pager
+Nov 25 04:18:34 ai1060-7 systemd[1]: Starting docker-lab-firewall.service - Docker Lab Firewall Rules...
+Nov 25 04:18:34 ai1060-7 systemd[1]: Finished docker-lab-firewall.service - Docker Lab Firewall Rules.
+mbc320@ai1060-7:~$ sudo systemctl restart docker-lab-firewall.service
+mbc320@ai1060-7:~$ sudo iptables -L DOCKER-USER -n -v --line-numbers
+Chain DOCKER-USER (1 references)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        0     0 DROP       6    --  *      *      !192.168.0.0/24       0.0.0.0/0            ctorigdst 192.168.0.147 ctorigdstport 8080 ctdir ORIGINAL
+mbc320@ai1060-7:~$ sudo docker ps
+CONTAINER ID   IMAGE          COMMAND                  CREATED         STATUS         PORTS                        NAMES
+1e50133a805b   nginx:alpine   "/docker-entrypoint.…"   7 minutes ago   Up 7 minutes   192.168.0.147:8080->80/tcp   nginx-web
+mbc320@ai1060-7:~$ curl -I --connect-timeout 3 http://192.168.0.147:8080
+HTTP/1.1 200 OK
+Server: nginx/1.31.10
+Date: Wed, 25 Nov 2026 04:19:32 GMT
+Content-Type: text/html
+Content-Length: 896
+Last-Modified: Thu, 19 Nov 2026 19:39:06 GMT
+Connection: keep-alive
+ETag: "6aff505a-380"
+Accept-Ranges: bytes
+
+mbc320@ai1060-7:~$ sudo ufw status numbered
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    Anywhere                  
+[ 2] 8000/tcp                   ALLOW IN    Anywhere                  
+[ 3] 9090/tcp                   ALLOW IN    Anywhere                  
+[ 4] 9100/tcp                   ALLOW IN    Anywhere                  
+[ 5] 9835/tcp                   ALLOW IN    Anywhere                  
+[ 6] 22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+[ 7] 8000/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[ 8] 9090/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[ 9] 9100/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[10] 9835/tcp (v6)              ALLOW IN    Anywhere (v6)

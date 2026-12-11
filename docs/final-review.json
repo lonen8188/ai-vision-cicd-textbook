@@ -1,0 +1,13 @@
+{
+  "counts": {
+    "html": 94,
+    "articles": 352,
+    "local_refs": 30946,
+    "secret_pattern_hits": 0,
+    "copy_buttons": 2821,
+    "zoom_buttons": 146,
+    "raster_ok": 122
+  },
+  "issues": [],
+  "limitations": "Static checks only; no server execution, browser interaction or complete visual redaction audit. Jenkins diagram is educational planned architecture."
+}

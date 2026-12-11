@@ -1,0 +1,4525 @@
+<!DOCTYPE html>
+
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Chapter 11 - 11-7</title><link href="style.css" rel="stylesheet"/><header><button id="menu">☰</button><strong>Docker · Kubernetes · CI/CD</strong><span>Chapter 11 · 단원 11-7</span></header><aside class="sidebar"><div class="controls"><button id="expand">전체 펼치기</button><button id="collapse">전체 접기</button></div><details><summary>Chapter 01. Ubuntu 서버 환경 구축 및 점검</summary><details><summary>1-1. 실습 환경 구성 및 원격 접속</summary><a href="chapter01-unit01.html#s1-1">STEP 01. 전체 CI/CD 프로젝트 및 실습 환경 이해</a><a href="chapter01-unit01.html#s1-2">STEP 02. VS Code 원격 접속 및 서버·사용자 확인</a></details><details><summary>1-2. Ubuntu 시스템 및 하드웨어 확인</summary><a href="chapter01-unit02.html#s2-1">STEP 01. Ubuntu 운영체제 및 Kernel 확인</a><a href="chapter01-unit02.html#s2-2">STEP 02. CPU, Memory 및 Swap 확인</a><a href="chapter01-unit02.html#s2-3">STEP 03. 디스크 및 파일 시스템 확인</a><a href="chapter01-unit02.html#s2-4">STEP 04. GPU 및 NVIDIA Driver 확인</a></details><details><summary>1-3. 네트워크 및 기존 서비스 보호</summary><a href="chapter01-unit03.html#s3-1">STEP 01. 네트워크 인터페이스, IP 및 Routing 확인</a><a href="chapter01-unit03.html#s3-2">STEP 02. 기존 서비스 및 사용 중인 포트 확인</a><a href="chapter01-unit03.html#s3-3">STEP 03. UFW 방화벽 및 기존 서비스 HTTP 응답 검증</a><a href="chapter01-unit03.html#s3-4">STEP 04. Docker 및 Kubernetes 설치 여부 확인</a></details><details><summary>1-4. 컨테이너 실행 환경 사전 점검</summary><a href="chapter01-unit04.html#s4-1">STEP 01. Cgroup v2 및 Controller 확인</a><a href="chapter01-unit04.html#s4-2">STEP 02. Kernel Module, IP Forwarding 및 Bridge 설정 확인</a><a href="chapter01-unit04.html#s4-3">STEP 03. Swap 및 영구 마운트 설정 확인</a></details><details><summary>1-5. 외부 네트워크 연결 및 설치 준비 완료</summary><a href="chapter01-unit05.html#s5-1">STEP 01. GitHub, GHCR 및 Docker 저장소 연결 확인</a><a href="chapter01-unit05.html#s5-2">STEP 02. 최초 서버 환경 종합 분석 및 Chapter 02 연결</a></details></details><details><summary>Chapter 02. Docker 기초 구축 및 활용</summary><details><summary>2-1. Docker 기본 이론 및 설치 준비</summary><a href="chapter02-unit01.html#c2-1-1">STEP 01. 가상 머신과 컨테이너의 구조 및 비교</a><a href="chapter02-unit01.html#c2-1-2">STEP 02. Docker Engine 내부 구조 및 동작 원리</a><a href="chapter02-unit01.html#c2-1-3">STEP 03. APT 패키지 갱신 및 설치 준비</a></details><details><summary>2-2. GPG Key 및 Docker 공식 저장소 등록</summary><a href="chapter02-unit02.html#c2-2-1">STEP 01. GPG Key 및 전자서명 검증 원리</a><a href="chapter02-unit02.html#c2-2-2">STEP 02. Keyring 디렉터리 및 GPG Key 등록</a><a href="chapter02-unit02.html#c2-2-3">STEP 03. Docker 공식 저장소 등록 및 검증</a></details><details><summary>2-3. Docker Engine 설치</summary><a href="chapter02-unit03.html#c2-3-1">STEP 01. Docker 구성 패키지 이해 및 설치</a><a href="chapter02-unit03.html#c2-3-2">STEP 02. Docker Engine 및 구성 요소 버전 확인</a></details><details><summary>2-4. Docker 서비스 및 포트 검증</summary><a href="chapter02-unit04.html#c2-4-1">STEP 01. Docker 및 Containerd 서비스 상태 확인</a><a href="chapter02-unit04.html#c2-4-2">STEP 02. 자동 실행 설정 및 설치 전후 환경 비교</a></details><details><summary>2-5. Docker 사용자 권한 관리</summary><a href="chapter02-unit05.html#c2-5-1">STEP 01. Linux 사용자·그룹 및 Docker Socket 권한</a><a href="chapter02-unit05.html#c2-5-2">STEP 02. sudo 실행 및 Docker 접근 권한 검증</a></details><details><summary>2-6. Hello World 컨테이너 실행</summary><a href="chapter02-unit06.html#c2-6-1">STEP 01. Image, Container, Tag 및 Digest 이해</a><a href="chapter02-unit06.html#c2-6-2">STEP 02. Hello World 이미지 다운로드 및 실행</a><a href="chapter02-unit06.html#c2-6-3">STEP 03. 컨테이너 상태 확인 및 삭제</a></details><details><summary>2-7. Nginx 웹 서버 컨테이너 배포</summary><a href="chapter02-unit07.html#c2-7-1">STEP 01. Nginx 웹 서버 이론 및 포트 사전 점검</a><a href="chapter02-unit07.html#c2-7-2">STEP 02. Nginx 이미지 다운로드 및 컨테이너 실행</a><a href="chapter02-unit07.html#c2-7-3">STEP 03. HTTP 응답 및 브라우저 접속 확인</a><a href="chapter02-unit07.html#c2-7-4">STEP 04. 컨테이너 상태 및 자원 사용량 확인</a></details><details><summary>2-8. Docker Port Mapping 및 방화벽 관리</summary><a href="chapter02-unit08.html#c2-8-1">STEP 01. Port Mapping, NAT 및 패킷 전달 원리</a><a href="chapter02-unit08.html#c2-8-2">STEP 02. Docker 네트워크 및 방화벽 규칙 분석</a><a href="chapter02-unit08.html#c2-8-3">STEP 03. 외부 접속 및 DOCKER-USER 접근 제어</a><a href="chapter02-unit08.html#c2-8-4">STEP 04. 방화벽 자동 적용 스크립트 작성</a><a href="chapter02-unit08.html#c2-8-5">STEP 05. systemd 자동 적용 서비스 등록 및 검증</a></details><details><summary>2-9. Docker Network 이론 및 실습</summary><a href="chapter02-unit09.html#c2-9-1">STEP 01. 기본 Bridge 및 사용자 정의 Bridge Network</a><a href="chapter02-unit09.html#c2-9-2">STEP 02. IP 주소 및 Embedded DNS 기반 통신</a><a href="chapter02-unit09.html#c2-9-3">STEP 03. 네트워크 연결 및 해제</a><a href="chapter02-unit09.html#c2-9-4">STEP 04. Network Isolation 및 Internal Network</a><a href="chapter02-unit09.html#c2-9-5">STEP 05. Host·None Network 및 Kubernetes 네트워크 비교</a><a href="chapter02-unit09.html#c2-9-6">STEP 06. 실습 환경 최종 정리</a></details></details><details><summary>Chapter 03. Docker 심화 활용 및 관리</summary><details><summary>3-1. Docker Volume 개념 및 동작 원리</summary><a href="chapter03-unit01.html#c3-1-1">STEP 01. Docker Image 계층 및 저장 구조</a><a href="chapter03-unit01.html#c3-1-2">STEP 02. OverlayFS 및 Snapshotter 내부 구조</a><a href="chapter03-unit01.html#c3-1-3">STEP 03. Copy-on-Write 및 Copy-up 동작 원리</a><a href="chapter03-unit01.html#c3-1-4">STEP 04. Whiteout 파일 및 삭제 처리 원리</a><a href="chapter03-unit01.html#c3-1-5">STEP 05. 컨테이너 생명주기와 데이터 유지</a><a href="chapter03-unit01.html#c3-1-6">STEP 06. Docker Volume 필요성 및 데이터 영속성</a></details><details><summary>3-2. Bind Mount vs Volume</summary><a href="chapter03-unit02.html#c3-2-1">STEP 01. Docker 저장 방식 비교 및 실습 준비</a><a href="chapter03-unit02.html#c3-2-2">STEP 02. Bind Mount 생성 및 연결</a><a href="chapter03-unit02.html#c3-2-3">STEP 03. 호스트와 컨테이너 간 양방향 파일 공유</a><a href="chapter03-unit02.html#c3-2-4">STEP 04. Named Volume 생성 및 연결</a><a href="chapter03-unit02.html#c3-2-5">STEP 05. 컨테이너 삭제 및 재생성 후 데이터 검증</a><a href="chapter03-unit02.html#c3-2-6">STEP 06. 저장 방식별 특징 및 실습 환경 정리</a></details><details><summary>3-3. Volume 생성 및 관리</summary><a href="chapter03-unit03.html#c3-3-1">STEP 01. Volume 종류 및 생명주기</a><a href="chapter03-unit03.html#c3-3-2">STEP 02. Volume 생성 및 상세 정보 확인</a><a href="chapter03-unit03.html#c3-3-3">STEP 03. Filter 및 Format 옵션 활용</a><a href="chapter03-unit03.html#c3-3-4">STEP 04. 여러 컨테이너 간 Volume 공유</a><a href="chapter03-unit03.html#c3-3-5">STEP 05. Volume 연결 상태 및 사용 여부 확인</a><a href="chapter03-unit03.html#c3-3-6">STEP 06. Volume 삭제 및 미사용 Volume 관리</a><a href="chapter03-unit03.html#c3-3-7">STEP 07. 실습 환경 정리</a></details><details><summary>3-4. MariaDB 데이터 영속성</summary><a href="chapter03-unit04.html#c3-4-1">STEP 01. 기존 환경 및 포트 확인</a><a href="chapter03-unit04.html#c3-4-2">STEP 02. MariaDB Image 다운로드</a><a href="chapter03-unit04.html#c3-4-3">STEP 03. Named Volume 생성</a><a href="chapter03-unit04.html#c3-4-4">STEP 04. MariaDB Container 생성 및 관리자 설정</a><a href="chapter03-unit04.html#c3-4-5">STEP 05. MariaDB 접속 및 Database 생성</a><a href="chapter03-unit04.html#c3-4-6">STEP 06. 사용자 계정 생성 및 권한 설정</a><a href="chapter03-unit04.html#c3-4-7">STEP 07. 회원 테이블 생성 및 CRUD</a><a href="chapter03-unit04.html#c3-4-8">STEP 08. Container 중지 및 재시작</a><a href="chapter03-unit04.html#c3-4-9">STEP 09. Container 삭제 및 재생성</a><a href="chapter03-unit04.html#c3-4-10">STEP 10. 데이터 영속성 최종 검증</a><a href="chapter03-unit04.html#c3-4-11">STEP 11. 최종 환경 정리 및 백업 준비</a></details><details><summary>3-5. MariaDB 백업 및 복구</summary><a class="unit-link" href="chapter03-unit05.html#c3-5-1">STEP 01. 기존 MariaDB 환경 확인</a><a class="unit-link" href="chapter03-unit05.html#c3-5-2">STEP 02. 백업 디렉터리 생성</a><a class="unit-link" href="chapter03-unit05.html#c3-5-3">STEP 03. mariadb-dump 논리 백업</a><a class="unit-link" href="chapter03-unit05.html#c3-5-4">STEP 04. SQL 백업 파일 구조 분석</a><a class="unit-link" href="chapter03-unit05.html#c3-5-5">STEP 05. SHA-256 백업 파일 무결성 검증</a><a class="unit-link" href="chapter03-unit05.html#c3-5-6">STEP 06. 복구용 Named Volume 생성</a><a class="unit-link" href="chapter03-unit05.html#c3-5-7">STEP 07. 복구용 MariaDB Container 생성</a><a class="unit-link" href="chapter03-unit05.html#c3-5-8">STEP 08. SQL 백업 파일 복원</a><a class="unit-link" href="chapter03-unit05.html#c3-5-9">STEP 09. 원본 및 복구 데이터 비교 검증</a><a class="unit-link" href="chapter03-unit05.html#c3-5-10">STEP 10. 사용자 계정 및 권한 백업·복구</a><a class="unit-link" href="chapter03-unit05.html#c3-5-11">STEP 11. 복구용 실습 환경 정리</a></details></details><details><summary>Chapter 04. Docker Compose</summary><details><summary>4-1. Docker Compose 개념 및 동작 원리</summary><a href="chapter04-unit01.html#c4-1-1">STEP 01. 기존 서버 환경 및 Docker Compose 설치 상태 확인</a><a href="chapter04-unit01.html#c4-1-2">STEP 02. Docker CLI와 Docker Compose 비교</a><a href="chapter04-unit01.html#c4-1-3">STEP 03. Docker Compose 내부 동작 원리 및 설정 파일 생성</a><a href="chapter04-unit01.html#c4-1-4">STEP 04. Compose Project, Service, Container 관계 이해</a><a href="chapter04-unit01.html#c4-1-5">STEP 05. Docker Compose 리소스 이름 규칙</a><a href="chapter04-unit01.html#c4-1-6">STEP 06. 실습 디렉터리 및 리소스 구성 계획</a></details><details><summary>4-2. YAML 및 Docker Compose 설정 파일 작성</summary><a href="chapter04-unit02.html#c4-2-1">STEP 01. YAML 기본 개념 및 Compose 설정 구조</a><a href="chapter04-unit02.html#c4-2-2">STEP 02. Key, Value, Mapping, Sequence</a><a href="chapter04-unit02.html#c4-2-3">STEP 03. Indentation, Comment, Data Type</a><a href="chapter04-unit02.html#c4-2-4">STEP 04. Quotation 및 Port Mapping</a><a href="chapter04-unit02.html#c4-2-5">STEP 05. Docker Compose 설정 파일 전체 구조</a><a href="chapter04-unit02.html#c4-2-6">STEP 06. 단일 Nginx 서비스 설정 파일 작성</a><a href="chapter04-unit02.html#c4-2-7">STEP 07. Docker Compose 설정 검증</a></details></details><details><summary>Chapter 05. Python Full Stack 프로젝트 개발</summary><details><summary>5-1. 프로젝트 개요 및 시스템 설계</summary><a href="chapter05-unit01.html#c5-1-1">STEP 01. 개발 환경 및 프로젝트 준비</a><a href="chapter05-unit01.html#c5-1-2">STEP 02. 데이터베이스 스키마 분석</a><a href="chapter05-unit01.html#c5-1-3">STEP 03. REST API 및 데이터 전달 구조 설계</a><a href="chapter05-unit01.html#c5-1-4">STEP 04. 프로젝트 디렉터리 구성</a><a href="chapter05-unit01.html#c5-1-5">STEP 05. 환경변수 및 보안 설정 설계</a></details><details><summary>5-2. MariaDB 개발용 데이터베이스 구축</summary><a href="chapter05-unit02.html#c5-2-1">STEP 01. 개발용 MariaDB 구축 환경 및 기존 리소스 확인</a><a href="chapter05-unit02.html#c5-2-2">STEP 02. 신규 MariaDB 컨테이너 및 데이터 볼륨 구성</a><a href="chapter05-unit02.html#c5-2-3">STEP 03. MariaDB 실행 및 접속 확인</a><a href="chapter05-unit02.html#c5-2-4">STEP 04. 기존 SQL 덤프 복원</a><a href="chapter05-unit02.html#c5-2-5">STEP 05. 회원정보 테이블 및 데이터 검증</a><a href="chapter05-unit02.html#c5-2-6">STEP 06. 애플리케이션 전용 DB 계정 및 권한 설정</a><a href="chapter05-unit02.html#c5-2-7">STEP 07. Flask 연동용 환경변수 설정</a><a href="chapter05-unit02.html#c5-2-8">STEP 08. 데이터베이스 접속 및 CRUD 검증</a></details><details><summary>5-3. Flask 백엔드 개발 환경 구축</summary><a href="chapter05-unit03.html#c5-3-1">STEP 01. Python 가상환경 개념 및 개발 환경 확인</a><a href="chapter05-unit03.html#c5-3-2">STEP 02. 프로젝트 전용 venv 생성 및 활성화</a><a href="chapter05-unit03.html#c5-3-3">STEP 03. Flask, PyMySQL, python-dotenv 설치</a><a href="chapter05-unit03.html#c5-3-4">STEP 04. requirements.txt 작성 및 의존성 관리</a><a href="chapter05-unit03.html#c5-3-5">STEP 05. Flask 기본 애플리케이션 작성</a><a href="chapter05-unit03.html#c5-3-6">STEP 06. 객체지향 백엔드 개발 구조 설계</a><a href="chapter05-unit03.html#c5-3-7">STEP 07. 객체지향 기반 백엔드 전체 소스 코드 구현</a><a href="chapter05-unit03.html#c5-3-8">STEP 08. Python 객체 생성 및 MariaDB 연동 검증</a><a href="chapter05-unit03.html#c5-3-9">STEP 09. 백엔드 전체 모듈 통합 확인</a></details><details><summary>5-4. React + Next.js 프론트엔드 개발</summary><a href="chapter05-unit04.html#c5-4-1">STEP 01. Node.js 및 Next.js 프로젝트 구축</a><a href="chapter05-unit04.html#c5-4-2">STEP 02. Next.js 내부 구조 및 컴포넌트 설계</a><a href="chapter05-unit04.html#c5-4-3">STEP 03. Next.js 회원관리 프론트엔드 구현</a><a href="chapter05-unit04.html#c5-4-4">STEP 04. Flask API 연동 및 Next.js 실행</a><a href="chapter05-unit04.html#c5-4-5">STEP 05. 브라우저 CRUD 통합 실습</a></details><details><summary>5-5. 풀스택 운영 설정 및 배포 준비</summary><a href="chapter05-unit05.html#c5-5-1">STEP 01. 개발 서버 종료 및 프로젝트 정리</a><a href="chapter05-unit05.html#c5-5-2">STEP 02. .gitignore 및 민감정보 보호 설정</a><a href="chapter05-unit05.html#c5-5-3">STEP 03. README.md 및 프로젝트 구조 정리</a></details></details><details open=""><summary>Chapter 06. Git 및 GitHub 협업</summary><details open=""><summary>6-1. Git 기본 개념 및 환경 확인</summary><a href="chapter06-unit01.html#c6-1-1">STEP 01. Git과 GitHub의 역할 및 차이점</a><a href="chapter06-unit01.html#c6-1-2">STEP 02. Git 버전 관리 내부 구조</a><a href="chapter06-unit01.html#c6-1-3">STEP 03. 팀장과 팀원의 협업 구조</a><a href="chapter06-unit01.html#c6-1-4">STEP 04. Git 설치 상태 및 도움말 확인</a></details><details><summary>6-2. 로컬 Git 저장소 구축</summary><a href="chapter06-unit02.html#c6-2-1">STEP 01. 프로젝트 상태 확인 및 Git 저장소 초기화</a><a href="chapter06-unit02.html#c6-2-2">STEP 02. .git 내부 저장소 구조 분석</a><a href="chapter06-unit02.html#c6-2-3">STEP 03. Git 사용자 이름 및 이메일 설정</a><a href="chapter06-unit02.html#c6-2-4">STEP 04. .gitignore 및 민감정보 확인</a><a href="chapter06-unit02.html#c6-2-5">STEP 05. Staging Area(스테이징 영역) 등록</a><a href="chapter06-unit02.html#c6-2-6">STEP 06. 최초 Commit(커밋) 생성</a><a href="chapter06-unit02.html#c6-2-7">STEP 07. 커밋 이력 및 저장소 상태 확인</a></details><details><summary>6-3. GitHub 원격 저장소 생성</summary><a href="chapter06-unit03.html#c6-3-1">STEP 01. GitHub 공개 저장소 생성</a><a href="chapter06-unit03.html#c6-3-2">STEP 02. python-fullstack 저장소 설정 확인</a></details><details><summary>6-4. SSH 인증 환경 구성</summary><a href="chapter06-unit04.html#c6-4-1">STEP 01. SSH 인증 원리 및 기존 환경 확인</a><a href="chapter06-unit04.html#c6-4-2">STEP 02. 팀장 SSH 키 생성</a><a href="chapter06-unit04.html#c6-4-3">STEP 03. GitHub 공개키 등록</a><a href="chapter06-unit04.html#c6-4-4">STEP 04. SSH Config(설정 파일) 작성</a><a href="chapter06-unit04.html#c6-4-5">STEP 05. GitHub SSH 인증 검증</a></details><details><summary>6-5. 원격 저장소 연결 및 팀원 초대</summary><a href="chapter06-unit05.html#c6-5-1">STEP 01. Remote(원격 저장소) 연결</a><a href="chapter06-unit05.html#c6-5-2">STEP 02. 최초 Push(업로드)</a><a href="chapter06-unit05.html#c6-5-3">STEP 03. 공개 저장소 접근 확인</a><a href="chapter06-unit05.html#c6-5-4">STEP 04. 로컬 및 원격 저장소 동기화 확인</a><a href="chapter06-unit05.html#c6-5-5">STEP 05. Collaborator(협업자) 초대</a><a href="chapter06-unit05.html#c6-5-6">STEP 06. 팀원 초대 수락 및 권한 확인</a></details><details><summary>6-6. 팀원 개발 환경 구축</summary><a href="chapter06-unit06.html#c6-6-1">STEP 01. Clone(복제) 및 프로젝트 분리</a><a href="chapter06-unit06.html#c6-6-2">STEP 02. 팀원 Git 사용자 정보 설정</a><a href="chapter06-unit06.html#c6-6-3">STEP 03. 팀원 저장소 및 원격 연결 확인</a><a href="chapter06-unit06.html#c6-6-4">STEP 04. HTTPS 및 PAT(개인 액세스 토큰) 인증 준비</a></details><details><summary>6-7. 기능 브랜치 개발 및 Push</summary><a href="chapter06-unit07.html#c6-7-1">STEP 01. Branch(브랜치) 개념 및 현재 상태 확인</a><a href="chapter06-unit07.html#c6-7-2">STEP 02. feature/member-search 브랜치 생성</a><a href="chapter06-unit07.html#c6-7-3">STEP 03. 회원 검색 기능 설계</a><a href="chapter06-unit07.html#c6-7-4">STEP 04. MemberDashboard.js 수정</a><a href="chapter06-unit07.html#c6-7-5">STEP 05. 변경 코드 및 문법 검증</a><a href="chapter06-unit07.html#c6-7-6">STEP 06. 팀원 백엔드 개발 환경 구성</a><a href="chapter06-unit07.html#c6-7-7">STEP 07. 팀원 프론트엔드 개발 환경 구성</a><a href="chapter06-unit07.html#c6-7-8">STEP 08. 브라우저 회원 검색 기능 검증</a><a href="chapter06-unit07.html#c6-7-9">STEP 09. 변경 사항 Commit</a><a href="chapter06-unit07.html#c6-7-10">STEP 10. HTTPS 인증 및 기능 브랜치 Push</a></details><details><summary>6-8. Pull Request 및 코드 리뷰</summary><a href="chapter06-unit08.html#c6-8-1">STEP 01. Pull Request(병합 요청) 개념</a><a href="chapter06-unit08.html#c6-8-2">STEP 02. 팀원 Pull Request 생성</a><a href="chapter06-unit08.html#c6-8-3">STEP 03. 팀장 Pull Request 확인</a><a href="chapter06-unit08.html#c6-8-4">STEP 04. Commits(커밋 이력) 확인</a><a href="chapter06-unit08.html#c6-8-5">STEP 05. Files changed(변경 파일) 분석</a><a href="chapter06-unit08.html#c6-8-6">STEP 06. Review Comment(검토 의견) 작성</a><a href="chapter06-unit08.html#c6-8-7">STEP 07. Request changes(변경 요청)</a></details><details><summary>6-9. 코드 수정, 승인 및 병합</summary><a href="chapter06-unit09.html#c6-9-1">STEP 01. 팀원 검토 의견 확인</a><a href="chapter06-unit09.html#c6-9-2">STEP 02. 회원 검색 코드 개선</a><a href="chapter06-unit09.html#c6-9-3">STEP 03. 수정 코드 검증 및 추가 Commit</a><a href="chapter06-unit09.html#c6-9-4">STEP 04. 추가 Push 및 Pull Request 갱신</a><a href="chapter06-unit09.html#c6-9-5">STEP 05. 팀장 재검토 및 Approve(승인)</a><a href="chapter06-unit09.html#c6-9-6">STEP 06. Merge(병합) 및 원격 브랜치 정리</a><a href="chapter06-unit09.html#c6-9-7">STEP 07. 팀장 로컬 저장소 동기화</a><a href="chapter06-unit09.html#c6-9-8">STEP 08. 팀원 로컬 저장소 동기화</a><a href="chapter06-unit09.html#c6-9-9">STEP 09. 불필요한 브랜치 정리 및 최종 검증</a></details><details><summary>6-10. 브랜치 보호 정책</summary><a href="chapter06-unit10.html#c6-10-1">STEP 01. Branch Protection(브랜치 보호) 필요성</a><a href="chapter06-unit10.html#c6-10-2">STEP 02. GitHub 브랜치 보호 설정 화면</a><a href="chapter06-unit10.html#c6-10-3">STEP 03. main 브랜치 보호 규칙 구성</a><a href="chapter06-unit10.html#c6-10-4">STEP 04. Pull Request 및 승인 필수 정책</a><a href="chapter06-unit10.html#c6-10-5">STEP 05. 보호 규칙 저장 및 적용 상태 확인</a></details><details><summary>6-11. GitHub 협업과 CI/CD 연결</summary><a href="chapter06-unit11.html#c6-11-1">STEP 01. GitHub 저장소 및 프로젝트 상태 확인</a><a href="chapter06-unit11.html#c6-11-2">STEP 02. 백엔드·프론트엔드 의존성 확인</a><a href="chapter06-unit11.html#c6-11-3">STEP 03. Docker 및 Docker Compose 환경 확인</a><a href="chapter06-unit11.html#c6-11-4">STEP 04. 기존 컨테이너 및 이미지 확인</a><a href="chapter06-unit11.html#c6-11-5">STEP 05. GitHub Actions Runner 환경 확인</a><a href="chapter06-unit11.html#c6-11-6">STEP 06. GitHub Actions 설정 화면 확인</a><a href="chapter06-unit11.html#c6-11-7">STEP 07. 컨테이너 배포 준비 상태 확인</a></details><details><summary>6-12. 협업 종합 정리</summary><a href="chapter06-unit12.html#c6-12-1">STEP 01. 팀장 및 팀원 전체 협업 흐름 정리</a><a href="chapter06-unit12.html#c6-12-2">STEP 02. GitHub 협업에서 Docker 배포로 연결</a></details></details><details><summary>Chapter 07. Docker 기반 Full Stack 애플리케이션 배포</summary><details><summary>7-1. Full Stack 컨테이너 배포 설계</summary><a href="chapter07-unit01.html#c7-1-1">STEP 01. 기존 개발 환경과 배포 환경 비교 및 포트 확인</a><a href="chapter07-unit01.html#c7-1-2">STEP 02. 컨테이너 네트워크 및 포트 설계</a><a href="chapter07-unit01.html#c7-1-3">STEP 03. 프로젝트 배포 파일 구조 설계</a></details><details><summary>7-2. Flask + Gunicorn 백엔드 이미지 구축</summary><a href="chapter07-unit02.html#c7-2-1">STEP 01. requirements-prod.txt 작성</a><a href="chapter07-unit02.html#c7-2-2">STEP 02. Dockerfile 및 .dockerignore 작성</a><a href="chapter07-unit02.html#c7-2-3">STEP 03. 백엔드 Docker 이미지 빌드</a><a href="chapter07-unit02.html#c7-2-4">STEP 04. 백엔드 컨테이너 실행 및 MariaDB 연동</a></details><details><summary>7-3. Next.js 프론트엔드 이미지 구축</summary><a href="chapter07-unit03.html#c7-3-1">STEP 01. 기존 프론트엔드 설정 확인</a><a href="chapter07-unit03.html#c7-3-2">STEP 02. Multi-stage Build(다단계 빌드) Dockerfile 작성</a><a href="chapter07-unit03.html#c7-3-3">STEP 03. 프론트엔드 Docker 이미지 빌드</a><a href="chapter07-unit03.html#c7-3-4">STEP 04. 프론트엔드 컨테이너 실행 및 백엔드 연동</a></details><details><summary>7-4. Nginx Reverse Proxy 구축</summary><a href="chapter07-unit04.html#c7-4-1">STEP 01. 포트 확인 및 설정 환경 준비</a><a href="chapter07-unit04.html#c7-4-2">STEP 02. nginx/default.conf 작성</a><a href="chapter07-unit04.html#c7-4-3">STEP 03. Nginx 컨테이너 실행 및 통합 통신 검증</a></details><details><summary>7-5. Docker Compose 통합 배포 환경 구성</summary><a href="chapter07-unit05.html#c7-5-1">STEP 01. MariaDB 초기화 SQL 작성</a><a href="chapter07-unit05.html#c7-5-2">STEP 02. 운영 환경변수 및 Secret 구성</a><a href="chapter07-unit05.html#c7-5-3">STEP 03. compose.yaml 전체 작성</a><a href="chapter07-unit05.html#c7-5-4">STEP 04. Docker Compose 설정 검증</a></details><details><summary>7-6. Docker Compose 통합 서비스 배포</summary><a href="chapter07-unit06.html#c7-6-1">STEP 01. 기존 개별 실습 컨테이너 정리</a><a href="chapter07-unit06.html#c7-6-2">STEP 02. Docker Compose 통합 이미지 빌드</a><a href="chapter07-unit06.html#c7-6-3">STEP 03. 전체 서비스 실행</a><a href="chapter07-unit06.html#c7-6-4">STEP 04. Health Check(상태 검사) 및 데이터베이스 검증</a><a href="chapter07-unit06.html#c7-6-5">STEP 05. 회원관리 CRUD 통합 실습</a><a href="chapter07-unit06.html#c7-6-6">STEP 06. 재배포 및 데이터 영속성 검증</a></details><details><summary>7-7. 배포 설정 GitHub 등록 및 협업</summary><a href="chapter07-unit07.html#c7-7-1">STEP 01. 변경 파일 및 민감정보 보안 검토</a><a href="chapter07-unit07.html#c7-7-2">STEP 02. README.md 운영 배포 문서 작성</a><a href="chapter07-unit07.html#c7-7-3">STEP 03. 배포 설정 Commit 및 Push</a><a href="chapter07-unit07.html#c7-7-4">STEP 04. Pull Request 생성</a><a href="chapter07-unit07.html#c7-7-5">STEP 05. 팀원 코드 검토 및 승인</a><a href="chapter07-unit07.html#c7-7-6">STEP 06. Pull Request 병합</a><a href="chapter07-unit07.html#c7-7-7">STEP 07. 팀장 및 팀원 저장소 동기화</a></details></details><details><summary>Chapter 08. Portainer(컨테이너 통합 관리)</summary><details><summary>8-1. Portainer 설치 전 환경 검증</summary><a href="chapter08-unit01.html#c8-1-1">STEP 01. 기존 Docker 환경 및 서비스 상태 확인</a></details><details><summary>8-2. Portainer 설치 및 초기 설정</summary><a href="chapter08-unit02.html#c8-2-1">STEP 01. Portainer CE 설치 및 실행</a><a href="chapter08-unit02.html#c8-2-2">STEP 02. HTTPS 접속 및 관리자 계정 생성</a><a href="chapter08-unit02.html#c8-2-3">STEP 03. Docker 관리 환경 연결</a></details><details><summary>8-3. Portainer 기능별 관리 실습</summary><a href="chapter08-unit03.html#c8-3-1">STEP 01. Dashboard(대시보드) 분석</a><a href="chapter08-unit03.html#c8-3-2">STEP 02. Containers(컨테이너) 관리</a><a href="chapter08-unit03.html#c8-3-3">STEP 03. Images(이미지) 관리</a><a href="chapter08-unit03.html#c8-3-4">STEP 04. Networks(네트워크) 관리</a><a href="chapter08-unit03.html#c8-3-5">STEP 05. Volumes(볼륨) 관리</a><a href="chapter08-unit03.html#c8-3-6">STEP 06. Stacks(스택) 관리</a><a href="chapter08-unit03.html#c8-3-7">STEP 07. Events(이벤트) 관리</a><a href="chapter08-unit03.html#c8-3-8">STEP 08. Host(호스트) 정보 관리</a></details></details><details><summary>Chapter 09. GitHub Actions 및 GHCR</summary><details><summary>9-1. GitHub Actions 기본 개념 및 첫 번째 Workflow 실행</summary><a href="chapter09-unit01.html#c9-1-1">STEP 01. GitHub 저장소 상태 검증</a><a href="chapter09-unit01.html#c9-1-2">STEP 02. GitHub Actions 실행 환경 설정 검증</a><a href="chapter09-unit01.html#c9-1-3">STEP 03. 첫 번째 Workflow 작성 및 실행</a></details><details><summary>9-2. CI Workflow 구축</summary><a href="chapter09-unit02.html#c9-2-1">STEP 01. CI 설정 및 YAML 작성</a></details><details><summary>9-3. 실제 CI 실행 결과 분석 및 소스 코드 수정</summary><a href="chapter09-unit03.html#c9-3-1">STEP 01. 실패한 CI 분석</a><a href="chapter09-unit03.html#c9-3-2">STEP 02. CI 재실행 검증</a></details><details><summary>9-4. Pull Request와 CI 자동 검증 연동</summary><a href="chapter09-unit04.html#c9-4-1">STEP 01. PR #3 작성 및 승인</a></details><details><summary>9-5. Ruleset 및 필수 검사 설정</summary><a href="chapter09-unit05.html#c9-5-1">STEP 01. main 브랜치 보호</a></details><details><summary>9-6. GHCR 개념 및 활용</summary><a href="chapter09-unit06.html#c9-6-1">STEP 01. Registry 환경 및 인증</a><a href="chapter09-unit06.html#c9-6-2">STEP 02. 수동 이미지 등록 및 검증</a></details><details><summary>9-7. Docker 이미지 자동 빌드 및 GHCR 등록</summary><a href="chapter09-unit07.html#c9-7-1">STEP 01. 패키지 권한 및 Workflow 수정</a><a href="chapter09-unit07.html#c9-7-2">STEP 02. PR #4 및 자동 등록</a><a href="chapter09-unit07.html#c9-7-3">STEP 03. GHCR 이미지 기반 배포</a></details></details><details><summary>Chapter 10. Kubernetes(K3s)</summary><details><summary>10-1. Kubernetes 개념 및 전체 아키텍처</summary><a href="chapter10-unit01.html#c10-1-1">STEP 01. Docker Compose와 Kubernetes의 차이</a><a href="chapter10-unit01.html#c10-1-2">STEP 02. Kubernetes와 K3s의 관계</a><a href="chapter10-unit01.html#c10-1-3">STEP 03. K3s 설치 전 서버 환경 확인</a></details><details><summary>10-2. K3s 설치 및 클러스터 구축</summary><a href="chapter10-unit02.html#c10-2-1">STEP 01. 설치 환경 최종 점검</a><a href="chapter10-unit02.html#c10-2-2">STEP 02. K3s 설정 파일 작성 및 설치</a><a href="chapter10-unit02.html#c10-2-3">STEP 03. 클러스터 내부 구성 요소 검증</a></details><details><summary>10-3. Pod 생성 및 내부 구조</summary><a href="chapter10-unit03.html#c10-3-1">STEP 01. Pod 선언과 생성</a><a href="chapter10-unit03.html#c10-3-2">STEP 02. Pod 내부 및 포트 전달</a><a href="chapter10-unit03.html#c10-3-3">STEP 03. Pod 생명주기</a></details><details><summary>10-4. Deployment 및 ReplicaSet</summary><a href="chapter10-unit04.html#c10-4-1">STEP 01. Deployment 생성과 복제본 관리</a><a href="chapter10-unit04.html#c10-4-2">STEP 02. Rolling Update 및 Rollback</a></details><details><summary>10-5. Service 및 Ingress</summary><a href="chapter10-unit05.html#c10-5-1">STEP 01. ClusterIP와 EndpointSlice</a><a href="chapter10-unit05.html#c10-5-2">STEP 02. NodePort 외부 접속</a><a href="chapter10-unit05.html#c10-5-3">STEP 03. Helm 및 Traefik 설치</a><a href="chapter10-unit05.html#c10-5-4">STEP 04. Ingress 라우팅 검증</a></details><details><summary>10-6. ConfigMap 및 Secret</summary><a href="chapter10-unit06.html#c10-6-1">STEP 01. ConfigMap 환경변수와 파일</a><a href="chapter10-unit06.html#c10-6-2">STEP 02. Secret 구성 및 사용</a></details><details><summary>10-7. StorageClass · PV · PVC</summary><a href="chapter10-unit07.html#c10-7-1">STEP 01. StorageClass 및 PVC 생성</a><a href="chapter10-unit07.html#c10-7-2">STEP 02. PV 연결 및 Retain 정책</a><a href="chapter10-unit07.html#c10-7-3">STEP 03. 데이터 영속성 최종 검증</a></details><details><summary>10-8. GHCR Private Registry 인증</summary><a href="chapter10-unit08.html#c10-8-1">STEP 01. 임시 인증 디렉터리 준비</a><a href="chapter10-unit08.html#c10-8-2">STEP 02. Secret 생성 및 이미지 Pull</a><a href="chapter10-unit08.html#c10-8-3">STEP 03. 비루트 실행 및 보안 검증</a></details><details><summary>10-9. python-fullstack Kubernetes 배포</summary><a href="chapter10-unit09.html#c10-9-1">STEP 01. 기존 프로젝트 및 환경 분석</a><a href="chapter10-unit09.html#c10-9-2">STEP 02. ConfigMap과 DB Secret</a><a href="chapter10-unit09.html#c10-9-3">STEP 03. MariaDB Deployment 및 Service</a><a href="chapter10-unit09.html#c10-9-4">STEP 04. Backend 배포 및 연결 검증</a><a href="chapter10-unit09.html#c10-9-5">STEP 05. Frontend 배포 및 내부 API</a><a href="chapter10-unit09.html#c10-9-6">STEP 06. Ingress와 NodePort 외부 접속</a><a href="chapter10-unit09.html#c10-9-7">STEP 07. CRUD 및 DB 영속성</a><a href="chapter10-unit09.html#c10-9-8">STEP 08. NetworkPolicy 및 최종 검증</a></details><details><summary>10-10. Scale · Rolling Update · HPA</summary><a href="chapter10-unit10.html#c10-10-1">STEP 01. Backend 수동 확장 및 부하 분산</a><a href="chapter10-unit10.html#c10-10-2">STEP 02. Frontend 확장 및 축소</a><a href="chapter10-unit10.html#c10-10-3">STEP 03. Rolling Update 및 이미지 검증</a><a href="chapter10-unit10.html#c10-10-4">STEP 04. Rollback 및 선언 파일 비교</a><a href="chapter10-unit10.html#c10-10-5">STEP 05. HPA 구성과 Metrics Server</a><a href="chapter10-unit10.html#c10-10-6">STEP 06. 자동 확장·축소 및 운영 상태 복구</a></details></details><details><summary>Chapter 11. Full Stack 기능 확장</summary><details><summary>11-1. GitHub 협업 환경 재구성</summary><a href="chapter11-unit01.html#c11-1-1">STEP 01. 조장·조원 작업 환경 확인</a><a href="chapter11-unit01.html#c11-1-2">STEP 02. SSH 인증 별칭 설정</a><a href="chapter11-unit01.html#c11-1-3">STEP 03. 원격 저장소 및 main 동기화</a></details><details><summary>11-2. 조원 전용 Docker Compose 개발 환경</summary><a href="chapter11-unit02.html#c11-2-1">STEP 01. 환경 점검 및 Override</a><a href="chapter11-unit02.html#c11-2-2">STEP 02. Secret 권한 및 병합 검증</a><a href="chapter11-unit02.html#c11-2-3">STEP 03. 이미지 빌드 및 개발 환경 실행</a></details><details><summary>11-3. Issue 등록 및 인증 기능 설계</summary><a href="chapter11-unit03.html#c11-3-1">STEP 01. Issue 및 feature/auth</a></details><details><summary>11-4. MariaDB 인증 테이블 및 Migration</summary><a href="chapter11-unit04.html#c11-4-1">STEP 01. 인증 스키마 확장</a></details><details><summary>11-5. Backend 회원가입 및 로그인 개발</summary><a href="chapter11-unit05.html#c11-5-1">STEP 01. Repository 및 Service</a><a href="chapter11-unit05.html#c11-5-2">STEP 02. Route 및 애플리케이션 연결</a><a href="chapter11-unit05.html#c11-5-3">STEP 03. 인증 API 검증</a></details><details><summary>11-6. Frontend 인증 화면 개발</summary><a href="chapter11-unit06.html#c11-6-1">STEP 01. API 모듈과 인증 Hook 및 폼</a><a href="chapter11-unit06.html#c11-6-2">STEP 02. 대시보드 및 스타일 연결</a><a href="chapter11-unit06.html#c11-6-3">STEP 03. 빌드 및 브라우저 통합 검증</a></details><details><summary>11-7. 관리자 권한 및 개인정보 수정</summary><a href="chapter11-unit07.html#c11-7-1">STEP 01. 관리자 권한 부여</a><a href="chapter11-unit07.html#c11-7-2">STEP 02. 개인정보 수정 API 및 Hook</a><a href="chapter11-unit07.html#c11-7-3">STEP 03. 개인정보 수정 화면 통합</a></details><details><summary>11-8. 통합 테스트 및 GitHub PR 협업</summary><a href="chapter11-unit08.html#c11-8-1">STEP 01. 초기화 SQL 및 공통 Compose 설정</a><a href="chapter11-unit08.html#c11-8-2">STEP 02. Commit 및 PR 생성</a><a href="chapter11-unit08.html#c11-8-3">STEP 03. 승인 및 main 병합</a></details></details><details><summary>Chapter 12. Kubernetes CI/CD 자동 배포</summary><details><summary>12-1. CI/CD 전체 아키텍처 및 배포 전략</summary><a href="chapter12-unit01.html#c12-1-1">STEP 01. CI와 CD의 개념 및 필요성</a><a href="chapter12-unit01.html#c12-1-2">STEP 02. GitHub Actions · GHCR · Runner · K3s 연결 구조</a></details><details><summary>12-2. GitHub Actions CI 및 GHCR 이미지 확인</summary><a href="chapter12-unit02.html#c12-2-1">STEP 01. PR #6 병합 및 CI #11 실행 결과</a><a href="chapter12-unit02.html#c12-2-2">STEP 02. GHCR 이미지 태그 확인 및 조장 소스 동기화</a></details><details><summary>12-3. Kubernetes MariaDB 백업 및 Migration</summary><a href="chapter12-unit03.html#c12-3-1">STEP 01. 기존 MariaDB 데이터 백업</a><a href="chapter12-unit03.html#c12-3-2">STEP 02. 인증 스키마 Migration 및 기존 회원 데이터 검증</a></details><details><summary>12-4. HTTPS 및 TLS 인증서 설정</summary><a href="chapter12-unit04.html#c12-4-1">STEP 01. 기존 ConfigMap 및 Ingress 확인</a><a href="chapter12-unit04.html#c12-4-2">STEP 02. 인증 환경변수 추가</a><a href="chapter12-unit04.html#c12-4-3">STEP 03. TLS 인증서 생성 및 Secret 등록</a><a href="chapter12-unit04.html#c12-4-4">STEP 04. HTTPS Ingress 적용</a></details><details><summary>12-5. 신규 이미지 수동 배포 및 서비스 검증</summary><a href="chapter12-unit05.html#c12-5-1">STEP 01. Backend·Frontend 이미지 변경</a><a href="chapter12-unit05.html#c12-5-2">STEP 02. Rolling Update 및 배포 상태 확인</a><a href="chapter12-unit05.html#c12-5-3">STEP 03. HTTPS 접속 및 Windows 인증서 등록</a><a href="chapter12-unit05.html#c12-5-4">STEP 04. Traefik 기본 인증서 문제 분석</a><a href="chapter12-unit05.html#c12-5-5">STEP 05. Helm File Provider 설정 및 적용</a><a href="chapter12-unit05.html#c12-5-6">STEP 06. HTTPS 인증서 최종 검증</a><a href="chapter12-unit05.html#c12-5-7">STEP 07. 회원가입·로그인·관리자 기능 검증</a></details><details><summary>12-6. Self-hosted Runner 및 RBAC 권한 설정</summary><a href="chapter12-unit06.html#c12-6-1">STEP 01. Runner 필요성 및 전용 Linux 계정 생성</a><a href="chapter12-unit06.html#c12-6-2">STEP 02. GitHub Runner 설치 및 무결성 검증</a><a href="chapter12-unit06.html#c12-6-3">STEP 03. Runner 등록 및 연결 확인</a><a href="chapter12-unit06.html#c12-6-4">STEP 04. ServiceAccount · Role · RoleBinding 작성</a><a href="chapter12-unit06.html#c12-6-5">STEP 05. Runner 전용 Kubeconfig 생성</a><a href="chapter12-unit06.html#c12-6-6">STEP 06. 최소 권한 및 Kubernetes 접근 검증</a></details><details><summary>12-7. GitHub Actions CD Workflow 작성</summary><a href="chapter12-unit07.html#c12-7-1">STEP 01. 기존 CI Workflow 분석</a><a href="chapter12-unit07.html#c12-7-2">STEP 02. Kubernetes 자동 배포 Job 추가</a><a href="chapter12-unit07.html#c12-7-3">STEP 03. Branch Protection 및 feature 브랜치 Push</a><a href="chapter12-unit07.html#c12-7-4">STEP 04. PR #7 생성·검토·병합</a></details><details><summary>12-8. Kubernetes 자동 배포 및 결과 검증</summary><a href="chapter12-unit08.html#c12-8-1">STEP 01. GitHub Actions 자동 배포 실행</a><a href="chapter12-unit08.html#c12-8-2">STEP 02. GHCR 이미지 및 Kubernetes 배포 결과 확인</a><a href="chapter12-unit08.html#c12-8-3">STEP 03. 브라우저 최종 서비스 검증</a></details><details><summary>12-9. Runner 등록 해제 및 Jenkins 실습 준비</summary><a href="chapter12-unit09.html#c12-9-1">STEP 01. Self-hosted Runner 등록 해제</a><a href="chapter12-unit09.html#c12-9-2">STEP 02. 로컬 인증정보 및 배포 권한 정리</a><a href="chapter12-unit09.html#c12-9-3">STEP 03. GitHub Actions CD 비활성화</a><a href="chapter12-unit09.html#c12-9-4">STEP 04. PR #8 병합 및 기존 CI 유지 확인</a></details></details><details><summary>Chapter 13. Jenkins CI/CD 구축</summary><details><summary>13-1. Jenkins 개념 및 아키텍처</summary><a href="chapter13-unit01.html#c13-1-1">STEP 01. GitHub Actions와 Jenkins 비교</a><a href="chapter13-unit01.html#c13-1-2">STEP 02. Jenkins 핵심 구성 요소</a><a href="chapter13-unit01.html#c13-1-3">STEP 03. 전체 학습 목차</a></details><details><summary>13-2. Docker 기반 Jenkins 설치</summary><a href="chapter13-unit02.html#c13-2-1">STEP 01. Jenkins 설치 환경 구성</a><a href="chapter13-unit02.html#c13-2-2">STEP 02. 설치 디렉터리 생성 및 포트 확인</a><a href="chapter13-unit02.html#c13-2-3">STEP 03. Compose 설정 작성 및 검증</a><a href="chapter13-unit02.html#c13-2-4">STEP 04. 이미지 다운로드 및 컨테이너 실행</a><a href="chapter13-unit02.html#c13-2-5">STEP 05. 실행 환경 및 저장소 검증</a><a href="chapter13-unit02.html#c13-2-6">STEP 06. SSH 터널 및 브라우저 접속</a></details><details><summary>13-3. Jenkins 초기 설정 및 플러그인 설치</summary><a href="chapter13-unit03.html#c13-3-1">STEP 01. 초기 관리자 인증</a><a href="chapter13-unit03.html#c13-3-2">STEP 02. 플러그인 이론 및 설치 방식</a><a href="chapter13-unit03.html#c13-3-3">STEP 03. 추천 플러그인 설치</a><a href="chapter13-unit03.html#c13-3-4">STEP 04. 관리자 계정 생성</a><a href="chapter13-unit03.html#c13-3-5">STEP 05. Jenkins URL 설정</a><a href="chapter13-unit03.html#c13-3-6">STEP 06. Dashboard 구조 분석</a><a href="chapter13-unit03.html#c13-3-7">STEP 07. AI Vision 필수 플러그인 확인</a><a href="chapter13-unit03.html#c13-3-8">STEP 08. 보안 및 시스템 설정</a><a href="chapter13-unit03.html#c13-3-9">STEP 09. 최종 초기 설정 검증</a></details><details><summary>13-4. Credentials 인증 설정</summary><a href="chapter13-unit04.html#c13-4-1">STEP 01. 인증 정보 분리 및 GitHub 소스 인증</a><a href="chapter13-unit04.html#c13-4-2">STEP 02. GHCR Push 토큰 생성</a><a href="chapter13-unit04.html#c13-4-3">STEP 03. GHCR 인증 정보 등록</a><a href="chapter13-unit04.html#c13-4-4">STEP 04. Kubernetes ServiceAccount 및 RBAC</a><a href="chapter13-unit04.html#c13-4-5">STEP 05. Jenkins 네트워크 및 UFW 방화벽</a><a href="chapter13-unit04.html#c13-4-6">STEP 06. 단기 토큰 및 Kubernetes 인증 검증</a><a href="chapter13-unit04.html#c13-4-7">STEP 07. Jenkins 데이터 백업</a><a href="chapter13-unit04.html#c13-4-8">STEP 08. Jenkins 사용자 정의 이미지</a><a href="chapter13-unit04.html#c13-4-9">STEP 09. Kubernetes 배포용 Credentials 등록</a></details><details><summary>13-5. GitHub 연동 및 사용자 권한 분리</summary><a href="chapter13-unit05.html#c13-5-1">STEP 01. GitHub·Jenkins 계정 및 권한 구조</a><a href="chapter13-unit05.html#c13-5-2">STEP 02. Role-Based Authorization Strategy 설치</a><a href="chapter13-unit05.html#c13-5-3">STEP 03. 팀장·팀원 계정 생성</a><a href="chapter13-unit05.html#c13-5-4">STEP 04. Jenkins 보안 및 역할 기반 접근 제어</a><a href="chapter13-unit05.html#c13-5-5">STEP 05. Global Roles 생성</a><a href="chapter13-unit05.html#c13-5-6">STEP 06. Assign Roles 역할 할당</a><a href="chapter13-unit05.html#c13-5-7">STEP 07. GitHub 연동 및 Pipeline 생성</a></details><details><summary>13-6. Jenkinsfile 작성 및 Pipeline 구성</summary><a href="chapter13-unit06.html#c13-6-1">STEP 01. 기존 GitHub 저장소 및 개발 환경 확인</a><a href="chapter13-unit06.html#c13-6-2">STEP 02. Docker Socket 연결 및 그룹 권한 설정</a><a href="chapter13-unit06.html#c13-6-3">STEP 03. Declarative Pipeline 문법 및 동작 원리</a><a href="chapter13-unit06.html#c13-6-4">STEP 04. Jenkinsfile 전체 작성 및 설정 분석</a><a href="chapter13-unit06.html#c13-6-5">STEP 05. Git Commit 및 Push</a><a href="chapter13-unit06.html#c13-6-6">STEP 06. Pull Request 검토 및 병합</a><a href="chapter13-unit06.html#c13-6-7">STEP 07. Jenkins Executor 설정 및 최초 빌드</a></details><details><summary>13-7. Docker Build 및 GHCR Push</summary><a href="chapter13-unit07.html#c13-7-1">STEP 01. Checkout 및 이미지 태그 생성</a><a href="chapter13-unit07.html#c13-7-2">STEP 02. Backend Validation</a><a href="chapter13-unit07.html#c13-7-3">STEP 03. Frontend Validation</a><a href="chapter13-unit07.html#c13-7-4">STEP 04. Backend Docker Build</a><a href="chapter13-unit07.html#c13-7-5">STEP 05. Frontend Docker Build</a><a href="chapter13-unit07.html#c13-7-6">STEP 06. GHCR 인증 및 이미지 Push</a><a href="chapter13-unit07.html#c13-7-7">STEP 07. 이미지 Tag 및 Digest 확인</a></details><details><summary>13-8. Kubernetes 배포 및 서비스 검증</summary><a href="chapter13-unit08.html#c13-8-1">STEP 01. 팀장 배포 승인</a><a href="chapter13-unit08.html#c13-8-2">STEP 02. Kubernetes 인증 정보 연결</a><a href="chapter13-unit08.html#c13-8-3">STEP 03. Backend Rolling Update</a><a href="chapter13-unit08.html#c13-8-4">STEP 04. Frontend Rolling Update</a><a href="chapter13-unit08.html#c13-8-5">STEP 05. Deployment 및 Pod 상태 검증</a><a href="chapter13-unit08.html#c13-8-6">STEP 06. 웹 서비스 및 기존 데이터 유지 확인</a><a href="chapter13-unit08.html#c13-8-7">STEP 07. Pipeline 최종 실행 결과 분석</a></details><details><summary>13-9. GitHub Actions와 Jenkins 비교</summary><a href="chapter13-unit09.html#c13-9-1">STEP 01. 전체 CI/CD 아키텍처 비교</a><a href="chapter13-unit09.html#c13-9-2">STEP 02. Workflow와 Jenkinsfile 비교</a><a href="chapter13-unit09.html#c13-9-3">STEP 03. Runner와 Executor 비교</a><a href="chapter13-unit09.html#c13-9-4">STEP 04. Secrets와 Credentials 비교</a><a href="chapter13-unit09.html#c13-9-5">STEP 05. 자동 실행과 수동 실행 비교</a><a href="chapter13-unit09.html#c13-9-6">STEP 06. 배포 승인 및 보안 구조 비교</a><a href="chapter13-unit09.html#c13-9-7">STEP 07. AI Vision 개발 프로젝트 적용 방안</a></details><details><summary>13-10. 팀장·팀원 CI/CD 통합 협업 실습</summary><a href="chapter13-unit10.html#c13-10-1">STEP 01. 최신 main 동기화</a><a href="chapter13-unit10.html#c13-10-2">STEP 02. Feature Branch 생성</a><a href="chapter13-unit10.html#c13-10-3">STEP 03. AI Vision 웹 화면 수정</a><a href="chapter13-unit10.html#c13-10-4">STEP 04. Commit 및 Push</a><a href="chapter13-unit10.html#c13-10-5">STEP 05. Pull Request 생성</a><a href="chapter13-unit10.html#c13-10-6">STEP 06. CI 결과 확인 및 Review·Merge</a><a href="chapter13-unit10.html#c13-10-7">STEP 07. Jenkins 접근 권한 확인</a><a href="chapter13-unit10.html#c13-10-8">STEP 08. Jenkins Build #4 실행</a><a href="chapter13-unit10.html#c13-10-9">STEP 09. GHCR Push 및 배포 승인</a><a href="chapter13-unit10.html#c13-10-10">STEP 10. Kubernetes 배포 및 웹 서비스 검증</a></details></details></aside><main><div class="crumb">Chapter 11 / 단원 11-7</div><h1>Chapter 11. Full Stack 기능 확장</h1><h2>11-7. 관리자 권한 및 개인정보 수정</h2><p>원본 인증 코드에 포함된 AI Vision 메뉴 자리표시자는 유지하며 AI Vision 기능 개발은 제외한다.</p><article id="c11-7-1"><div class="eyebrow">STEP 01</div><h2>관리자 권한 부여</h2><section><h3>01 OBJECTIVE — 교육 목적</h3><p>관리자 권한 부여의 구성과 검증 방법을 이해한다.</p></section><section><h3>02 THEORY — 이론 및 동작 원리</h3><p>일반 회원은 관리자 권한을 스스로 부여할 수 없어야 한다. 서버의 역할 검증과 화면 표시를 별도로 확인한다.</p><h4>관리자 권한 — 상세 이론</h4><p>최초 관리자 부여는 승인된 DB 관리자만 수행한다. 일반 회원의 입력값으로 role을 변경할 수 없어야 한다. 화면과 API 양쪽에서 권한을 확인한다.</p><figure class="topology"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 410" width="100%" role="img" aria-label="STEP 11-7-1 구성 관계"><defs><linearGradient id="top164-11-7-1-g" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#e5effb"/></linearGradient></defs><rect x="2" y="2" width="896" height="406" rx="16" fill="#f4f8fd" stroke="#b6c9e0"/><text x="22" y="28" font-size="17" font-weight="bold" fill="#17365d">STEP 11-7-1 · 구성 관계</text><rect x="254" y="45" width="400" height="76" rx="12" fill="#dce5ef"/><rect x="250" y="40" width="400" height="76" rx="12" fill="url(#top164-11-7-1-g)" stroke="#2563a0" stroke-width="2"/><text x="450.0" y="71" text-anchor="middle" font-size="20" font-weight="bold" fill="#17365d">승인된 실습 계정</text><text x="450.0" y="95" text-anchor="middle" font-size="16" fill="#334155">입력 / 조건</text><rect x="254" y="150" width="400" height="76" rx="12" fill="#dce5ef"/><rect x="250" y="145" width="400" height="76" rx="12" fill="url(#top164-11-7-1-g)" stroke="#b91c1c" stroke-width="3"/><g aria-hidden="true" transform="translate(262 168)"><rect width="30" height="30" rx="7" fill="#ffffff" stroke="#9ab7d4"/><g transform="translate(5 5) scale(.83)" fill="none" stroke="#245b86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 4v7c0 5-9 9-9 9s-9-4-9-9V6zM8 12l3 3 5-6"/></g></g><text x="450.0" y="176" text-anchor="middle" font-size="20" font-weight="bold" fill="#17365d">관리자 권한 부여</text><text x="450.0" y="200" text-anchor="middle" font-size="16" fill="#334155">현재 학습 대상</text><path d="M450 116 V145 M450 221 V250 H220 V270 M450 250 H680 V270" fill="none" stroke="#2563a0" stroke-width="3"/><rect x="24" y="275" width="400" height="76" rx="12" fill="#dce5ef"/><rect x="20" y="270" width="400" height="76" rx="12" fill="url(#top164-11-7-1-g)" stroke="#2563a0" stroke-width="2"/><g aria-hidden="true" transform="translate(32 293)"><rect width="30" height="30" rx="7" fill="#ffffff" stroke="#9ab7d4"/><g transform="translate(5 5) scale(.83)" fill="none" stroke="#245b86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 4v7c0 5-9 9-9 9s-9-4-9-9V6zM8 12l3 3 5-6"/></g></g><text x="220.0" y="301" text-anchor="middle" font-size="20" font-weight="bold" fill="#17365d">members 권한 변경</text><text x="220.0" y="325" text-anchor="middle" font-size="16" fill="#334155">관련 구성 / 결과</text><rect x="484" y="275" width="400" height="76" rx="12" fill="#dce5ef"/><rect x="480" y="270" width="400" height="76" rx="12" fill="url(#top164-11-7-1-g)" stroke="#2563a0" stroke-width="2"/><text x="680.0" y="301" text-anchor="middle" font-size="20" font-weight="bold" fill="#17365d">관리자 API 접근 검사</text><text x="680.0" y="325" text-anchor="middle" font-size="16" fill="#334155">관련 구성 / 결과</text><text x="450" y="383" text-anchor="middle" font-size="17" fill="#17365d">서버에서 권한을 검사</text></svg><figcaption>그림 3534. STEP 11-7-1 구성 관계 개념도 — 연결선은 관련 구성과 조건을 나타내며 실제 패킷 경로를 의미하지 않습니다.</figcaption></figure><div class="learning-model advanced-model" data-model="auth-role"><h4>인터랙티브 학습 — 로그인과 관리자 인가</h4><p>개념 모형 · 실제 서버를 변경하지 않습니다. 역할 전환은 가상 계정 선택이며 실제 회원의 권한 변경이 아닙니다. 유효한 로그인과 서버 측 역할 검사를 가정합니다.</p><div class="learning-flow linked-topology"><span class="linked-node" data-resource="0">사용자<small>초기 상태</small></span><span class="linked-node" data-resource="1">인증 검사<small>초기 상태</small></span><span class="linked-node" data-resource="2">서버 역할 검사<small>초기 상태</small></span><span class="linked-node" data-resource="3">관리 API<small>초기 상태</small></span></div><button type="button" data-op="login">로그인 / 로그아웃</button><button type="button" data-op="role">회원 / 관리자 전환</button><button type="button" data-op="request">관리 API 요청</button><div class="learning-result" aria-live="polite"></div><button type="button" class="learning-reset">초기화</button></div><h4>핵심 이론 및 실습과의 연결</h4><p>관리자 권한은 서버가 신뢰하는 회원 역할로 판단해야 한다. 역할 변경은 대상 회원을 정확히 식별하고 최소 범위로 수행한다.</p><h4>핵심 용어 설명</h4><table><thead><tr><th>핵심 용어</th><th>의미 및 역할</th></tr></thead><tbody><tr><td>Role(역할)</td><td> 권한 구분</td></tr><tr><td>Authorization(인가)</td><td> 접근 허용 판단</td></tr></tbody></table><h4>기능 및 확인 항목 비교</h4><table><thead><tr><th>항목</th><th>기능 및 특징</th></tr></thead><tbody><tr><td>인증</td><td> 사용자 확인</td></tr><tr><td>인가</td><td> 기능 허용</td></tr><tr><td>관리자</td><td> 제한된 관리 권한</td></tr></tbody></table></section><section><h3>03 ENVIRONMENT — 실습 환경</h3><p>ai1060-7 / python-fullstack-member / kim8188 / 개발 포트 3001. 전체 파일 교체 시 nano에서 Alt+T → 붙여넣기 → Ctrl+O → Enter → Ctrl+X. 부분 수정은 기존 코드 유지.</p></section><section class="inputs"><h3>04 INPUT / OUTPUT — 실습 및 실행 결과 분석</h3><p class="analysis">실습 안전 확인 — 관리자 권한 부여는 승인된 실습 계정에만 수행한다. 일반 회원의 요청으로 role을 변경하지 않으며 조장 DB에는 적용하지 않는다.</p><button class="toggle">복사 버튼 숨기기</button><p><strong>3. 관리자 권한 부여</strong> </p><div class="file-code"><div class="bar">INPUT — sql · 참고 구조 — 파일 전체 교체 금지</div><pre><code>UPDATE members
+SET role = 'admin'
+WHERE email = 'admin-test@example.com'
+  AND is_active = TRUE
+  AND password_hash IS NOT NULL
+  AND role = 'member';</code></pre></div><p><strong>3. 관리자 권한 부여</strong> </p><p>기존 파일을 유지하고 지정된 위치만 수정합니다. Alt+T를 사용하지 않습니다.</p><div class="file-code"><div class="bar">INPUT — sql · 부분 수정 — 기존 코드 유지<button class="copy">복사</button></div><pre><code>exit;</code></pre></div><p class="analysis"><strong>원본 결과 설명:</strong> 정상입니다. **관리자 로그인 및 기존 회원관리 화면 연결에 성공했습니다.**</p><p><strong>GUI INPUT</strong> — 승인된 관리자 계정으로 회원관리 메뉴를 선택한다.</p><figure><button type="button" class="zoom" aria-label="그림 확대"><img alt="관리자 회원관리 화면" src="assets/ch11-3197.png" style="max-width:100%"/></button><figcaption>그림 3197. 관리자 회원관리 화면 — 실제 캡처</figcaption></figure><p class="analysis"><strong>OUTPUT — 실제 화면 분석:</strong> 관리자 계정에서 회원관리 메뉴와 전체 회원 5명 표시를 확인한다. 서버 측 권한 검사는 별도로 필요하다.</p></section><section><h3>05 TROUBLESHOOTING — 문제 해결</h3><p>실제 오류와 정상 결과를 구분하고 기존 조장 환경 및 DB를 변경하지 않는다.</p></section><section><h3>06 CHECK POINT — 핵심 확인 사항</h3><label><input type="checkbox"/> 관리자 권한 부여의 역할과 검증 기준을 설명할 수 있다.</label></section></article><article id="c11-7-2"><div class="eyebrow">STEP 02</div><h2>개인정보 수정 API 및 Hook(훅)</h2><section><h3>01 OBJECTIVE — 교육 목적</h3><p>개인정보 수정 API 및 Hook의 구성과 검증 방법을 이해한다.</p></section><section><h3>02 THEORY — 이론 및 동작 원리</h3><p>PATCH는 일부 필드 수정에 사용한다. 로그인 세션의 사용자 ID를 기준으로 수정하고 허용 필드를 제한한다. Hook 반환 객체에 수정 함수를 포함해야 한다.</p><h4>개인정보 수정 — 상세 이론</h4><p>PATCH는 일부 필드 변경이다. 세션에서 확인한 사용자 ID를 기준으로 이름·전화번호만 변경한다. Hook에 함수를 선언하는 것과 반환 객체에 노출하는 것은 별개다.</p><figure><button type="button" class="zoom" aria-label="그림 확대"><img alt="개인정보 수정과 권한 검사" src="assets/ch11/fig3192.svg" style="max-width:100%;height:auto"/></button><figcaption>그림 3192. 개인정보 수정과 권한 검사 — 원본 설정과 소스에 기반한 학습용 구성도 (클릭하여 원본 보기)</figcaption></figure><h4>핵심 이론 및 실습과의 연결</h4><p>개인정보 수정은 인증된 세션에서 회원 식별자를 얻고 허용된 필드만 갱신한다. PATCH 경로와 프론트 API 및 Hook 반환값을 일치시킨다.</p><h4>핵심 용어 설명</h4><table><thead><tr><th>핵심 용어</th><th>의미 및 역할</th></tr></thead><tbody><tr><td>PATCH(부분 수정)</td><td> 일부 필드 변경</td></tr><tr><td>Validation(검증)</td><td> 입력 조건 확인</td></tr></tbody></table><h4>기능 및 확인 항목 비교</h4><table><thead><tr><th>항목</th><th>기능 및 특징</th></tr></thead><tbody><tr><td>Repository</td><td> SQL 수정</td></tr><tr><td>Service</td><td> 인증 및 검증</td></tr><tr><td>Route</td><td> HTTP 연결</td></tr></tbody></table></section><section><h3>03 ENVIRONMENT — 실습 환경</h3><p>ai1060-7 / python-fullstack-member / kim8188 / 개발 포트 3001. 전체 파일 교체 시 nano에서 Alt+T → 붙여넣기 → Ctrl+O → Enter → Ctrl+X. 부분 수정은 기존 코드 유지.</p></section><section class="inputs"><h3>04 INPUT / OUTPUT — 실습 및 실행 결과 분석</h3><button class="toggle">복사 버튼 숨기기</button><p><strong>2. auth_repository.py 수정</strong> </p><div class="file-code"><div class="bar">INPUT — bash · 원본 안내 코드 — 전체 파일 또는 부분 수정은 앞의 원본 설명 참조 <button class="copy">복사</button></div><pre><code>nano backend/repositories/auth_repository.py</code></pre></div><p><strong>2. auth_repository.py 수정</strong> backend/repositories/auth_repository.py</p><p>기존 파일을 유지하고 지정된 위치만 수정합니다. Alt+T를 사용하지 않습니다.</p><div class="file-code"><div class="bar">INPUT — python · 부분 수정 — 기존 코드 유지<button class="copy">복사</button></div><pre><code># --------------------------------------------------------
+    # 로그인 회원 개인정보 수정
+    #
+    # member_id:
+    #   Backend에서 인증된 세션으로 확인한 회원 ID
+    #
+    # name:
+    #   변경할 회원 이름
+    #
+    # phone:
+    #   변경할 전화번호
+    #
+    # 브라우저에서 전달한 회원 ID를 신뢰하지 않는다.
+    # 이메일, 비밀번호, 회원 권한은 수정하지 않는다.
+    # --------------------------------------------------------
+
+<span class="code-mark core">    def update_profile(self, member_id, name, phone):</span>
+
+        # UPDATE SQL 작성
+        #
+        # is_active = TRUE:
+        #   활성화된 회원만 수정할 수 있도록 제한한다.
+        #
+        # %s:
+        #   PyMySQL의 Parameter Binding(매개변수 바인딩)
+        #   SQL Injection(SQL 삽입 공격)을 방지한다.
+
+        update_sql = """
+<span class="code-mark core">            UPDATE members</span>
+            SET
+                name = %s,
+                phone = %s
+            WHERE id = %s
+              AND is_active = TRUE
+        """
+
+        # 수정된 회원 정보를 조회한다.
+        #
+        # password_hash는 조회 대상에서 제외한다.
+        # 인증에 필요한 공개 회원 정보만 반환한다.
+
+        select_sql = """
+            SELECT
+                id,
+                name,
+                email,
+                phone,
+                role
+            FROM members
+            WHERE id = %s
+              AND is_active = TRUE
+        """
+
+        # Transaction(트랜잭션)을 사용하여
+        # 정보 수정과 조회를 하나의 작업으로 처리한다.
+        #
+        # 정상 종료: COMMIT
+        # 예외 발생: ROLLBACK
+
+        with self.database.transaction() as connection:
+
+            with connection.cursor() as cursor:
+
+                # 회원 이름과 전화번호 수정
+
+                cursor.execute(
+                    update_sql,
+                    (name, phone, member_id)
+                )
+
+                # 수정된 회원 정보 조회
+                #
+                # 기존 값과 동일한 값을 입력한 경우에도
+                # 정상적으로 회원 정보를 반환한다.
+
+                cursor.execute(
+                    select_sql,
+                    (member_id,)
+                )
+
+                return cursor.fetchone()</code></pre></div><section class="code-guide"><h4>설정 및 핵심 코드 분석</h4><p>부분 수정: 기존 파일을 유지하고 지정된 위치만 변경한다. Alt+T 전체 삭제 금지. 필수는 이 실습의 구조 기준이며 변경 확인은 환경에 따라 적용한다.</p><div class="code-legend"><span class="code-label required">필수</span><span class="code-label core">핵심</span><span class="code-label change">변경 확인</span><span class="code-label keep">유지 권장</span></div><div class="code-table-wrap"><table><thead><tr><th>구분</th><th>줄 번호</th><th>실제 코드</th><th>역할 및 변경 기준</th></tr></thead><tbody><tr><td>핵심</td><td>17</td><td>def update_profile(self, member_id, name, phone):</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr><tr><td>핵심</td><td>29</td><td>UPDATE members</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr></tbody></table></div></section><p><strong>2. auth_service.py 수정</strong> </p><div class="file-code"><div class="bar">INPUT — bash · 원본 안내 코드 — 전체 파일 또는 부분 수정은 앞의 원본 설명 참조 <button class="copy">복사</button></div><pre><code>nano backend/services/auth_service.py</code></pre></div><p><strong>2. auth_service.py 수정</strong> backend/services/auth_service.py</p><p>기존 파일을 유지하고 지정된 위치만 수정합니다. Alt+T를 사용하지 않습니다.</p><div class="file-code"><div class="bar">INPUT — python · 부분 수정 — 기존 코드 유지<button class="copy">복사</button></div><pre><code># --------------------------------------------------------
+    # 로그인 회원 개인정보 수정
+    #
+    # token:
+    #   브라우저 인증 쿠키에서 전달받은 세션 토큰
+    #
+    # data:
+    #   브라우저에서 전달받은 JSON 데이터
+    #
+    # 수정 허용 항목:
+    #   name  : 회원 이름
+    #   phone : 전화번호
+    #
+    # 회원 ID, 이메일, 비밀번호, 권한은
+    # 이 메서드에서 수정할 수 없다.
+    # --------------------------------------------------------
+
+<span class="code-mark core">    def update_profile(self, token, data):</span>
+
+        # ----------------------------------------------------
+        # 1. 로그인 세션 인증
+        # ----------------------------------------------------
+
+        # 기존 authenticate() 메서드를 재사용한다.
+        #
+        # 유효하지 않은 토큰, 만료된 세션,
+        # 비활성화된 회원은 인증에 실패한다.
+
+<span class="code-mark core">        member = self.authenticate(token)</span>
+
+
+        # ----------------------------------------------------
+        # 2. 요청 데이터 형식 검증
+        # ----------------------------------------------------
+
+        # JSON 데이터가 Python Dictionary(딕셔너리)
+        # 형태인지 확인한다.
+
+        if not isinstance(data, dict):
+
+            raise ValidationError(
+                "Invalid profile data"
+            )
+
+
+        # ----------------------------------------------------
+        # 3. 수정 허용 항목 제한
+        # ----------------------------------------------------
+
+        # Allowlist(허용 목록)를 사용한다.
+        #
+        # name과 phone만 전달할 수 있다.
+        #
+        # id, email, role, password_hash 등의
+        # 필드가 포함된 요청은 거부한다.
+        #
+        # 이를 통해 Mass Assignment
+        # (허용되지 않은 필드의 일괄 수정)를 방지한다.
+
+        allowed_fields = {"name", "phone"}
+
+        if set(data.keys()) != allowed_fields:
+
+            raise ValidationError(
+                "Only name and phone can be updated"
+            )
+
+
+        # ----------------------------------------------------
+        # 4. 회원 이름 검증
+        # ----------------------------------------------------
+
+        # 기존 _validate_text() 메서드를 재사용한다.
+        #
+        # 빈 문자열 검사
+        # 문자열 자료형 검사
+        # 앞뒤 공백 제거
+        # 최대 50자 제한
+
+        name = self._validate_text(
+            data,
+            "name",
+            50
+        )
+
+
+        # ----------------------------------------------------
+        # 5. 전화번호 검증
+        # ----------------------------------------------------
+
+        # MariaDB members 테이블의
+        # phone VARCHAR(20) 설정에 맞춰 제한한다.
+
+        phone = self._validate_text(
+            data,
+            "phone",
+            20
+        )
+
+
+        # ----------------------------------------------------
+        # 6. 인증된 회원 ID 추출
+        # ----------------------------------------------------
+
+        # 브라우저에서 회원 ID를 전달받지 않는다.
+        #
+        # 인증된 세션에서 확인한 회원 ID를 사용한다.
+        # 다른 회원의 ID를 임의로 지정할 수 없다.
+
+        member_id = member["id"]
+
+
+        # ----------------------------------------------------
+        # 7. Repository 호출
+        # ----------------------------------------------------
+
+        # AuthRepository에서 MariaDB UPDATE를 실행한다.
+        #
+        # SQL 실행과 트랜잭션 처리는
+        # Repository 계층에서 담당한다.
+
+<span class="code-mark core">        updated_member = self.repository.update_profile(</span>
+            member_id,
+            name,
+            phone
+        )
+
+
+        # ----------------------------------------------------
+        # 8. 수정 결과 확인
+        # ----------------------------------------------------
+
+        # 회원이 삭제되었거나 비활성화되어
+        # 조회 결과가 없는 경우 인증 오류를 반환한다.
+
+        if updated_member is None:
+
+            raise Unauthorized(
+                "Invalid or expired session"
+            )
+
+
+        # ----------------------------------------------------
+        # 9. 수정된 회원 정보 반환
+        # ----------------------------------------------------
+
+        # 비밀번호 해시와 세션 토큰은 포함하지 않는다.
+        #
+        # 반환된 회원 정보는 Frontend의
+        # 로그인 회원 상태 갱신에 사용한다.
+
+        return updated_member</code></pre></div><section class="code-guide"><h4>설정 및 핵심 코드 분석</h4><p>부분 수정: 기존 파일을 유지하고 지정된 위치만 변경한다. Alt+T 전체 삭제 금지. 필수는 이 실습의 구조 기준이며 변경 확인은 환경에 따라 적용한다.</p><div class="code-legend"><span class="code-label required">필수</span><span class="code-label core">핵심</span><span class="code-label change">변경 확인</span><span class="code-label keep">유지 권장</span></div><div class="code-table-wrap"><table><thead><tr><th>구분</th><th>줄 번호</th><th>실제 코드</th><th>역할 및 변경 기준</th></tr></thead><tbody><tr><td>핵심</td><td>18</td><td>def update_profile(self, token, data):</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr><tr><td>핵심</td><td>29</td><td>member = self.authenticate(token)</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr><tr><td>핵심</td><td>122</td><td>updated_member = self.repository.update_profile(</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr></tbody></table></div></section><p><strong>3. auth_routes.py 수정</strong> </p><div class="file-code"><div class="bar">INPUT — bash · 원본 안내 코드 — 전체 파일 또는 부분 수정은 앞의 원본 설명 참조 <button class="copy">복사</button></div><pre><code>nano backend/routes/auth_routes.py</code></pre></div><p><strong>3. auth_routes.py 수정</strong> backend/routes/auth_routes.py</p><p>기존 파일을 유지하고 지정된 위치만 수정합니다. Alt+T를 사용하지 않습니다.</p><div class="file-code"><div class="bar">INPUT — python · 부분 수정 — 기존 코드 유지<button class="copy">복사</button></div><pre><code>return blueprint</code></pre></div><p><strong>3. auth_routes.py 수정</strong> backend/routes/auth_routes.py</p><div class="file-code"><div class="bar">INPUT — python · 부분 수정: 기존 create_auth_blueprint 내부에 추가 (Alt+T 금지)<button class="copy">복사</button></div><pre><code># --------------------------------------------------------
+    # 로그인 회원 개인정보 수정 API
+    #
+    # HTTP Method: PATCH
+    # URL: /api/auth/me
+    #
+    # 로그인한 회원의 이름과 전화번호를 수정한다.
+    #
+    # 회원 ID는 브라우저에서 전달받지 않고
+    # 인증된 세션을 통해 확인한다.
+    # --------------------------------------------------------
+
+<span class="code-mark core">    @blueprint.patch("/me")</span>
+<span class="code-mark core">    def update_profile():</span>
+
+        # ----------------------------------------------------
+        # 1. 인증 쿠키에서 세션 토큰 추출
+        # ----------------------------------------------------
+
+        # 기존 get_auth_token() 함수를 재사용한다.
+        #
+        # HttpOnly Cookie(HTTP 전용 쿠키)에 저장된
+        # 인증 토큰을 가져온다.
+
+        token = get_auth_token()
+
+
+        # ----------------------------------------------------
+        # 2. JSON 요청 데이터 추출
+        # ----------------------------------------------------
+
+        # 기존 get_json_data() 함수를 재사용한다.
+        #
+        # Content-Type과 JSON 데이터 형식을 확인한다.
+        #
+        # 수정 대상은 이름과 전화번호이다.
+
+        data = get_json_data()
+
+
+        # ----------------------------------------------------
+        # 3. Service 계층 호출
+        # ----------------------------------------------------
+
+        # Service 계층에서 다음 작업을 수행한다.
+        #
+        # - 로그인 세션 인증
+        # - 수정 허용 항목 확인
+        # - 이름 및 전화번호 검증
+        # - 인증된 회원 ID 확인
+        # - Repository 개인정보 수정 호출
+
+<span class="code-mark core">        member = service.update_profile(</span>
+            token,
+            data
+        )
+
+
+        # ----------------------------------------------------
+        # 4. 수정 결과 JSON 응답
+        # ----------------------------------------------------
+
+        # 수정된 회원 정보를 Frontend에 반환한다.
+        #
+        # Frontend는 반환된 회원 정보를 이용하여
+        # 대시보드와 로그인 회원 상태를 갱신한다.
+        #
+        # HTTP 200:
+        #   개인정보 수정 요청이 정상 처리되었음을 의미한다.
+        #
+        # 비밀번호 해시와 세션 토큰은 반환하지 않는다.
+
+        return jsonify({
+
+            "message": "Profile updated successfully",
+
+            "member": member
+
+        }), 200
+
+
+    return blueprint</code></pre></div><section class="code-guide"><h4>설정 및 핵심 코드 분석</h4><p>부분 수정: 기존 파일을 유지하고 지정된 위치만 변경한다. Alt+T 전체 삭제 금지. 필수는 이 실습의 구조 기준이며 변경 확인은 환경에 따라 적용한다.</p><div class="code-legend"><span class="code-label required">필수</span><span class="code-label core">핵심</span><span class="code-label change">변경 확인</span><span class="code-label keep">유지 권장</span></div><div class="code-table-wrap"><table><thead><tr><th>구분</th><th>줄 번호</th><th>실제 코드</th><th>역할 및 변경 기준</th></tr></thead><tbody><tr><td>핵심</td><td>13</td><td>@blueprint.patch(&quot;/me&quot;)</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr><tr><td>핵심</td><td>14</td><td>def update_profile():</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr><tr><td>핵심</td><td>53</td><td>member = service.update_profile(</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr></tbody></table></div></section><p class="analysis">원본의 정상 변수 처리 코드를 복원했습니다. 기존 함수 내부 들여쓰기를 유지하고 전체 파일을 덮어쓰지 않습니다.</p><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/docker-lab/python-fullstack-member$ <button class="copy">복사</button></div><pre><code>cat backend/routes/auth_routes.py</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과 (민감정보 마스킹 포함)</div><pre># ============================================================
+# auth_routes.py
+# 회원가입 및 로그인 인증 API
+#
+# GitHub Issue: #5
+# 개발 담당자: kim8188
+# 개발 브랜치: feature/auth
+# ============================================================
+
+from flask import (
+    Blueprint,
+    jsonify,
+    request,
+    current_app
+)
+
+from werkzeug.exceptions import Forbidden
+from exceptions import ValidationError
+
+
+# ------------------------------------------------------------
+# 1. 인증 쿠키 이름
+# ------------------------------------------------------------
+
+# 로그인 시 발급하고 인증 및 로그아웃 시 사용하는
+# 브라우저 쿠키의 이름이다.
+AUTH_COOKIE_NAME = "auth_token"
+
+
+# ------------------------------------------------------------
+# 2. 인증 쿠키 조회
+# ------------------------------------------------------------
+
+def get_auth_token():
+
+    # 브라우저가 HTTP 요청에 포함한 쿠키를 조회한다.
+    # 쿠키가 없으면 None을 반환한다.
+    #
+    # 이후 회원관리 API에서도 이 함수를 재사용한다.
+
+    return request.cookies.get(AUTH_COOKIE_NAME)
+
+
+# ------------------------------------------------------------
+# 3. CSRF 요청 방어
+# ------------------------------------------------------------
+
+def require_trusted_origin():
+
+    # CSRF(Cross-Site Request Forgery):
+    # 사용자가 로그인한 상태에서 다른 사이트가
+    # 사용자의 권한으로 요청을 보내는 공격이다.
+    #
+    # Origin 헤더를 서버에서 설정한 허용 주소와 비교한다.
+    # 클라이언트가 전달한 Host 헤더를 신뢰하지 않는다.
+
+    origin = request.headers.get("Origin")
+
+    allowed_origin = current_app.config.get(
+        "AUTH_ALLOWED_ORIGIN"
+    )
+
+    # 허용 주소가 설정되지 않았거나
+    # 요청 출처가 일치하지 않으면 요청을 거부한다.
+    #
+    # Origin이 없는 요청도 허용하지 않는다.
+
+    if (
+        not allowed_origin
+        or origin != allowed_origin
+    ):
+        raise Forbidden("Invalid request origin")
+
+
+# ------------------------------------------------------------
+# 4. 인증 Blueprint 생성
+# ------------------------------------------------------------
+
+def create_auth_blueprint(service):
+
+    # 기존 member_routes.py와 동일한 방식으로
+    # 인증 Service 객체를 전달받는다.
+    #
+    # 모든 인증 API의 공통 경로는 /api/auth이다.
+
+    blueprint = Blueprint(
+        "auth",
+        __name__,
+        url_prefix="/api/auth"
+    )
+
+    # --------------------------------------------------------
+    # 5. JSON 요청 데이터 검사
+    # --------------------------------------------------------
+
+    def get_json_data():
+
+        # JSON 형식의 요청만 허용한다.
+        if not request.is_json:
+            raise ValidationError(
+                "Content-Type must be application/json"
+            )
+
+        data = request.get_json(silent=True)
+
+        # JSON 배열이나 잘못된 JSON 데이터를 차단한다.
+        if not isinstance(data, dict):
+            raise ValidationError(
+                "Valid JSON object is required"
+            )
+
+        return data
+
+    # --------------------------------------------------------
+    # 6. 인증 API 공통 보안 설정
+    # --------------------------------------------------------
+
+    @blueprint.before_request
+    def protect_auth_requests():
+
+        # 서버의 상태를 변경하는 요청에 대해
+        # 요청 출처를 검사한다.
+        #
+        # 로그인 CSRF 공격도 방지하기 위해
+        # 로그인 및 회원가입 요청에도 적용한다.
+
+        if request.method not in (
+            "GET",
+            "HEAD",
+            "OPTIONS"
+        ):
+            require_trusted_origin()
+
+    @blueprint.after_request
+    def prevent_auth_cache(response):
+
+        # 회원 정보 및 인증 관련 응답이
+        # 브라우저나 중간 프록시에 저장되지 않도록 한다.
+
+        response.headers["Cache-Control"] = "no-store"
+
+        return response
+
+    # --------------------------------------------------------
+    # 7. 회원가입 API
+    #
+    # POST /api/auth/register
+    # --------------------------------------------------------
+
+    @blueprint.post("/register")
+    def register():
+
+        # Frontend에서 전달한 회원가입 정보를 조회한다.
+        data = get_json_data()
+
+        # Service에서 입력값 검증, 비밀번호 해시 생성,
+        # 신규 회원 등록을 수행한다.
+        member = service.register(data)
+
+        # 회원가입 성공 시 HTTP 201 Created를 반환한다.
+        # 비밀번호 및 비밀번호 해시는 반환하지 않는다.
+        #
+        # 회원가입 이후 별도로 로그인하도록 구성한다.
+
+        return jsonify({
+            "message": "Registration successful",
+            "member": member
+        }), 201
+
+    # --------------------------------------------------------
+    # 8. 로그인 API
+    #
+    # POST /api/auth/login
+    # --------------------------------------------------------
+
+    @blueprint.post("/login")
+    def login():
+
+        data = get_json_data()
+
+        # 이메일 및 비밀번호 검증 후
+        # 새로운 로그인 세션을 생성한다.
+        result = service.login(data)
+
+        # 기존 로그인 쿠키가 있다면 이전 세션을 폐기한다.
+        # 새로운 로그인 세션으로 교체하기 위한 처리이다.
+        old_token = get_auth_token()
+
+        if old_token:
+            service.logout(old_token)
+
+        # 응답 본문에는 회원 정보만 포함한다.
+        # 세션 토큰은 JSON 응답에 포함하지 않는다.
+
+        response = jsonify({
+            "message": "Login successful",
+            "member": result["member"]
+        })
+
+        # Secure 설정은 기본적으로 True이다.
+        #
+        # HTTP 개발 환경에서는 명시적으로 False를 설정한다.
+        # HTTPS 운영 환경에서는 반드시 True를 사용한다.
+
+        secure_cookie = current_app.config.get(
+            "AUTH_COOKIE_SECURE",
+            True
+        )
+
+        # 브라우저에 로그인 인증 쿠키를 발급한다.
+        response.set_cookie(
+
+            # 쿠키 이름
+            key=AUTH_COOKIE_NAME,
+
+            # Service에서 생성한 원본 세션 토큰
+            value=result["token"],
+
+            # 쿠키 유효 시간: 기본 8시간
+            max_age=result["max_age"],
+
+            # JavaScript에서 쿠키를 읽지 못하도록 제한
+            httponly=True,
+
+            # HTTPS 연결에서만 쿠키를 전송하도록 설정
+            secure=secure_cookie,
+
+            # 다른 사이트에서 발생한 요청에 대한
+            # 쿠키 전송을 제한하여 CSRF 위험을 줄인다.
+            samesite="Strict",
+
+            # 웹서비스 전체 경로에서 인증 쿠키 사용
+            path="/"
+        )
+
+        return response, 200
+
+    # --------------------------------------------------------
+    # 9. 현재 로그인 회원 조회 API
+    #
+    # GET /api/auth/me
+    # --------------------------------------------------------
+
+    @blueprint.get("/me")
+    def get_current_member():
+
+        # 브라우저의 인증 쿠키를 조회한다.
+        token = get_auth_token()
+
+        # Service에서 세션의 유효성을 검사한다.
+        #
+        # 인증에 실패하면 HTTP 401을 반환한다.
+        # 인증에 성공하면 현재 로그인 회원을 반환한다.
+
+        member = service.authenticate(token)
+
+        return jsonify({
+            "member": member
+        }), 200
+
+    # --------------------------------------------------------
+    # 10. 로그아웃 API
+    #
+    # POST /api/auth/logout
+    # --------------------------------------------------------
+
+    @blueprint.post("/logout")
+    def logout():
+
+        # 브라우저가 전달한 인증 쿠키를 조회한다.
+        token = get_auth_token()
+
+        # DB에 저장된 로그인 세션을 폐기한다.
+        # 폐기된 토큰은 다시 인증에 사용할 수 없다.
+        service.logout(token)
+
+        response = jsonify({
+            "message": "Logout successful"
+        })
+
+        # 브라우저에 저장된 인증 쿠키도 삭제한다.
+        # 발급 시 사용한 쿠키 이름과 경로를 동일하게 지정한다.
+
+        response.delete_cookie(
+            key=AUTH_COOKIE_NAME,
+            path="/",
+            httponly=True,
+            secure=current_app.config.get(
+                "AUTH_COOKIE_SECURE",
+                True
+            ),
+            samesite="Strict"
+        )
+
+        return response, 200
+
+    # --------------------------------------------------------
+    # 11. 인증 Blueprint 반환
+    # --------------------------------------------------------
+
+    # app.py에서 register_blueprint()를 호출하면
+    # 위에서 정의한 인증 API가 Flask에 등록된다.
+
+    # --------------------------------------------------------
+    # 로그인 회원 개인정보 수정 API
+    #
+    # HTTP Method: PATCH
+    # URL: /api/auth/me
+    #
+    # 로그인한 회원의 이름과 전화번호를 수정한다.
+    #
+    # 회원 ID는 브라우저에서 전달받지 않고
+    # 인증된 세션을 통해 확인한다.
+    # --------------------------------------------------------
+
+    @blueprint.patch("/me")
+    def update_profile():
+
+        # ----------------------------------------------------
+        # 1. 인증 쿠키에서 세션 토큰 추출
+        # ----------------------------------------------------
+
+        # 기존 get_auth_token() 함수를 재사용한다.
+        #
+        # HttpOnly Cookie(HTTP 전용 쿠키)에 저장된
+        # 인증 토큰을 가져온다.
+
+        token = get_auth_token()
+
+
+        # ----------------------------------------------------
+        # 2. JSON 요청 데이터 추출
+        # ----------------------------------------------------
+
+        # 기존 get_json_data() 함수를 재사용한다.
+        #
+        # Content-Type과 JSON 데이터 형식을 확인한다.
+        #
+        # 수정 대상은 이름과 전화번호이다.
+
+        data = get_json_data()
+
+
+        # ----------------------------------------------------
+        # 3. Service 계층 호출
+        # ----------------------------------------------------
+
+        # Service 계층에서 다음 작업을 수행한다.
+        #
+        # - 로그인 세션 인증
+        # - 수정 허용 항목 확인
+        # - 이름 및 전화번호 검증
+        # - 인증된 회원 ID 확인
+        # - Repository 개인정보 수정 호출
+
+        member = service.update_profile(
+            token,
+            data
+        )
+
+
+        # ----------------------------------------------------
+        # 4. 수정 결과 JSON 응답
+        # ----------------------------------------------------
+
+        # 수정된 회원 정보를 Frontend에 반환한다.
+        #
+        # Frontend는 반환된 회원 정보를 이용하여
+        # 대시보드와 로그인 회원 상태를 갱신한다.
+        #
+        # HTTP 200:
+        #   개인정보 수정 요청이 정상 처리되었음을 의미한다.
+        #
+        # 비밀번호 해시와 세션 토큰은 반환하지 않는다.
+
+        return jsonify({
+
+            "message": "Profile updated successfully",
+
+            "member": member
+
+        }), 200
+
+
+    return blueprint</pre></div><p class="analysis">출력은 해당 시점의 파일 내용 또는 검색된 행이다. 설정과 코드가 실제 실행되었음을 보장하지 않는다.</p></div><p><strong>2. authApi.js 수정</strong> </p><div class="file-code"><div class="bar">INPUT — bash · 원본 안내 코드 — 전체 파일 또는 부분 수정은 앞의 원본 설명 참조 <button class="copy">복사</button></div><pre><code>nano frontend/src/lib/authApi.js</code></pre></div><p><strong>2. authApi.js 수정</strong> frontend/src/lib/authApi.js</p><p>기존 파일을 유지하고 지정된 위치만 수정합니다. Alt+T를 사용하지 않습니다.</p><div class="file-code"><div class="bar">INPUT — javascript · 부분 수정 — 기존 코드 유지<button class="copy">복사</button></div><pre><code>// ----------------------------------------------------------
+  // 로그인 회원 개인정보 수정
+  //
+  // HTTP Method: PATCH
+  // API: /api/auth/me
+  //
+  // data:
+  //   name  : 변경할 회원 이름
+  //   phone : 변경할 전화번호
+  //
+  // 회원 ID는 전달하지 않는다.
+  // Backend가 인증 쿠키를 통해 회원을 식별한다.
+  // ----------------------------------------------------------
+
+<span class="code-mark core">  updateProfile(data) {</span>
+
+    // 기존 request() 공통 함수를 재사용한다.
+    //
+    // method:
+    //   PATCH를 사용하여 회원 정보 일부를 수정한다.
+    //
+    // body:
+    //   JavaScript 객체를 JSON 문자열로 변환한다.
+    //
+    // 인증 쿠키 전송 및 HTTP 오류 처리는
+    // 기존 request() 함수에서 담당한다.
+
+    return request("/me", {
+
+      method: "PATCH",
+
+<span class="code-mark core">      body: JSON.stringify({</span>
+
+<span class="code-mark change">        name: data.name,</span>
+
+        phone: data.phone,
+
+      }),
+
+    });
+
+  },</code></pre></div><section class="code-guide"><h4>설정 및 핵심 코드 분석</h4><p>부분 수정: 기존 파일을 유지하고 지정된 위치만 변경한다. Alt+T 전체 삭제 금지. 필수는 이 실습의 구조 기준이며 변경 확인은 환경에 따라 적용한다.</p><div class="code-legend"><span class="code-label required">필수</span><span class="code-label core">핵심</span><span class="code-label change">변경 확인</span><span class="code-label keep">유지 권장</span></div><div class="code-table-wrap"><table><thead><tr><th>구분</th><th>줄 번호</th><th>실제 코드</th><th>역할 및 변경 기준</th></tr></thead><tbody><tr><td>핵심</td><td>15</td><td>updateProfile(data) {</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr><tr><td>핵심</td><td>32</td><td>body: JSON.stringify({</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr><tr><td>변경 확인</td><td>34</td><td>name: data.name,</td><td>실제 팀 계정, 경로, 서비스 이름 또는 접속 환경과 일치 확인.</td></tr></tbody></table></div></section><p><strong>3. 수정 후 authApi 객체 구조</strong> frontend/src/lib/authApi.js</p><p>기존 파일을 유지하고 지정된 위치만 수정합니다. Alt+T를 사용하지 않습니다.</p><div class="file-code"><div class="bar">INPUT — javascript · 부분 수정 — 기존 코드 유지<button class="copy">복사</button></div><pre><code><span class="code-mark core">export const authApi = {</span>
+
+  register(data) {
+    return request("/register", {
+      method: "POST",
+<span class="code-mark core">      body: JSON.stringify(data),</span>
+    });
+  },
+
+  login(data) {
+    return request("/login", {
+      method: "POST",
+<span class="code-mark core">      body: JSON.stringify(data),</span>
+    });
+  },
+
+  getMe() {
+    return request("/me");
+  },
+
+<span class="code-mark core">  updateProfile(data) {</span>
+    return request("/me", {
+      method: "PATCH",
+<span class="code-mark core">      body: JSON.stringify({</span>
+<span class="code-mark change">        name: data.name,</span>
+        phone: data.phone,
+      }),
+    });
+  },
+
+  logout() {
+    return request("/logout", {
+      method: "POST",
+    });
+  },
+
+};</code></pre></div><section class="code-guide"><h4>설정 및 핵심 코드 분석</h4><p>부분 수정: 기존 파일을 유지하고 지정된 위치만 변경한다. Alt+T 전체 삭제 금지. 필수는 이 실습의 구조 기준이며 변경 확인은 환경에 따라 적용한다.</p><div class="code-legend"><span class="code-label required">필수</span><span class="code-label core">핵심</span><span class="code-label change">변경 확인</span><span class="code-label keep">유지 권장</span></div><div class="code-table-wrap"><table><thead><tr><th>구분</th><th>줄 번호</th><th>실제 코드</th><th>역할 및 변경 기준</th></tr></thead><tbody><tr><td>핵심</td><td>1</td><td>export const authApi = {</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr><tr><td>핵심</td><td>6</td><td>body: JSON.stringify(data),</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr><tr><td>핵심</td><td>13</td><td>body: JSON.stringify(data),</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr><tr><td>핵심</td><td>21</td><td>updateProfile(data) {</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr><tr><td>핵심</td><td>24</td><td>body: JSON.stringify({</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr><tr><td>변경 확인</td><td>25</td><td>name: data.name,</td><td>실제 팀 계정, 경로, 서비스 이름 또는 접속 환경과 일치 확인.</td></tr></tbody></table></div></section><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/docker-lab/python-fullstack-member$ <button class="copy">복사</button></div><pre><code>cat frontend/src/lib/authApi.js</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>// ============================================================
+// authApi.js
+// Frontend 회원 인증 API 통신 모듈
+//
+// 프로젝트: python-fullstack
+// GitHub Issue: #5
+// 개발 담당자: kim8188
+// 개발 브랜치: feature/auth
+//
+// 회원가입, 로그인, 인증 상태 확인, 로그아웃을 처리한다.
+// ============================================================
+
+
+// ------------------------------------------------------------
+// 1. 기존 API 예외 클래스 재사용
+// ------------------------------------------------------------
+
+// memberApi.js에서 사용하는 ApiError 클래스를 가져온다.
+//
+// 인증 API와 회원관리 API에서 동일한 오류 처리 방식을
+// 사용하도록 구성한다.
+
+import { ApiError } from "./memberApi";
+
+
+// ------------------------------------------------------------
+// 2. 인증 API 기본 경로
+// ------------------------------------------------------------
+
+// Backend 서버의 IP와 포트를 직접 지정하지 않는다.
+//
+// 브라우저가 접속한 웹서비스의 동일한 출처를 사용하여
+// Nginx 또는 Next.js를 통해 Backend로 요청을 전달한다.
+//
+// Docker Compose와 Kubernetes 환경에서
+// 동일한 Frontend 소스 코드를 사용할 수 있다.
+
+const BASE_URL = "/api/auth";
+
+
+// ------------------------------------------------------------
+// 3. 인증 API 공통 요청 함수
+// ------------------------------------------------------------
+
+async function request(path = "", options = {}) {
+
+  // Backend에서 JSON 응답을 받도록 설정한다.
+  const headers = {
+    Accept: "application/json",
+    ...options.headers,
+  };
+
+  // 회원가입 및 로그인처럼 요청 본문이 있는 경우
+  // JSON 형식으로 데이터를 전달한다.
+  if (options.body) {
+    headers["Content-Type"] = "application/json";
+  }
+
+  // ----------------------------------------------------------
+  // 4. HTTP 요청 전송
+  // ----------------------------------------------------------
+
+  const response = await fetch(`${BASE_URL}${path}`, {
+
+    // 호출 함수에서 전달한 HTTP Method와
+    // 요청 본문 등의 설정을 적용한다.
+    ...options,
+
+    headers,
+
+    // 동일한 출처의 요청에 인증 쿠키를 포함한다.
+    //
+    // HttpOnly 쿠키는 JavaScript에서 직접 읽지 않고
+    // 브라우저가 자동으로 관리하고 전송한다.
+    credentials: "same-origin",
+
+    // 인증 정보 및 회원 정보에 대한
+    // 캐시 사용을 방지한다.
+    cache: "no-store",
+
+  });
+
+  // 응답 본문이 없는 HTTP 204 응답을 처리한다.
+  if (response.status === 204) {
+    return null;
+  }
+
+  // ----------------------------------------------------------
+  // 5. Backend 응답 데이터 처리
+  // ----------------------------------------------------------
+
+  const contentType =
+    response.headers.get("content-type") || "";
+
+  const data = contentType.includes("application/json")
+    ? await response.json()
+    : null;
+
+  // ----------------------------------------------------------
+  // 6. HTTP 오류 처리
+  // ----------------------------------------------------------
+
+  // 400: 입력값 검증 실패
+  // 401: 로그인 실패 또는 세션 만료
+  // 403: 접근 권한 또는 Origin 검사 실패
+  // 409: 이메일 중복
+  // 500: Backend 내부 오류
+
+  if (!response.ok) {
+
+    throw new ApiError(
+      data?.message || "인증 요청에 실패했습니다.",
+      response.status,
+      data?.error || "auth_request_error"
+    );
+
+  }
+
+  // 정상 응답이지만 JSON 데이터가 없는 경우
+  // 올바르지 않은 서버 응답으로 처리한다.
+  if (data === null) {
+
+    throw new ApiError(
+      "올바른 JSON 응답이 아닙니다.",
+      response.status,
+      "invalid_response"
+    );
+
+  }
+
+  return data;
+
+}
+
+
+// ------------------------------------------------------------
+// 7. 인증 API 객체
+// ------------------------------------------------------------
+
+// 다른 Frontend 모듈에서 authApi 객체를 가져와
+// 필요한 인증 기능을 호출할 수 있도록 export한다.
+
+export const authApi = {
+
+  // ----------------------------------------------------------
+  // 8. 회원가입
+  //
+  // POST /api/auth/register
+  // ----------------------------------------------------------
+
+  register(data) {
+
+    // 이름, 이메일, 전화번호, 비밀번호를 전달한다.
+    //
+    // 사용자 권한은 Backend에서 member로 결정한다.
+    // Frontend에서 관리자 권한을 지정하지 않는다.
+
+    return request("/register", {
+
+      method: "POST",
+
+      body: JSON.stringify(data),
+
+    });
+
+  },
+
+
+  // ----------------------------------------------------------
+  // 9. 로그인
+  //
+  // POST /api/auth/login
+  // ----------------------------------------------------------
+
+  login(data) {
+
+    // 이메일과 비밀번호를 Backend에 전달한다.
+    //
+    // 인증 성공 시 Backend가 Set-Cookie 헤더를 반환하고
+    // 브라우저가 인증 쿠키를 저장한다.
+    //
+    // 인증 토큰을 localStorage 또는 sessionStorage에
+    // 별도로 저장하지 않는다.
+
+    return request("/login", {
+
+      method: "POST",
+
+      body: JSON.stringify(data),
+
+    });
+
+  },
+
+
+  // ----------------------------------------------------------
+  // 10. 현재 로그인 회원 정보 조회
+  //
+  // GET /api/auth/me
+  // ----------------------------------------------------------
+
+  getMe() {
+
+    // 웹서비스에 처음 접속하거나 새로고침할 때
+    // 현재 로그인 상태를 확인하기 위해 사용한다.
+    //
+    // 브라우저가 인증 쿠키를 자동으로 전달한다.
+    //
+    // 세션이 유효하면 회원 정보가 반환되고
+    // 유효하지 않으면 HTTP 401 오류가 발생한다.
+
+    return request("/me", {
+
+      method: "GET",
+
+    });
+
+  },
+
+
+
+  // ----------------------------------------------------------
+  // 로그인 회원 개인정보 수정
+  //
+  // HTTP Method: PATCH
+  // API: /api/auth/me
+  //
+  // data:
+  //   name  : 변경할 회원 이름
+  //   phone : 변경할 전화번호
+  //
+  // 회원 ID는 전달하지 않는다.
+  // Backend가 인증 쿠키를 통해 회원을 식별한다.
+  // ----------------------------------------------------------
+
+  updateProfile(data) {
+
+    // 기존 request() 공통 함수를 재사용한다.
+    //
+    // method:
+    //   PATCH를 사용하여 회원 정보 일부를 수정한다.
+    //
+    // body:
+    //   JavaScript 객체를 JSON 문자열로 변환한다.
+    //
+    // 인증 쿠키 전송 및 HTTP 오류 처리는
+    // 기존 request() 함수에서 담당한다.
+
+    return request("/me", {
+
+      method: "PATCH",
+
+      body: JSON.stringify({
+
+        name: data.name,
+
+        phone: data.phone,
+
+      }),
+
+    });
+
+  },
+
+
+  // ----------------------------------------------------------
+  // 11. 로그아웃
+  //
+  // POST /api/auth/logout
+  // ----------------------------------------------------------
+
+  logout() {
+
+    // Backend에서 DB 세션을 폐기하고
+    // 브라우저의 인증 쿠키를 삭제하도록 요청한다.
+    //
+    // 서버 상태를 변경하는 작업이므로 GET이 아닌
+    // POST Method를 사용한다.
+
+    return request("/logout", {
+
+      method: "POST",
+
+    });
+
+  },
+
+};</pre></div><p class="analysis">출력은 해당 시점의 파일 내용 또는 검색된 행이다. 설정과 코드가 실제 실행되었음을 보장하지 않는다.</p></div><p><strong>2. useAuth.js 수정</strong> </p><div class="file-code"><div class="bar">INPUT — bash · 원본 안내 코드 — 전체 파일 또는 부분 수정은 앞의 원본 설명 참조 <button class="copy">복사</button></div><pre><code>nano frontend/src/hooks/useAuth.js</code></pre></div><p><strong>수정 ① updateProfile 함수 추가</strong> frontend/src/hooks/useAuth.js</p><p>기존 파일을 유지하고 지정된 위치만 수정합니다. Alt+T를 사용하지 않습니다.</p><div class="file-code"><div class="bar">INPUT — javascript · 부분 수정 — 기존 코드 유지<button class="copy">복사</button></div><pre><code>// ----------------------------------------------------------
+  // 로그인 회원 개인정보 수정
+  //
+  // data:
+  //   name  : 변경할 회원 이름
+  //   phone : 변경할 전화번호
+  //
+  // Backend에서 반환한 최신 회원 정보를
+  // React State에 저장하여 화면을 자동 갱신한다.
+  // ----------------------------------------------------------
+
+<span class="code-mark core">  const updateProfile = useCallback(</span>
+
+    async (data) =&gt; {
+
+      // 기존 runAuthAction()을 재사용한다.
+      //
+      // 중복 요청 방지
+      // 처리 중 상태 관리
+      // 오류 메시지 관리
+      // 성공 및 실패 여부 반환
+
+      return runAuthAction(async () =&gt; {
+
+        let result;
+
+        try {
+
+          // Backend 개인정보 수정 API 호출
+          //
+          // PATCH /api/auth/me
+
+<span class="code-mark core">          result = await authApi.updateProfile(data);</span>
+
+        } catch (error) {
+
+          // HTTP 401:
+          // 세션이 만료되었거나 인증이 유효하지 않다.
+          //
+          // 로그인 회원 상태를 제거하여
+          // 로그인 화면으로 돌아가도록 한다.
+
+          if (error.status === 401) {
+
+            setMember(null);
+
+          }
+
+          // 기존 공통 오류 처리 함수로 전달한다.
+
+          throw error;
+
+        }
+
+        // Backend에서 반환한 최신 회원 정보 저장
+        //
+        // React가 상태 변경을 감지하여
+        // 대시보드 및 회원 정보 화면을 다시 렌더링한다.
+
+        setMember(result.member);
+
+      });
+
+    },
+
+    // Dependency Array(의존성 배열)
+    //
+    // runAuthAction이 변경될 때만
+    // updateProfile 함수를 다시 생성한다.
+
+    [runAuthAction]
+
+  );</code></pre></div><section class="code-guide"><h4>설정 및 핵심 코드 분석</h4><p>부분 수정: 기존 파일을 유지하고 지정된 위치만 변경한다. Alt+T 전체 삭제 금지. 필수는 이 실습의 구조 기준이며 변경 확인은 환경에 따라 적용한다.</p><div class="code-legend"><span class="code-label required">필수</span><span class="code-label core">핵심</span><span class="code-label change">변경 확인</span><span class="code-label keep">유지 권장</span></div><div class="code-table-wrap"><table><thead><tr><th>구분</th><th>줄 번호</th><th>실제 코드</th><th>역할 및 변경 기준</th></tr></thead><tbody><tr><td>핵심</td><td>12</td><td>const updateProfile = useCallback(</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr><tr><td>핵심</td><td>33</td><td>result = await authApi.updateProfile(data);</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr></tbody></table></div></section><p><strong>수정 ② 반환 객체에 updateProfile 추가</strong> frontend/src/hooks/useAuth.js</p><div class="file-code"><div class="bar">INPUT — javascript · 변경 전 참고 — 실행·붙여넣기 금지</div><pre><code>register,
+    login,
+    logout,</code></pre></div><p><strong>수정 ② 반환 객체에 updateProfile 추가</strong> frontend/src/hooks/useAuth.js</p><div class="file-code"><div class="bar">INPUT — javascript · 변경 전 참고 — 실행·붙여넣기 금지</div><pre><code>register,
+    login,
+    updateProfile,
+    logout,</code></pre></div><p><strong>수정 ② 반환 객체에 updateProfile 추가</strong> frontend/src/hooks/useAuth.js</p><p>기존 파일을 유지하고 지정된 위치만 수정합니다. Alt+T를 사용하지 않습니다.</p><div class="file-code"><div class="bar">INPUT — javascript · 부분 수정 — 기존 코드 유지<button class="copy">복사</button></div><pre><code>return {
+
+    member,
+    loading,
+    busy,
+    error,
+
+    isAuthenticated,
+    isAdmin,
+
+    register,
+    login,
+<span class="code-mark core">    updateProfile,</span>
+    logout,
+
+    clearAuth,
+    clearError,
+
+  };</code></pre></div><section class="code-guide"><h4>설정 및 핵심 코드 분석</h4><p>부분 수정: 기존 파일을 유지하고 지정된 위치만 변경한다. Alt+T 전체 삭제 금지. 필수는 이 실습의 구조 기준이며 변경 확인은 환경에 따라 적용한다.</p><div class="code-legend"><span class="code-label required">필수</span><span class="code-label core">핵심</span><span class="code-label change">변경 확인</span><span class="code-label keep">유지 권장</span></div><div class="code-table-wrap"><table><thead><tr><th>구분</th><th>줄 번호</th><th>실제 코드</th><th>역할 및 변경 기준</th></tr></thead><tbody><tr><td>핵심</td><td>13</td><td>updateProfile,</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr></tbody></table></div></section><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/docker-lab/python-fullstack-member$ <button class="copy">복사</button></div><pre><code>cat frontend/src/hooks/useAuth.js</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>// ============================================================
+// useAuth.js
+// React 회원 인증 상태 관리 Custom Hook
+//
+// 프로젝트: python-fullstack
+// GitHub Issue: #5
+// 개발 담당자: kim8188
+// 개발 브랜치: feature/auth
+//
+// 회원가입, 로그인, 로그아웃, 로그인 상태를 관리한다.
+// ============================================================
+
+"use client";
+
+
+// ------------------------------------------------------------
+// 1. React Hook 및 API 모듈 가져오기
+// ------------------------------------------------------------
+
+import {
+  useState,
+  useEffect,
+  useCallback,
+  useRef,
+} from "react";
+
+import { authApi } from "@/lib/authApi";
+
+
+// ------------------------------------------------------------
+// 2. 오류 메시지 변환 함수
+// ------------------------------------------------------------
+
+// Backend에서 반환한 HTTP 상태 코드에 따라
+// 사용자에게 표시할 한글 메시지를 생성한다.
+
+function getErrorMessage(error) {
+
+  switch (error?.status) {
+
+    case 400:
+      return "입력한 정보를 다시 확인해 주세요.";
+
+    case 401:
+      return "이메일 또는 비밀번호를 확인해 주세요.";
+
+    case 403:
+      return "허용되지 않은 요청입니다.";
+
+    case 409:
+      return "이미 등록된 이메일입니다.";
+
+    case 429:
+      return "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.";
+
+    default:
+      return "서버 요청에 실패했습니다. 다시 시도해 주세요.";
+
+  }
+
+}
+
+
+// ------------------------------------------------------------
+// 3. 인증 상태 관리 Custom Hook
+// ------------------------------------------------------------
+
+export function useAuth() {
+
+  // 로그인한 회원 정보
+  // null이면 현재 로그인하지 않은 상태이다.
+  const [member, setMember] = useState(null);
+
+  // 최초 웹서비스 접속 시 인증 확인 상태
+  const [loading, setLoading] = useState(true);
+
+  // 회원가입, 로그인, 로그아웃 요청 처리 상태
+  const [busy, setBusy] = useState(false);
+
+  // 사용자에게 표시할 오류 메시지
+  const [error, setError] = useState("");
+
+  // useRef를 사용하여 중복 요청을 즉시 차단한다.
+  //
+  // useState는 다음 렌더링에 반영되므로
+  // 빠르게 연속 클릭하면 중복 요청이 발생할 수 있다.
+  const requestLock = useRef(false);
+
+
+// ------------------------------------------------------------
+// 4. 최초 로그인 상태 확인
+// ------------------------------------------------------------
+
+  useEffect(() =&gt; {
+
+    // 컴포넌트가 제거된 이후에는
+    // 이전 API 응답으로 상태를 변경하지 않는다.
+    let cancelled = false;
+
+    async function initializeAuth() {
+
+      try {
+
+        // 브라우저에 저장된 HttpOnly 쿠키를 이용하여
+        // Backend에 현재 로그인 상태를 확인한다.
+        const data = await authApi.getMe();
+
+        if (!cancelled) {
+
+          setMember(data.member);
+
+        }
+
+      } catch (error) {
+
+        if (!cancelled) {
+
+          setMember(null);
+
+          // HTTP 401은 로그인하지 않은 정상적인 상태이다.
+          // 최초 접속 화면에 오류 메시지를 표시하지 않는다.
+          if (error.status !== 401) {
+
+            setError(getErrorMessage(error));
+
+          }
+
+        }
+
+      } finally {
+
+        // 성공 또는 실패 여부와 관계없이
+        // 최초 인증 확인 작업을 종료한다.
+        if (!cancelled) {
+
+          setLoading(false);
+
+        }
+
+      }
+
+    }
+
+    initializeAuth();
+
+    // 컴포넌트 제거 시 실행되는 Cleanup(정리) 함수
+    return () =&gt; {
+
+      cancelled = true;
+
+    };
+
+  }, []);
+
+
+// ------------------------------------------------------------
+// 5. 공통 인증 요청 처리 함수
+// ------------------------------------------------------------
+
+// 회원가입, 로그인, 로그아웃에서 반복되는
+// 요청 상태 관리 및 오류 처리 코드를 공통화한다.
+
+  const runAuthAction = useCallback(async (action) =&gt; {
+
+    // 이미 인증 요청이 진행 중이면 중복 실행하지 않는다.
+    if (requestLock.current) {
+
+      return false;
+
+    }
+
+    requestLock.current = true;
+
+    setBusy(true);
+    setError("");
+
+    try {
+
+      await action();
+
+      // 요청 성공
+      return true;
+
+    } catch (error) {
+
+      // 요청 실패 시 사용자용 오류 메시지를 저장한다.
+      setError(getErrorMessage(error));
+
+      return false;
+
+    } finally {
+
+      // 성공 또는 실패 여부와 관계없이
+      // 요청 잠금 및 처리 상태를 해제한다.
+      requestLock.current = false;
+
+      setBusy(false);
+
+    }
+
+  }, []);
+
+
+// ------------------------------------------------------------
+// 6. 회원가입
+// ------------------------------------------------------------
+
+  const register = useCallback(async (data) =&gt; {
+
+    return runAuthAction(async () =&gt; {
+
+      // 회원가입 API를 호출한다.
+      await authApi.register(data);
+
+      // 회원가입만으로 자동 로그인하지 않는다.
+      // 호출한 화면에서 성공 여부를 확인하고
+      // 로그인 화면으로 전환한다.
+
+    });
+
+  }, [runAuthAction]);
+
+
+// ------------------------------------------------------------
+// 7. 로그인
+// ------------------------------------------------------------
+
+  const login = useCallback(async (data) =&gt; {
+
+    return runAuthAction(async () =&gt; {
+
+      // 이메일과 비밀번호를 Backend로 전달한다.
+      const result = await authApi.login(data);
+
+      // Backend에서 반환한 회원 정보를 저장한다.
+      //
+      // 인증 토큰은 HttpOnly 쿠키로 관리되므로
+      // React 상태에 별도로 저장하지 않는다.
+      setMember(result.member);
+
+    });
+
+  }, [runAuthAction]);
+
+
+
+
+  // ----------------------------------------------------------
+  // 로그인 회원 개인정보 수정
+  //
+  // data:
+  //   name  : 변경할 회원 이름
+  //   phone : 변경할 전화번호
+  //
+  // Backend에서 반환한 최신 회원 정보를
+  // React State에 저장하여 화면을 자동 갱신한다.
+  // ----------------------------------------------------------
+
+  const updateProfile = useCallback(
+
+    async (data) =&gt; {
+
+      // 기존 runAuthAction()을 재사용한다.
+      //
+      // 중복 요청 방지
+      // 처리 중 상태 관리
+      // 오류 메시지 관리
+      // 성공 및 실패 여부 반환
+
+      return runAuthAction(async () =&gt; {
+
+        let result;
+
+        try {
+
+          // Backend 개인정보 수정 API 호출
+          //
+          // PATCH /api/auth/me
+
+          result = await authApi.updateProfile(data);
+
+        } catch (error) {
+
+          // HTTP 401:
+          // 세션이 만료되었거나 인증이 유효하지 않다.
+          //
+          // 로그인 회원 상태를 제거하여
+          // 로그인 화면으로 돌아가도록 한다.
+
+          if (error.status === 401) {
+
+            setMember(null);
+
+          }
+
+          // 기존 공통 오류 처리 함수로 전달한다.
+
+          throw error;
+
+        }
+
+        // Backend에서 반환한 최신 회원 정보 저장
+        //
+        // React가 상태 변경을 감지하여
+        // 대시보드 및 회원 정보 화면을 다시 렌더링한다.
+
+        setMember(result.member);
+
+      });
+
+    },
+
+    // Dependency Array(의존성 배열)
+    //
+    // runAuthAction이 변경될 때만
+    // updateProfile 함수를 다시 생성한다.
+
+    [runAuthAction]
+
+  );
+
+
+
+
+// ------------------------------------------------------------
+// 8. 로그아웃
+// ------------------------------------------------------------
+
+  const logout = useCallback(async () =&gt; {
+
+    return runAuthAction(async () =&gt; {
+
+      // Backend에서 세션을 폐기하고
+      // 브라우저의 인증 쿠키를 삭제하도록 요청한다.
+      await authApi.logout();
+
+      // 서버의 로그아웃 성공 응답을 받은 이후에
+      // React 회원 정보를 제거한다.
+      //
+      // 로그아웃 요청에 실패하면 로그인 상태를 유지하여
+      // 사용자에게 다시 시도할 수 있도록 한다.
+      setMember(null);
+
+    });
+
+  }, [runAuthAction]);
+
+
+// ------------------------------------------------------------
+// 9. 인증 상태 초기화
+// ------------------------------------------------------------
+
+// 다른 API에서 세션 만료에 따른 HTTP 401 응답을
+// 받은 경우 화면의 인증 상태를 초기화할 수 있다.
+//
+// 이 함수 자체는 서버 세션을 폐기하지 않는다.
+// 실제 로그아웃은 반드시 logout()을 사용한다.
+
+  const clearAuth = useCallback(() =&gt; {
+
+    setMember(null);
+    setError("");
+
+  }, []);
+
+
+// ------------------------------------------------------------
+// 10. 오류 메시지 초기화
+// ------------------------------------------------------------
+
+// 로그인 화면과 회원가입 화면을 전환할 때
+// 이전 화면의 오류 메시지를 제거한다.
+
+  const clearError = useCallback(() =&gt; {
+
+    setError("");
+
+  }, []);
+
+
+// ------------------------------------------------------------
+// 11. 인증 여부 및 관리자 권한 계산
+// ------------------------------------------------------------
+
+// 별도의 useState를 사용하지 않고
+// 현재 회원 정보를 기준으로 상태를 계산한다.
+//
+// 이를 통해 회원 정보와 인증 상태가
+// 서로 일치하지 않는 문제를 방지한다.
+
+  const isAuthenticated = Boolean(member);
+
+  const isAdmin = member?.role === "admin";
+
+
+// ------------------------------------------------------------
+// 12. 외부 컴포넌트에 인증 상태 및 함수 제공
+// ------------------------------------------------------------
+
+  return {
+
+    // 인증 상태
+    member,
+    loading,
+    busy,
+    error,
+
+    // 인증 여부 및 권한
+    isAuthenticated,
+    isAdmin,
+
+    // 인증 관련 함수
+    register,
+    login,
+    logout,
+
+    // 상태 초기화 함수
+    clearAuth,
+    clearError,
+
+  };
+
+}</pre></div><p class="analysis">출력은 해당 시점의 파일 내용 또는 검색된 행이다. 설정과 코드가 실제 실행되었음을 보장하지 않는다.</p></div><p><strong>1. 누락된 부분 수정</strong> </p><div class="file-code"><div class="bar">INPUT — bash · 원본 안내 코드 — 전체 파일 또는 부분 수정은 앞의 원본 설명 참조 <button class="copy">복사</button></div><pre><code>nano frontend/src/hooks/useAuth.js</code></pre></div><p><strong>1. 누락된 부분 수정</strong> frontend/src/hooks/useAuth.js</p><div class="file-code"><div class="bar">INPUT — javascript · 변경 전 참고 — 실행·붙여넣기 금지</div><pre><code>// 인증 관련 함수
+    register,
+    login,
+    logout,</code></pre></div><p><strong>1. 누락된 부분 수정</strong> frontend/src/hooks/useAuth.js</p><p>기존 파일을 유지하고 지정된 위치만 수정합니다. Alt+T를 사용하지 않습니다.</p><div class="file-code"><div class="bar">INPUT — javascript · 부분 수정 — 기존 코드 유지<button class="copy">복사</button></div><pre><code>// 인증 관련 함수
+    register,
+    login,
+<span class="code-mark core">    updateProfile,</span>
+    logout,</code></pre></div><section class="code-guide"><h4>설정 및 핵심 코드 분석</h4><p>부분 수정: 기존 파일을 유지하고 지정된 위치만 변경한다. Alt+T 전체 삭제 금지. 필수는 이 실습의 구조 기준이며 변경 확인은 환경에 따라 적용한다.</p><div class="code-legend"><span class="code-label required">필수</span><span class="code-label core">핵심</span><span class="code-label change">변경 확인</span><span class="code-label keep">유지 권장</span></div><div class="code-table-wrap"><table><thead><tr><th>구분</th><th>줄 번호</th><th>실제 코드</th><th>역할 및 변경 기준</th></tr></thead><tbody><tr><td>핵심</td><td>4</td><td>updateProfile,</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr></tbody></table></div></section><p><strong>최종 반환 객체</strong> frontend/src/hooks/useAuth.js</p><p>기존 파일을 유지하고 지정된 위치만 수정합니다. Alt+T를 사용하지 않습니다.</p><div class="file-code"><div class="bar">INPUT — javascript · 부분 수정 — 기존 코드 유지<button class="copy">복사</button></div><pre><code>return {
+
+    // 인증 상태
+    member,
+    loading,
+    busy,
+    error,
+
+    // 인증 여부 및 권한
+    isAuthenticated,
+    isAdmin,
+
+    // 인증 관련 함수
+    register,
+    login,
+<span class="code-mark core">    updateProfile,</span>
+    logout,
+
+    // 상태 초기화 함수
+    clearAuth,
+    clearError,
+
+  };
+
+}</code></pre></div><section class="code-guide"><h4>설정 및 핵심 코드 분석</h4><p>부분 수정: 기존 파일을 유지하고 지정된 위치만 변경한다. Alt+T 전체 삭제 금지. 필수는 이 실습의 구조 기준이며 변경 확인은 환경에 따라 적용한다.</p><div class="code-legend"><span class="code-label required">필수</span><span class="code-label core">핵심</span><span class="code-label change">변경 확인</span><span class="code-label keep">유지 권장</span></div><div class="code-table-wrap"><table><thead><tr><th>구분</th><th>줄 번호</th><th>실제 코드</th><th>역할 및 변경 기준</th></tr></thead><tbody><tr><td>핵심</td><td>16</td><td>updateProfile,</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr></tbody></table></div></section><p class="analysis"><strong>원본 결과 설명:</strong> `useAuth.js` 소스 코드를 확인했습니다.</p><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/docker-lab/python-fullstack-member$ <button class="copy">복사</button></div><pre><code>cat frontend/src/hooks/useAuth.js</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>// ============================================================
+// useAuth.js
+// React 회원 인증 상태 관리 Custom Hook
+//
+// 프로젝트: python-fullstack
+// GitHub Issue: #5
+// 개발 담당자: kim8188
+// 개발 브랜치: feature/auth
+//
+// 회원가입, 로그인, 로그아웃, 로그인 상태를 관리한다.
+// ============================================================
+
+"use client";
+
+
+// ------------------------------------------------------------
+// 1. React Hook 및 API 모듈 가져오기
+// ------------------------------------------------------------
+
+import {
+  useState,
+  useEffect,
+  useCallback,
+  useRef,
+} from "react";
+
+import { authApi } from "@/lib/authApi";
+
+
+// ------------------------------------------------------------
+// 2. 오류 메시지 변환 함수
+// ------------------------------------------------------------
+
+// Backend에서 반환한 HTTP 상태 코드에 따라
+// 사용자에게 표시할 한글 메시지를 생성한다.
+
+function getErrorMessage(error) {
+
+  switch (error?.status) {
+
+    case 400:
+      return "입력한 정보를 다시 확인해 주세요.";
+
+    case 401:
+      return "이메일 또는 비밀번호를 확인해 주세요.";
+
+    case 403:
+      return "허용되지 않은 요청입니다.";
+
+    case 409:
+      return "이미 등록된 이메일입니다.";
+
+    case 429:
+      return "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.";
+
+    default:
+      return "서버 요청에 실패했습니다. 다시 시도해 주세요.";
+
+  }
+
+}
+
+
+// ------------------------------------------------------------
+// 3. 인증 상태 관리 Custom Hook
+// ------------------------------------------------------------
+
+export function useAuth() {
+
+  // 로그인한 회원 정보
+  // null이면 현재 로그인하지 않은 상태이다.
+  const [member, setMember] = useState(null);
+
+  // 최초 웹서비스 접속 시 인증 확인 상태
+  const [loading, setLoading] = useState(true);
+
+  // 회원가입, 로그인, 로그아웃 요청 처리 상태
+  const [busy, setBusy] = useState(false);
+
+  // 사용자에게 표시할 오류 메시지
+  const [error, setError] = useState("");
+
+  // useRef를 사용하여 중복 요청을 즉시 차단한다.
+  //
+  // useState는 다음 렌더링에 반영되므로
+  // 빠르게 연속 클릭하면 중복 요청이 발생할 수 있다.
+  const requestLock = useRef(false);
+
+
+// ------------------------------------------------------------
+// 4. 최초 로그인 상태 확인
+// ------------------------------------------------------------
+
+  useEffect(() =&gt; {
+
+    // 컴포넌트가 제거된 이후에는
+    // 이전 API 응답으로 상태를 변경하지 않는다.
+    let cancelled = false;
+
+    async function initializeAuth() {
+
+      try {
+
+        // 브라우저에 저장된 HttpOnly 쿠키를 이용하여
+        // Backend에 현재 로그인 상태를 확인한다.
+        const data = await authApi.getMe();
+
+        if (!cancelled) {
+
+          setMember(data.member);
+
+        }
+
+      } catch (error) {
+
+        if (!cancelled) {
+
+          setMember(null);
+
+          // HTTP 401은 로그인하지 않은 정상적인 상태이다.
+          // 최초 접속 화면에 오류 메시지를 표시하지 않는다.
+          if (error.status !== 401) {
+
+            setError(getErrorMessage(error));
+
+          }
+
+        }
+
+      } finally {
+
+        // 성공 또는 실패 여부와 관계없이
+        // 최초 인증 확인 작업을 종료한다.
+        if (!cancelled) {
+
+          setLoading(false);
+
+        }
+
+      }
+
+    }
+
+    initializeAuth();
+
+    // 컴포넌트 제거 시 실행되는 Cleanup(정리) 함수
+    return () =&gt; {
+
+      cancelled = true;
+
+    };
+
+  }, []);
+
+
+// ------------------------------------------------------------
+// 5. 공통 인증 요청 처리 함수
+// ------------------------------------------------------------
+
+// 회원가입, 로그인, 로그아웃에서 반복되는
+// 요청 상태 관리 및 오류 처리 코드를 공통화한다.
+
+  const runAuthAction = useCallback(async (action) =&gt; {
+
+    // 이미 인증 요청이 진행 중이면 중복 실행하지 않는다.
+    if (requestLock.current) {
+
+      return false;
+
+    }
+
+    requestLock.current = true;
+
+    setBusy(true);
+    setError("");
+
+    try {
+
+      await action();
+
+      // 요청 성공
+      return true;
+
+    } catch (error) {
+
+      // 요청 실패 시 사용자용 오류 메시지를 저장한다.
+      setError(getErrorMessage(error));
+
+      return false;
+
+    } finally {
+
+      // 성공 또는 실패 여부와 관계없이
+      // 요청 잠금 및 처리 상태를 해제한다.
+      requestLock.current = false;
+
+      setBusy(false);
+
+    }
+
+  }, []);
+
+
+// ------------------------------------------------------------
+// 6. 회원가입
+// ------------------------------------------------------------
+
+  const register = useCallback(async (data) =&gt; {
+
+    return runAuthAction(async () =&gt; {
+
+      // 회원가입 API를 호출한다.
+      await authApi.register(data);
+
+      // 회원가입만으로 자동 로그인하지 않는다.
+      // 호출한 화면에서 성공 여부를 확인하고
+      // 로그인 화면으로 전환한다.
+
+    });
+
+  }, [runAuthAction]);
+
+
+// ------------------------------------------------------------
+// 7. 로그인
+// ------------------------------------------------------------
+
+  const login = useCallback(async (data) =&gt; {
+
+    return runAuthAction(async () =&gt; {
+
+      // 이메일과 비밀번호를 Backend로 전달한다.
+      const result = await authApi.login(data);
+
+      // Backend에서 반환한 회원 정보를 저장한다.
+      //
+      // 인증 토큰은 HttpOnly 쿠키로 관리되므로
+      // React 상태에 별도로 저장하지 않는다.
+      setMember(result.member);
+
+    });
+
+  }, [runAuthAction]);
+
+
+
+
+  // ----------------------------------------------------------
+  // 로그인 회원 개인정보 수정
+  //
+  // data:
+  //   name  : 변경할 회원 이름
+  //   phone : 변경할 전화번호
+  //
+  // Backend에서 반환한 최신 회원 정보를
+  // React State에 저장하여 화면을 자동 갱신한다.
+  // ----------------------------------------------------------
+
+  const updateProfile = useCallback(
+
+    async (data) =&gt; {
+
+      // 기존 runAuthAction()을 재사용한다.
+      //
+      // 중복 요청 방지
+      // 처리 중 상태 관리
+      // 오류 메시지 관리
+      // 성공 및 실패 여부 반환
+
+      return runAuthAction(async () =&gt; {
+
+        let result;
+
+        try {
+
+          // Backend 개인정보 수정 API 호출
+          //
+          // PATCH /api/auth/me
+
+          result = await authApi.updateProfile(data);
+
+        } catch (error) {
+
+          // HTTP 401:
+          // 세션이 만료되었거나 인증이 유효하지 않다.
+          //
+          // 로그인 회원 상태를 제거하여
+          // 로그인 화면으로 돌아가도록 한다.
+
+          if (error.status === 401) {
+
+            setMember(null);
+
+          }
+
+          // 기존 공통 오류 처리 함수로 전달한다.
+
+          throw error;
+
+        }
+
+        // Backend에서 반환한 최신 회원 정보 저장
+        //
+        // React가 상태 변경을 감지하여
+        // 대시보드 및 회원 정보 화면을 다시 렌더링한다.
+
+        setMember(result.member);
+
+      });
+
+    },
+
+    // Dependency Array(의존성 배열)
+    //
+    // runAuthAction이 변경될 때만
+    // updateProfile 함수를 다시 생성한다.
+
+    [runAuthAction]
+
+  );
+
+
+
+
+// ------------------------------------------------------------
+// 8. 로그아웃
+// ------------------------------------------------------------
+
+  const logout = useCallback(async () =&gt; {
+
+    return runAuthAction(async () =&gt; {
+
+      // Backend에서 세션을 폐기하고
+      // 브라우저의 인증 쿠키를 삭제하도록 요청한다.
+      await authApi.logout();
+
+      // 서버의 로그아웃 성공 응답을 받은 이후에
+      // React 회원 정보를 제거한다.
+      //
+      // 로그아웃 요청에 실패하면 로그인 상태를 유지하여
+      // 사용자에게 다시 시도할 수 있도록 한다.
+      setMember(null);
+
+    });
+
+  }, [runAuthAction]);
+
+
+// ------------------------------------------------------------
+// 9. 인증 상태 초기화
+// ------------------------------------------------------------
+
+// 다른 API에서 세션 만료에 따른 HTTP 401 응답을
+// 받은 경우 화면의 인증 상태를 초기화할 수 있다.
+//
+// 이 함수 자체는 서버 세션을 폐기하지 않는다.
+// 실제 로그아웃은 반드시 logout()을 사용한다.
+
+  const clearAuth = useCallback(() =&gt; {
+
+    setMember(null);
+    setError("");
+
+  }, []);
+
+
+// ------------------------------------------------------------
+// 10. 오류 메시지 초기화
+// ------------------------------------------------------------
+
+// 로그인 화면과 회원가입 화면을 전환할 때
+// 이전 화면의 오류 메시지를 제거한다.
+
+  const clearError = useCallback(() =&gt; {
+
+    setError("");
+
+  }, []);
+
+
+// ------------------------------------------------------------
+// 11. 인증 여부 및 관리자 권한 계산
+// ------------------------------------------------------------
+
+// 별도의 useState를 사용하지 않고
+// 현재 회원 정보를 기준으로 상태를 계산한다.
+//
+// 이를 통해 회원 정보와 인증 상태가
+// 서로 일치하지 않는 문제를 방지한다.
+
+  const isAuthenticated = Boolean(member);
+
+  const isAdmin = member?.role === "admin";
+
+
+// ------------------------------------------------------------
+// 12. 외부 컴포넌트에 인증 상태 및 함수 제공
+// ------------------------------------------------------------
+
+  return {
+
+    // 인증 상태
+    member,
+    loading,
+    busy,
+    error,
+
+    // 인증 여부 및 권한
+    isAuthenticated,
+    isAdmin,
+
+    // 인증 관련 함수
+    register,
+    login,
+    updateProfile,
+    logout,
+
+    // 상태 초기화 함수
+    clearAuth,
+    clearError,
+
+  };
+
+}</pre></div><p class="analysis">출력은 해당 시점의 파일 내용 또는 검색된 행이다. 설정과 코드가 실제 실행되었음을 보장하지 않는다.</p></div></section><section><h3>05 TROUBLESHOOTING — 문제 해결</h3><p>실제 오류와 정상 결과를 구분하고 기존 조장 환경 및 DB를 변경하지 않는다.</p></section><section><h3>06 CHECK POINT — 핵심 확인 사항</h3><label><input type="checkbox"/> 개인정보 수정 API 및 Hook의 역할과 검증 기준을 설명할 수 있다.</label></section></article><article id="c11-7-3"><div class="eyebrow">STEP 03</div><h2>개인정보 수정 화면 통합</h2><section><h3>01 OBJECTIVE — 교육 목적</h3><p>개인정보 수정 화면 통합의 구성과 검증 방법을 이해한다.</p></section><section><h3>02 THEORY — 이론 및 동작 원리</h3><p>ProfileForm과 상위 인증 상태를 연결하여 변경 후 표시 이름을 갱신한다. 원본의 실제 수정 성공 기록을 확인한다.</p><h4>상태 동기화 — 상세 이론</h4><p>ProfileForm의 성공 응답을 상위 인증 상태에 반영해야 헤더와 상세 화면이 함께 갱신된다. 기존 인증 흐름을 유지하면서 부분 수정한다.</p><figure class="topology"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 410" width="100%" role="img" aria-label="STEP 11-7-3 구성 관계"><defs><linearGradient id="top164-11-7-3-g" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#e5effb"/></linearGradient></defs><rect x="2" y="2" width="896" height="406" rx="16" fill="#f4f8fd" stroke="#b6c9e0"/><text x="22" y="28" font-size="17" font-weight="bold" fill="#17365d">STEP 11-7-3 · 구성 관계</text><rect x="254" y="45" width="400" height="76" rx="12" fill="#dce5ef"/><rect x="250" y="40" width="400" height="76" rx="12" fill="url(#top164-11-7-3-g)" stroke="#2563a0" stroke-width="2"/><text x="450.0" y="71" text-anchor="middle" font-size="20" font-weight="bold" fill="#17365d">개인정보 수정 폼</text><text x="450.0" y="95" text-anchor="middle" font-size="16" fill="#334155">입력 / 조건</text><rect x="254" y="150" width="400" height="76" rx="12" fill="#dce5ef"/><rect x="250" y="145" width="400" height="76" rx="12" fill="url(#top164-11-7-3-g)" stroke="#b91c1c" stroke-width="3"/><g aria-hidden="true" transform="translate(262 168)"><rect width="30" height="30" rx="7" fill="#ffffff" stroke="#9ab7d4"/><g transform="translate(5 5) scale(.83)" fill="none" stroke="#245b86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 4v7c0 5-9 9-9 9s-9-4-9-9V6zM8 12l3 3 5-6"/></g></g><text x="450.0" y="176" text-anchor="middle" font-size="20" font-weight="bold" fill="#17365d">인증 API 요청</text><text x="450.0" y="200" text-anchor="middle" font-size="16" fill="#334155">현재 학습 대상</text><path d="M450 116 V145 M450 221 V250 H220 V270 M450 250 H680 V270" fill="none" stroke="#2563a0" stroke-width="3"/><rect x="24" y="275" width="400" height="76" rx="12" fill="#dce5ef"/><rect x="20" y="270" width="400" height="76" rx="12" fill="url(#top164-11-7-3-g)" stroke="#2563a0" stroke-width="2"/><g aria-hidden="true" transform="translate(32 293)"><rect width="30" height="30" rx="7" fill="#ffffff" stroke="#9ab7d4"/><g transform="translate(5 5) scale(.83)" fill="none" stroke="#245b86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 4v7c0 5-9 9-9 9s-9-4-9-9V6zM8 12l3 3 5-6"/></g></g><text x="220.0" y="301" text-anchor="middle" font-size="20" font-weight="bold" fill="#17365d">서버 권한 및 입력 검증</text><text x="220.0" y="325" text-anchor="middle" font-size="16" fill="#334155">관련 구성 / 결과</text><rect x="484" y="275" width="400" height="76" rx="12" fill="#dce5ef"/><rect x="480" y="270" width="400" height="76" rx="12" fill="url(#top164-11-7-3-g)" stroke="#2563a0" stroke-width="2"/><text x="680.0" y="301" text-anchor="middle" font-size="20" font-weight="bold" fill="#17365d">DB 변경 후 화면 갱신</text><text x="680.0" y="325" text-anchor="middle" font-size="16" fill="#334155">관련 구성 / 결과</text><text x="450" y="383" text-anchor="middle" font-size="17" fill="#17365d">서버 검증 성공 시 변경</text></svg><figcaption>그림 3535. STEP 11-7-3 구성 관계 개념도 — 연결선은 관련 구성과 조건을 나타내며 실제 패킷 경로를 의미하지 않습니다.</figcaption></figure><h4>핵심 이론 및 실습과의 연결</h4><p>ProfileForm은 기존 값을 표시하고 변경 내용을 Hook으로 전달한다. 성공 응답으로 회원 상태를 갱신해야 화면과 서버 값이 일치한다.</p><h4>핵심 용어 설명</h4><table><thead><tr><th>핵심 용어</th><th>의미 및 역할</th></tr></thead><tbody><tr><td>Controlled Input(제어 입력)</td><td> 상태로 관리되는 입력</td></tr><tr><td>Callback(콜백)</td><td> 전달된 실행 함수</td></tr></tbody></table><h4>기능 및 확인 항목 비교</h4><table><thead><tr><th>항목</th><th>기능 및 특징</th></tr></thead><tbody><tr><td>Form</td><td> 입력</td></tr><tr><td>Hook</td><td> 요청 상태</td></tr><tr><td>Dashboard</td><td> 화면 연결</td></tr></tbody></table></section><section><h3>03 ENVIRONMENT — 실습 환경</h3><p>ai1060-7 / python-fullstack-member / kim8188 / 개발 포트 3001. 전체 파일 교체 시 nano에서 Alt+T → 붙여넣기 → Ctrl+O → Enter → Ctrl+X. 부분 수정은 기존 코드 유지.</p></section><section class="inputs"><h3>04 INPUT / OUTPUT — 실습 및 실행 결과 분석</h3><button class="toggle">복사 버튼 숨기기</button><p><strong>2. ProfileForm.js 파일 생성</strong> </p><div class="file-code"><div class="bar">INPUT — bash · 원본 안내 코드 — 전체 파일 또는 부분 수정은 앞의 원본 설명 참조 <button class="copy">복사</button></div><pre><code>nano frontend/src/components/ProfileForm.js</code></pre></div><p class="analysis">전체 파일 교체 — nano에서 Alt+T 후 아래 전체 소스를 붙여넣고 Ctrl+O, Enter, Ctrl+X로 저장한다.</p><div class="file-code"><div class="bar">INPUT — jsx · 전체 파일 작성 또는 교체 <button class="copy">복사</button></div><pre><code>// ============================================================
+// ProfileForm.js
+// 로그인 회원 개인정보 수정 컴포넌트
+//
+// 프로젝트: python-fullstack
+// GitHub Issue: #5
+// 개발 담당자: kim8188
+// 개발 브랜치: feature/auth
+// ============================================================
+
+"use client";
+
+import { useState } from "react";
+
+
+// ------------------------------------------------------------
+// 1. 개인정보 수정 컴포넌트
+//
+// member:
+//   현재 로그인한 회원 정보
+//
+// onUpdateProfile:
+//   useAuth.js의 개인정보 수정 함수
+//
+// busy:
+//   API 요청 처리 중 상태
+//
+// error:
+//   Backend 요청 실패 메시지
+// ------------------------------------------------------------
+
+<span class="code-mark required">export default function ProfileForm({</span>
+
+  member,
+<span class="code-mark core">  onUpdateProfile,</span>
+  busy = false,
+  error = "",
+
+}) {
+
+  // ----------------------------------------------------------
+  // 2. 입력값 상태 관리
+  //
+  // 기존 회원 정보를 초기 입력값으로 사용한다.
+  // 이메일, 회원 ID, 권한은 수정하지 않는다.
+  // ----------------------------------------------------------
+
+<span class="code-mark core">  const [name, setName] = useState(member.name);</span>
+
+<span class="code-mark core">  const [phone, setPhone] = useState(member.phone);</span>
+
+<span class="code-mark core">  const [validationError, setValidationError] = useState("");</span>
+
+<span class="code-mark core">  const [notice, setNotice] = useState("");</span>
+
+
+  // ----------------------------------------------------------
+  // 3. 변경 여부 확인
+  //
+  // 기존 회원 정보와 입력값을 비교한다.
+  // 변경된 내용이 없으면 저장 버튼을 비활성화한다.
+  // ----------------------------------------------------------
+
+  const isChanged =
+    name !== member.name ||
+    phone !== member.phone;
+
+
+  // ----------------------------------------------------------
+  // 4. 개인정보 수정 요청
+  // ----------------------------------------------------------
+
+  async function handleSubmit(event) {
+
+    // HTML Form의 기본 페이지 이동을 방지한다.
+    event.preventDefault();
+
+    // 중복 요청 또는 변경되지 않은 요청을 방지한다.
+    if (busy || !isChanged) {
+      return;
+    }
+
+    setValidationError("");
+    setNotice("");
+
+    // 입력값 앞뒤 공백 제거
+    const trimmedName = name.trim();
+    const trimmedPhone = phone.trim();
+
+
+    // --------------------------------------------------------
+    // 5. Frontend 입력값 검증
+    //
+    // 사용자에게 입력 오류를 즉시 안내한다.
+    //
+    // 실제 보안 검증은 Backend에서도 수행한다.
+    // Frontend 검증만으로는 보안을 보장할 수 없다.
+    // --------------------------------------------------------
+
+    if (!trimmedName || trimmedName.length &gt; 50) {
+
+      setValidationError(
+        "이름은 1자 이상 50자 이하로 입력해 주세요."
+      );
+
+      return;
+
+    }
+
+    if (!trimmedPhone || trimmedPhone.length &gt; 20) {
+
+      setValidationError(
+        "전화번호는 1자 이상 20자 이하로 입력해 주세요."
+      );
+
+      return;
+
+    }
+
+
+    // --------------------------------------------------------
+    // 6. 개인정보 수정 API 호출
+    //
+    // ProfileForm
+    //   → useAuth
+    //   → authApi
+    //   → Flask
+    //   → MariaDB
+    //
+    // 회원 ID나 권한은 요청 데이터에 포함하지 않는다.
+    // --------------------------------------------------------
+
+<span class="code-mark core">    const success = await onUpdateProfile({</span>
+
+<span class="code-mark change">      name: trimmedName,</span>
+
+      phone: trimmedPhone,
+
+    });
+
+
+    // --------------------------------------------------------
+    // 7. 수정 결과 처리
+    //
+    // 성공하면 useAuth에서 회원 상태를 갱신한다.
+    // 대시보드의 회원 이름도 자동으로 변경된다.
+    // --------------------------------------------------------
+
+    if (success) {
+
+      setName(trimmedName);
+      setPhone(trimmedPhone);
+
+      setNotice(
+        "개인정보가 수정되었습니다."
+      );
+
+    }
+
+  }
+
+
+  // ----------------------------------------------------------
+  // 8. 변경 취소
+  //
+  // 아직 저장하지 않은 입력값을 제거하고
+  // 현재 저장된 회원 정보로 복원한다.
+  //
+  // Backend에는 별도의 요청을 보내지 않는다.
+  // ----------------------------------------------------------
+
+  function handleReset() {
+
+    setName(member.name);
+    setPhone(member.phone);
+
+    setValidationError("");
+    setNotice("");
+
+  }
+
+
+  // ----------------------------------------------------------
+  // 9. 개인정보 수정 화면 렌더링
+  // ----------------------------------------------------------
+
+  return (
+
+    &lt;section className="service-panel"&gt;
+
+      &lt;h2&gt;내 정보 수정&lt;/h2&gt;
+
+      &lt;p&gt;
+        회원 개인정보를 확인하고 수정할 수 있습니다.
+      &lt;/p&gt;
+
+
+      {/* 개인정보 수정 성공 메시지 */}
+
+      {notice &amp;&amp; (
+
+        &lt;div className="auth-notice" role="status"&gt;
+          {notice}
+        &lt;/div&gt;
+
+      )}
+
+
+      {/* 입력값 검증 및 API 오류 메시지 */}
+
+      {(validationError || error) &amp;&amp; (
+
+        &lt;div className="auth-error" role="alert"&gt;
+          {validationError || error}
+        &lt;/div&gt;
+
+      )}
+
+
+      &lt;form
+        className="auth-form"
+        onSubmit={handleSubmit}
+      &gt;
+
+        {/* 회원 ID: 읽기 전용 */}
+
+        &lt;div className="auth-field"&gt;
+
+          &lt;label htmlFor="profile-id"&gt;
+            회원 ID
+          &lt;/label&gt;
+
+          &lt;input
+            id="profile-id"
+            type="text"
+            value={member.id}
+            readOnly
+          /&gt;
+
+        &lt;/div&gt;
+
+
+        {/* 이메일: 읽기 전용 */}
+
+        &lt;div className="auth-field"&gt;
+
+          &lt;label htmlFor="profile-email"&gt;
+            이메일
+          &lt;/label&gt;
+
+          &lt;input
+            id="profile-email"
+            type="email"
+            value={member.email}
+            readOnly
+          /&gt;
+
+        &lt;/div&gt;
+
+
+        {/* 이름: 수정 가능 */}
+
+        &lt;div className="auth-field"&gt;
+
+          &lt;label htmlFor="profile-name"&gt;
+            이름
+          &lt;/label&gt;
+
+          &lt;input
+            id="profile-name"
+            type="text"
+            value={name}
+            maxLength={50}
+            autoComplete="name"
+            disabled={busy}
+            required
+            onChange={(event) =&gt; {
+
+              setName(event.target.value);
+              setNotice("");
+              setValidationError("");
+
+            }}
+          /&gt;
+
+        &lt;/div&gt;
+
+
+        {/* 전화번호: 수정 가능 */}
+
+        &lt;div className="auth-field"&gt;
+
+          &lt;label htmlFor="profile-phone"&gt;
+            전화번호
+          &lt;/label&gt;
+
+          &lt;input
+            id="profile-phone"
+            type="tel"
+            value={phone}
+            maxLength={20}
+            autoComplete="tel"
+            disabled={busy}
+            required
+            onChange={(event) =&gt; {
+
+              setPhone(event.target.value);
+              setNotice("");
+              setValidationError("");
+
+            }}
+          /&gt;
+
+        &lt;/div&gt;
+
+
+        {/* 회원 권한: 읽기 전용 */}
+
+        &lt;div className="auth-field"&gt;
+
+          &lt;label htmlFor="profile-role"&gt;
+            회원 권한
+          &lt;/label&gt;
+
+          &lt;input
+            id="profile-role"
+            type="text"
+            value={
+              member.role === "admin"
+                ? "관리자"
+                : "일반 회원"
+            }
+            readOnly
+          /&gt;
+
+        &lt;/div&gt;
+
+
+        {/* 개인정보 수정 및 취소 버튼 */}
+
+        &lt;div className="profile-actions"&gt;
+
+          &lt;button
+            type="submit"
+            className="auth-submit"
+            disabled={busy || !isChanged}
+          &gt;
+
+            {busy
+              ? "저장 중..."
+              : "개인정보 수정 저장"}
+
+          &lt;/button&gt;
+
+          &lt;button
+            type="button"
+            className="profile-reset"
+            disabled={busy}
+            onClick={handleReset}
+          &gt;
+
+            변경 취소
+
+          &lt;/button&gt;
+
+        &lt;/div&gt;
+
+      &lt;/form&gt;
+
+    &lt;/section&gt;
+
+  );
+
+}</code></pre></div><section class="code-guide"><h4>설정 및 핵심 코드 분석</h4><p>전체 파일 작성 또는 교체는 기존 실습 지시를 따른다. 필수는 이 실습의 구조 기준이며 변경 확인은 환경에 따라 적용한다.</p><div class="code-legend"><span class="code-label required">필수</span><span class="code-label core">핵심</span><span class="code-label change">변경 확인</span><span class="code-label keep">유지 권장</span></div><div class="code-table-wrap"><table><thead><tr><th>구분</th><th>줄 번호</th><th>실제 코드</th><th>역할 및 변경 기준</th></tr></thead><tbody><tr><td>필수</td><td>32</td><td>export default function ProfileForm({</td><td>해당 파일의 실행 또는 구성 진입 구조. 호출부 및 기존 구조와 함께 유지.</td></tr><tr><td>핵심</td><td>35</td><td>onUpdateProfile,</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr><tr><td>핵심</td><td>48</td><td>const [name, setName] = useState(member.name);</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr><tr><td>핵심</td><td>50</td><td>const [phone, setPhone] = useState(member.phone);</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr><tr><td>핵심</td><td>52</td><td>const [validationError, setValidationError] = useState(&quot;&quot;);</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr><tr><td>핵심</td><td>54</td><td>const [notice, setNotice] = useState(&quot;&quot;);</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr><tr><td>핵심</td><td>133</td><td>const success = await onUpdateProfile({</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr><tr><td>변경 확인</td><td>135</td><td>name: trimmedName,</td><td>실제 팀 계정, 경로, 서비스 이름 또는 접속 환경과 일치 확인.</td></tr></tbody></table></div></section><p class="analysis"><strong>원본 결과 설명:</strong> `useAuth.js` 확인했습니다. 반환 객체에 `updateProfile`이 정상적으로 추가되었습니다. 다음 단계로 진행하겠습니다.</p><p><strong>2. AuthDashboard.js 수정</strong> </p><div class="file-code"><div class="bar">INPUT — bash · 원본 안내 코드 — 전체 파일 또는 부분 수정은 앞의 원본 설명 참조 <button class="copy">복사</button></div><pre><code>nano frontend/src/components/AuthDashboard.js</code></pre></div><div class="file-code"><div class="bar">INPUT — jsx · 부분 수정 — import 영역에 추가 <button class="copy">복사</button></div><pre><code>// 개인정보 조회 및 수정 화면 컴포넌트
+<span class="code-mark core">import ProfileForm from "@/components/ProfileForm";</span></code></pre></div><section class="code-guide"><h4>설정 및 핵심 코드 분석</h4><p>부분 수정: 기존 파일을 유지하고 지정된 위치만 변경한다. Alt+T 전체 삭제 금지. 필수는 이 실습의 구조 기준이며 변경 확인은 환경에 따라 적용한다.</p><div class="code-legend"><span class="code-label required">필수</span><span class="code-label core">핵심</span><span class="code-label change">변경 확인</span><span class="code-label keep">유지 권장</span></div><div class="code-table-wrap"><table><thead><tr><th>구분</th><th>줄 번호</th><th>실제 코드</th><th>역할 및 변경 기준</th></tr></thead><tbody><tr><td>핵심</td><td>2</td><td>import ProfileForm from &quot;@/components/ProfileForm&quot;;</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr></tbody></table></div></section><div class="file-code"><div class="bar">INPUT — jsx · 부분 수정 — 함수 선언부 수정 <button class="copy">복사</button></div><pre><code><span class="code-mark required">export default function AuthDashboard({</span>
+
+  member,
+  isAdmin = false,
+
+  // 개인정보 수정 요청을 처리하는 함수
+  // page.js를 통해 useAuth.js에서 전달받는다.
+<span class="code-mark core">  onUpdateProfile,</span>
+
+  onLogout,
+  busy = false,
+  error = "",
+
+}) {</code></pre></div><section class="code-guide"><h4>설정 및 핵심 코드 분석</h4><p>부분 수정: 기존 파일을 유지하고 지정된 위치만 변경한다. Alt+T 전체 삭제 금지. 필수는 이 실습의 구조 기준이며 변경 확인은 환경에 따라 적용한다.</p><div class="code-legend"><span class="code-label required">필수</span><span class="code-label core">핵심</span><span class="code-label change">변경 확인</span><span class="code-label keep">유지 권장</span></div><div class="code-table-wrap"><table><thead><tr><th>구분</th><th>줄 번호</th><th>실제 코드</th><th>역할 및 변경 기준</th></tr></thead><tbody><tr><td>필수</td><td>1</td><td>export default function AuthDashboard({</td><td>해당 파일의 실행 또는 구성 진입 구조. 호출부 및 기존 구조와 함께 유지.</td></tr><tr><td>핵심</td><td>8</td><td>onUpdateProfile,</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr></tbody></table></div></section><div class="file-code"><div class="bar">INPUT — jsx · 부분 수정 — 기존 profile 조건문 찾기 (참고용)</div><pre><code>if (activeMenu === "profile") {</code></pre></div><div class="file-code"><div class="bar">INPUT — jsx · 부분 수정 — profile 조건문 전체 교체. 기존 메뉴 변수명 유지 <button class="copy">복사</button></div><pre><code>    // --------------------------------------------------------
+    // 내 정보 메뉴
+    //
+    // 기존 읽기 전용 회원 정보 화면을
+    // 개인정보 수정 컴포넌트로 교체한다.
+    // --------------------------------------------------------
+
+    if (activeMenu === "profile") {
+
+      return (
+
+        &lt;ProfileForm
+
+          // 현재 로그인한 회원 정보
+          member={member}
+
+          // 개인정보 수정 함수
+<span class="code-mark core">          onUpdateProfile={onUpdateProfile}</span>
+
+          // API 요청 처리 상태
+          busy={busy}
+
+          // API 요청 오류 메시지
+          error={error}
+
+        /&gt;
+
+      );
+
+    }</code></pre></div><section class="code-guide"><h4>설정 및 핵심 코드 분석</h4><p>부분 수정: 기존 파일을 유지하고 지정된 위치만 변경한다. Alt+T 전체 삭제 금지. 필수는 이 실습의 구조 기준이며 변경 확인은 환경에 따라 적용한다.</p><div class="code-legend"><span class="code-label required">필수</span><span class="code-label core">핵심</span><span class="code-label change">변경 확인</span><span class="code-label keep">유지 권장</span></div><div class="code-table-wrap"><table><thead><tr><th>구분</th><th>줄 번호</th><th>실제 코드</th><th>역할 및 변경 기준</th></tr></thead><tbody><tr><td>핵심</td><td>18</td><td>onUpdateProfile={onUpdateProfile}</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr></tbody></table></div></section><p class="analysis">기존 파일 전체를 삭제하지 않는다. Ctrl+O, Enter, Ctrl+X로 저장한다. 후속 전체 교체 단계에서는 수정된 전체 파일을 사용한다.</p><p><strong>3. page.js 수정</strong> frontend/src/components/AuthDashboard.js</p><div class="file-code"><div class="bar">INPUT — bash · 원본 안내 코드 — 전체 파일 또는 부분 수정은 앞의 원본 설명 참조 <button class="copy">복사</button></div><pre><code>nano frontend/src/app/page.js</code></pre></div><div class="file-code"><div class="bar">INPUT — jsx · 부분 수정 — useAuth 반환값에 updateProfile 추가 <button class="copy">복사</button></div><pre><code>  const {
+
+    member,
+    loading,
+    busy,
+    error,
+
+    isAuthenticated,
+    isAdmin,
+
+    register,
+    login,
+
+    // 로그인 회원 개인정보 수정 함수
+<span class="code-mark core">    updateProfile,</span>
+
+    logout,
+    clearError,
+
+  } = useAuth();</code></pre></div><section class="code-guide"><h4>설정 및 핵심 코드 분석</h4><p>부분 수정: 기존 파일을 유지하고 지정된 위치만 변경한다. Alt+T 전체 삭제 금지. 필수는 이 실습의 구조 기준이며 변경 확인은 환경에 따라 적용한다.</p><div class="code-legend"><span class="code-label required">필수</span><span class="code-label core">핵심</span><span class="code-label change">변경 확인</span><span class="code-label keep">유지 권장</span></div><div class="code-table-wrap"><table><thead><tr><th>구분</th><th>줄 번호</th><th>실제 코드</th><th>역할 및 변경 기준</th></tr></thead><tbody><tr><td>핵심</td><td>15</td><td>updateProfile,</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr></tbody></table></div></section><div class="file-code"><div class="bar">INPUT — jsx · 부분 수정 — 인증된 회원의 AuthDashboard 반환부 교체 <button class="copy">복사</button></div><pre><code>  // ----------------------------------------------------------
+  // 로그인 회원 대시보드
+  //
+  // 인증된 회원에게만 대시보드를 표시한다.
+  // 개인정보 수정 함수도 함께 전달한다.
+  // ----------------------------------------------------------
+
+  if (isAuthenticated) {
+
+    return (
+
+      &lt;AuthDashboard
+
+        key={member.id}
+
+        member={member}
+
+        isAdmin={isAdmin}
+
+        // 개인정보 수정 함수 전달
+<span class="code-mark core">        onUpdateProfile={updateProfile}</span>
+
+        onLogout={handleLogout}
+
+        busy={busy}
+
+        error={error}
+
+      /&gt;
+
+    );
+
+  }</code></pre></div><section class="code-guide"><h4>설정 및 핵심 코드 분석</h4><p>부분 수정: 기존 파일을 유지하고 지정된 위치만 변경한다. Alt+T 전체 삭제 금지. 필수는 이 실습의 구조 기준이며 변경 확인은 환경에 따라 적용한다.</p><div class="code-legend"><span class="code-label required">필수</span><span class="code-label core">핵심</span><span class="code-label change">변경 확인</span><span class="code-label keep">유지 권장</span></div><div class="code-table-wrap"><table><thead><tr><th>구분</th><th>줄 번호</th><th>실제 코드</th><th>역할 및 변경 기준</th></tr></thead><tbody><tr><td>핵심</td><td>21</td><td>onUpdateProfile={updateProfile}</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr></tbody></table></div></section><p class="analysis">기존 파일 전체를 삭제하지 않는다. Ctrl+O, Enter, Ctrl+X로 저장한다. 후속 전체 교체 단계에서는 수정된 전체 파일을 사용한다.</p><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/docker-lab/python-fullstack-member$ <button class="copy">복사</button></div><pre><code>cat frontend/src/components/AuthDashboard.js</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>// ============================================================
+// AuthDashboard.js
+// 로그인 후 통합 서비스 대시보드
+//
+// 프로젝트: python-fullstack
+// GitHub Issue: #5
+// 개발 담당자: kim8188
+// 개발 브랜치: feature/auth
+//
+// 회원관리 서비스와 AI Vision 서비스를 통합한다.
+// ============================================================
+
+"use client";
+
+import { useState } from "react";
+
+import MemberDashboard from "@/components/MemberDashboard";
+// 개인정보 조회 및 수정 화면 컴포넌트
+import ProfileForm from "@/components/ProfileForm";
+
+// ------------------------------------------------------------
+// 1. AI Vision 서비스 메뉴 정의
+// ------------------------------------------------------------
+
+// 향후 YOLO 모델을 사용하는 객체 탐지 기능을
+// 각각의 독립적인 화면으로 확장한다.
+//
+// 현재는 메뉴와 안내 화면만 구현한다.
+
+const visionMenus = [
+
+  {
+    id: "image",
+    icon: "🖼️",
+    title: "사진 객체 탐지",
+    description: "사진을 업로드하여 객체를 탐지합니다.",
+  },
+
+  {
+    id: "video",
+    icon: "🎬",
+    title: "동영상 객체 탐지",
+    description: "동영상에서 객체를 탐지합니다.",
+  },
+
+  {
+    id: "youtube",
+    icon: "▶️",
+    title: "YouTube 객체 탐지",
+    description: "처리가 허용된 영상의 객체를 탐지합니다.",
+  },
+
+  {
+    id: "history",
+    icon: "📊",
+    title: "분석 이력",
+    description: "이전에 수행한 분석 결과를 조회합니다.",
+  },
+
+];
+
+
+// ------------------------------------------------------------
+// 2. 통합 대시보드 컴포넌트
+// ------------------------------------------------------------
+
+// member:
+//   현재 로그인한 회원 정보
+//
+// isAdmin:
+//   관리자 권한 여부
+//
+// onLogout:
+//   useAuth.js의 logout() 함수
+//
+// busy:
+//   로그아웃 등의 인증 요청 처리 상태
+//
+// error:
+//   인증 요청 오류 메시지
+
+export default function AuthDashboard({
+  member,
+  isAdmin = false,
+
+  // 개인정보 수정 요청을 처리하는 함수
+  // page.js를 통해 useAuth.js에서 전달받는다.
+  onUpdateProfile
+
+  onLogout,
+  busy = false,
+  error = "",
+}) {
+
+  // ----------------------------------------------------------
+  // 3. 현재 선택한 메뉴 상태
+  // ----------------------------------------------------------
+
+  // 로그인 직후에는 기본 대시보드를 표시한다.
+  const [activeMenu, setActiveMenu] = useState("home");
+
+
+  // ----------------------------------------------------------
+  // 4. 로그인 회원 정보 확인
+  // ----------------------------------------------------------
+
+  // 회원 정보가 없으면 대시보드를 표시하지 않는다.
+  // 실제 인증 상태 관리는 부모 컴포넌트가 담당한다.
+  if (!member) {
+    return null;
+  }
+
+
+  // ----------------------------------------------------------
+  // 5. 사용자 권한에 따른 메뉴 구성
+  // ----------------------------------------------------------
+
+  const menus = [
+
+    {
+      id: "home",
+      icon: "🏠",
+      title: "대시보드",
+    },
+
+    {
+      id: "profile",
+      icon: "👤",
+      title: "내 정보",
+    },
+
+    // 관리자에게만 기존 회원관리 메뉴를 표시한다.
+    //
+    // 화면에서 메뉴를 숨기는 것은 사용자 편의를 위한
+    // 처리이며 실제 접근 권한은 Flask에서 검사한다.
+
+    ...(isAdmin
+      ? [
+          {
+            id: "members",
+            icon: "👥",
+            title: "회원관리",
+          },
+        ]
+      : []),
+
+    // AI Vision 관련 메뉴 추가
+    ...visionMenus,
+
+  ];
+
+
+  // ----------------------------------------------------------
+  // 6. 선택한 메뉴의 유효성 확인
+  // ----------------------------------------------------------
+
+  // 현재 사용자에게 허용되지 않은 메뉴라면
+  // 기본 대시보드 화면으로 처리한다.
+
+  const selectedMenu = menus.some(
+    (menu) =&gt; menu.id === activeMenu
+  )
+    ? activeMenu
+    : "home";
+
+
+  // ----------------------------------------------------------
+  // 7. 메뉴별 콘텐츠 렌더링 함수
+  // ----------------------------------------------------------
+
+  function renderContent() {
+
+    // --------------------------------------------------------
+    // 7-1. 기존 회원관리 화면
+    // --------------------------------------------------------
+
+    if (selectedMenu === "members" &amp;&amp; isAdmin) {
+
+      // 기존 MemberDashboard 컴포넌트를 재사용한다.
+      // 기존 회원 CRUD 코드를 중복 작성하지 않는다.
+
+      return &lt;MemberDashboard /&gt;;
+
+    }
+
+
+    // --------------------------------------------------------
+    // 7-2. 로그인 회원의 개인정보 화면
+    // --------------------------------------------------------
+
+    if (selectedMenu === "profile") {
+
+      return (
+
+        &lt;section className="service-panel"&gt;
+
+          &lt;h2&gt;내 정보&lt;/h2&gt;
+
+          &lt;p&gt;현재 로그인한 회원 정보입니다.&lt;/p&gt;
+
+          &lt;dl className="service-profile"&gt;
+
+            &lt;div&gt;
+              &lt;dt&gt;회원 ID&lt;/dt&gt;
+              &lt;dd&gt;{member.id}&lt;/dd&gt;
+            &lt;/div&gt;
+
+            &lt;div&gt;
+              &lt;dt&gt;이름&lt;/dt&gt;
+              &lt;dd&gt;{member.name}&lt;/dd&gt;
+            &lt;/div&gt;
+
+            &lt;div&gt;
+              &lt;dt&gt;이메일&lt;/dt&gt;
+              &lt;dd&gt;{member.email}&lt;/dd&gt;
+            &lt;/div&gt;
+
+            &lt;div&gt;
+              &lt;dt&gt;전화번호&lt;/dt&gt;
+              &lt;dd&gt;{member.phone}&lt;/dd&gt;
+            &lt;/div&gt;
+
+            &lt;div&gt;
+              &lt;dt&gt;회원 권한&lt;/dt&gt;
+              &lt;dd&gt;
+                {isAdmin ? "관리자" : "일반 회원"}
+              &lt;/dd&gt;
+            &lt;/div&gt;
+
+          &lt;/dl&gt;
+
+        &lt;/section&gt;
+
+      );
+
+    }
+
+
+    // --------------------------------------------------------
+    // 7-3. AI Vision 서비스 화면
+    // --------------------------------------------------------
+
+    const visionMenu = visionMenus.find(
+      (menu) =&gt; menu.id === selectedMenu
+    );
+
+    if (visionMenu) {
+
+      // 현재는 안내 화면만 표시한다.
+      //
+      // 향후 사진, 동영상, YouTube 객체 탐지
+      // 컴포넌트를 각각 연결한다.
+
+      return (
+
+        &lt;section className="service-panel"&gt;
+
+          &lt;div
+            className="service-feature-icon"
+            aria-hidden="true"
+          &gt;
+            {visionMenu.icon}
+          &lt;/div&gt;
+
+          &lt;h2&gt;{visionMenu.title}&lt;/h2&gt;
+
+          &lt;p&gt;{visionMenu.description}&lt;/p&gt;
+
+          &lt;div className="service-coming-soon"&gt;
+
+            AI Vision 개발 단계에서 구현할 기능입니다.
+
+          &lt;/div&gt;
+
+        &lt;/section&gt;
+
+      );
+
+    }
+
+
+    // --------------------------------------------------------
+    // 7-4. 기본 대시보드 화면
+    // --------------------------------------------------------
+
+    return (
+
+      &lt;section className="service-home"&gt;
+
+        {/* 로그인 회원 환영 메시지 */}
+
+        &lt;div className="service-welcome"&gt;
+
+          &lt;h2&gt;{member.name}님, 환영합니다.&lt;/h2&gt;
+
+          &lt;p&gt;
+            Python Fullstack AI Vision 서비스입니다.
+          &lt;/p&gt;
+
+        &lt;/div&gt;
+
+
+        {/* AI Vision 기능 카드 */}
+
+        &lt;div className="service-feature-grid"&gt;
+
+          {visionMenus.map((menu) =&gt; (
+
+            &lt;button
+              key={menu.id}
+              type="button"
+              className="service-feature-card"
+              onClick={() =&gt; setActiveMenu(menu.id)}
+            &gt;
+
+              &lt;span
+                className="service-feature-icon"
+                aria-hidden="true"
+              &gt;
+                {menu.icon}
+              &lt;/span&gt;
+
+              &lt;h3&gt;{menu.title}&lt;/h3&gt;
+
+              &lt;p&gt;{menu.description}&lt;/p&gt;
+
+              &lt;span className="service-feature-status"&gt;
+                개발 예정
+              &lt;/span&gt;
+
+            &lt;/button&gt;
+
+          ))}
+
+        &lt;/div&gt;
+
+      &lt;/section&gt;
+
+    );
+
+  }
+
+
+  // ----------------------------------------------------------
+  // 8. 통합 대시보드 화면 렌더링
+  // ----------------------------------------------------------
+
+  return (
+
+    &lt;div className="service-shell"&gt;
+
+
+      {/* 상단 서비스 헤더 */}
+
+      &lt;header className="service-header"&gt;
+
+        &lt;div className="service-brand"&gt;
+
+          &lt;div
+            className="auth-brand-icon"
+            aria-hidden="true"
+          &gt;
+            AI
+          &lt;/div&gt;
+
+          &lt;div&gt;
+
+            &lt;h1&gt;Python Fullstack&lt;/h1&gt;
+
+            &lt;p&gt;AI Vision Platform&lt;/p&gt;
+
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
+
+        {/* 로그인 회원 및 로그아웃 영역 */}
+
+        &lt;div className="service-user"&gt;
+
+          &lt;div className="service-user-info"&gt;
+
+            &lt;strong&gt;{member.name}&lt;/strong&gt;
+
+            &lt;span&gt;
+              {isAdmin ? "관리자" : "일반 회원"}
+            &lt;/span&gt;
+
+          &lt;/div&gt;
+
+          &lt;button
+            type="button"
+            className="service-logout"
+            onClick={onLogout}
+            disabled={busy}
+          &gt;
+
+            {busy ? "처리 중..." : "로그아웃"}
+
+          &lt;/button&gt;
+
+        &lt;/div&gt;
+
+      &lt;/header&gt;
+
+
+      {/* 로그아웃 등의 인증 오류 메시지 */}
+
+      {error &amp;&amp; (
+
+        &lt;div
+          className="auth-error"
+          role="alert"
+        &gt;
+
+          {error}
+
+        &lt;/div&gt;
+
+      )}
+
+
+      {/* 사이드바 및 콘텐츠 영역 */}
+
+      &lt;div className="service-layout"&gt;
+
+
+        {/* 왼쪽 메뉴 영역 */}
+
+        &lt;aside className="service-sidebar"&gt;
+
+          &lt;nav aria-label="서비스 메뉴"&gt;
+
+            {menus.map((menu) =&gt; (
+
+              &lt;button
+                key={menu.id}
+                type="button"
+                className={
+                  selectedMenu === menu.id
+                    ? "service-menu active"
+                    : "service-menu"
+                }
+                aria-current={
+                  selectedMenu === menu.id
+                    ? "page"
+                    : undefined
+                }
+                onClick={() =&gt; setActiveMenu(menu.id)}
+              &gt;
+
+                &lt;span aria-hidden="true"&gt;
+                  {menu.icon}
+                &lt;/span&gt;
+
+                &lt;span&gt;{menu.title}&lt;/span&gt;
+
+              &lt;/button&gt;
+
+            ))}
+
+          &lt;/nav&gt;
+
+        &lt;/aside&gt;
+
+
+        {/* 선택한 메뉴의 콘텐츠 표시 */}
+
+        &lt;main className="service-content"&gt;
+
+          {renderContent()}
+
+        &lt;/main&gt;
+
+      &lt;/div&gt;
+
+
+      {/* 서비스 하단 영역 */}
+
+      &lt;footer className="service-footer"&gt;
+
+        Python Fullstack · AI Vision Service
+
+      &lt;/footer&gt;
+
+    &lt;/div&gt;
+
+  );
+
+} 이거 에 맞처 수정 다시 해줘</pre></div><p class="analysis">출력은 해당 시점의 파일 내용 또는 검색된 행이다. 설정과 코드가 실제 실행되었음을 보장하지 않는다.</p></div><p><strong>1. 파일 수정</strong> </p><div class="file-code"><div class="bar">INPUT — bash · 원본 안내 코드 — 전체 파일 또는 부분 수정은 앞의 원본 설명 참조 <button class="copy">복사</button></div><pre><code>nano frontend/src/components/AuthDashboard.js</code></pre></div><p class="analysis">전체 파일 교체 — nano에서 Alt+T 후 아래 전체 소스를 붙여넣고 Ctrl+O, Enter, Ctrl+X로 저장한다.</p><div class="file-code"><div class="bar">INPUT — jsx · 전체 파일 작성 또는 교체 <button class="copy">복사</button></div><pre><code>// ============================================================
+// AuthDashboard.js
+// 로그인 후 통합 서비스 대시보드
+//
+// 프로젝트: python-fullstack
+// GitHub Issue: #5
+// 개발 담당자: kim8188
+// 개발 브랜치: feature/auth
+//
+// 회원관리 서비스와 AI Vision 서비스를 통합한다.
+// 로그인 회원의 개인정보 조회 및 수정 기능을 제공한다.
+// ============================================================
+
+"use client";
+
+import { useState } from "react";
+
+// 기존 관리자 회원관리 컴포넌트
+import MemberDashboard from "@/components/MemberDashboard";
+
+// 로그인 회원 개인정보 조회 및 수정 컴포넌트
+<span class="code-mark core">import ProfileForm from "@/components/ProfileForm";</span>
+
+
+// ------------------------------------------------------------
+// 1. AI Vision 서비스 메뉴 정의
+// ------------------------------------------------------------
+
+// 향후 YOLO 모델을 사용하는 객체 탐지 기능을
+// 각각의 독립적인 화면으로 확장한다.
+//
+// 현재는 메뉴와 안내 화면만 구현한다.
+
+const visionMenus = [
+
+  {
+    id: "image",
+    icon: "🖼️",
+    title: "사진 객체 탐지",
+    description: "사진을 업로드하여 객체를 탐지합니다.",
+  },
+
+  {
+    id: "video",
+    icon: "🎬",
+    title: "동영상 객체 탐지",
+    description: "동영상에서 객체를 탐지합니다.",
+  },
+
+  {
+    id: "youtube",
+    icon: "▶️",
+    title: "YouTube 객체 탐지",
+    description: "처리가 허용된 영상의 객체를 탐지합니다.",
+  },
+
+  {
+    id: "history",
+    icon: "📊",
+    title: "분석 이력",
+    description: "이전에 수행한 분석 결과를 조회합니다.",
+  },
+
+];
+
+
+// ------------------------------------------------------------
+// 2. 통합 대시보드 컴포넌트
+// ------------------------------------------------------------
+
+// member:
+//   현재 로그인한 회원 정보
+//
+// isAdmin:
+//   관리자 권한 여부
+//
+// onUpdateProfile:
+//   useAuth.js의 updateProfile() 함수
+//   로그인 회원의 이름과 전화번호를 수정한다.
+//
+// onLogout:
+//   useAuth.js의 logout() 함수와 연결된 로그아웃 처리 함수
+//
+// busy:
+//   개인정보 수정 및 로그아웃 등의 요청 처리 상태
+//
+// error:
+//   인증 및 개인정보 수정 요청 오류 메시지
+
+<span class="code-mark required">export default function AuthDashboard({</span>
+
+  member,
+  isAdmin = false,
+
+  // 개인정보 수정 함수
+  // page.js를 통해 useAuth.js에서 전달받는다.
+<span class="code-mark core">  onUpdateProfile,</span>
+
+  onLogout,
+  busy = false,
+  error = "",
+
+}) {
+
+  // ----------------------------------------------------------
+  // 3. 현재 선택한 메뉴 상태
+  // ----------------------------------------------------------
+
+  // 로그인 직후에는 기본 대시보드를 표시한다.
+<span class="code-mark core">  const [activeMenu, setActiveMenu] = useState("home");</span>
+
+
+  // ----------------------------------------------------------
+  // 4. 로그인 회원 정보 확인
+  // ----------------------------------------------------------
+
+  // 회원 정보가 없으면 대시보드를 표시하지 않는다.
+  // 실제 인증 상태 관리는 부모 컴포넌트가 담당한다.
+
+  if (!member) {
+    return null;
+  }
+
+
+  // ----------------------------------------------------------
+  // 5. 사용자 권한에 따른 메뉴 구성
+  // ----------------------------------------------------------
+
+  const menus = [
+
+    {
+      id: "home",
+      icon: "🏠",
+      title: "대시보드",
+    },
+
+    {
+      id: "profile",
+      icon: "👤",
+      title: "내 정보",
+    },
+
+    // 관리자에게만 기존 회원관리 메뉴를 표시한다.
+    //
+    // 일반 회원은 자신의 개인정보만 수정할 수 있다.
+    //
+    // 화면에서 메뉴를 숨기는 것은 사용자 편의를 위한
+    // 처리이며 실제 접근 권한은 Flask에서 검사한다.
+
+    ...(isAdmin
+      ? [
+          {
+            id: "members",
+            icon: "👥",
+            title: "회원관리",
+          },
+        ]
+      : []),
+
+    // AI Vision 관련 메뉴 추가
+    ...visionMenus,
+
+  ];
+
+
+  // ----------------------------------------------------------
+  // 6. 선택한 메뉴의 유효성 확인
+  // ----------------------------------------------------------
+
+  // 현재 사용자에게 허용되지 않은 메뉴라면
+  // 기본 대시보드 화면으로 처리한다.
+
+  const selectedMenu = menus.some(
+    (menu) =&gt; menu.id === activeMenu
+  )
+    ? activeMenu
+    : "home";
+
+
+  // ----------------------------------------------------------
+  // 7. 메뉴별 콘텐츠 렌더링 함수
+  // ----------------------------------------------------------
+
+  function renderContent() {
+
+    // --------------------------------------------------------
+    // 7-1. 기존 관리자 회원관리 화면
+    // --------------------------------------------------------
+
+    if (selectedMenu === "members" &amp;&amp; isAdmin) {
+
+      // 기존 MemberDashboard 컴포넌트를 재사용한다.
+      // 기존 회원 CRUD 코드를 중복 작성하지 않는다.
+
+      return &lt;MemberDashboard /&gt;;
+
+    }
+
+
+    // --------------------------------------------------------
+    // 7-2. 로그인 회원 개인정보 조회 및 수정 화면
+    // --------------------------------------------------------
+
+    // 기존 읽기 전용 개인정보 화면을
+    // ProfileForm 컴포넌트로 교체한다.
+    //
+    // 일반 회원과 관리자 모두 자신의 개인정보를
+    // 조회하고 수정할 수 있다.
+    //
+    // 수정 가능한 항목:
+    //   이름, 전화번호
+    //
+    // 수정할 수 없는 항목:
+    //   회원 ID, 이메일, 회원 권한
+
+    if (selectedMenu === "profile") {
+
+      return (
+
+        &lt;ProfileForm
+
+          // 현재 로그인한 회원 정보 전달
+          member={member}
+
+          // 개인정보 수정 함수 전달
+          //
+          // ProfileForm에서 저장 버튼을 누르면
+          // useAuth.js의 updateProfile()이 실행된다.
+<span class="code-mark core">          onUpdateProfile={onUpdateProfile}</span>
+
+          // API 요청 처리 상태 전달
+          //
+          // 요청 중에는 입력 및 저장 버튼을 제한한다.
+          busy={busy}
+
+          // Backend 요청 오류 메시지 전달
+          error={error}
+
+        /&gt;
+
+      );
+
+    }
+
+
+    // --------------------------------------------------------
+    // 7-3. AI Vision 서비스 화면
+    // --------------------------------------------------------
+
+    const visionMenu = visionMenus.find(
+      (menu) =&gt; menu.id === selectedMenu
+    );
+
+    if (visionMenu) {
+
+      // 현재는 안내 화면만 표시한다.
+      //
+      // 향후 사진, 동영상, YouTube 객체 탐지
+      // 컴포넌트를 각각 연결한다.
+
+      return (
+
+        &lt;section className="service-panel"&gt;
+
+          &lt;div
+            className="service-feature-icon"
+            aria-hidden="true"
+          &gt;
+            {visionMenu.icon}
+          &lt;/div&gt;
+
+          &lt;h2&gt;{visionMenu.title}&lt;/h2&gt;
+
+          &lt;p&gt;{visionMenu.description}&lt;/p&gt;
+
+          &lt;div className="service-coming-soon"&gt;
+
+            AI Vision 개발 단계에서 구현할 기능입니다.
+
+          &lt;/div&gt;
+
+        &lt;/section&gt;
+
+      );
+
+    }
+
+
+    // --------------------------------------------------------
+    // 7-4. 기본 대시보드 화면
+    // --------------------------------------------------------
+
+    return (
+
+      &lt;section className="service-home"&gt;
+
+        {/* 로그인 회원 환영 메시지 */}
+
+        {/* 개인정보 수정 후 member 상태가 변경되면
+            환영 메시지의 이름도 자동으로 변경된다. */}
+
+        &lt;div className="service-welcome"&gt;
+
+          &lt;h2&gt;{member.name}님, 환영합니다.&lt;/h2&gt;
+
+          &lt;p&gt;
+            Python Fullstack AI Vision 서비스입니다.
+          &lt;/p&gt;
+
+        &lt;/div&gt;
+
+
+        {/* AI Vision 기능 카드 */}
+
+        &lt;div className="service-feature-grid"&gt;
+
+          {visionMenus.map((menu) =&gt; (
+
+            &lt;button
+              key={menu.id}
+              type="button"
+              className="service-feature-card"
+              onClick={() =&gt; setActiveMenu(menu.id)}
+            &gt;
+
+              &lt;span
+                className="service-feature-icon"
+                aria-hidden="true"
+              &gt;
+                {menu.icon}
+              &lt;/span&gt;
+
+              &lt;h3&gt;{menu.title}&lt;/h3&gt;
+
+              &lt;p&gt;{menu.description}&lt;/p&gt;
+
+              &lt;span className="service-feature-status"&gt;
+                개발 예정
+              &lt;/span&gt;
+
+            &lt;/button&gt;
+
+          ))}
+
+        &lt;/div&gt;
+
+      &lt;/section&gt;
+
+    );
+
+  }
+
+
+  // ----------------------------------------------------------
+  // 8. 통합 대시보드 화면 렌더링
+  // ----------------------------------------------------------
+
+  return (
+
+    &lt;div className="service-shell"&gt;
+
+
+      {/* 상단 서비스 헤더 */}
+
+      &lt;header className="service-header"&gt;
+
+        &lt;div className="service-brand"&gt;
+
+          &lt;div
+            className="auth-brand-icon"
+            aria-hidden="true"
+          &gt;
+            AI
+          &lt;/div&gt;
+
+          &lt;div&gt;
+
+            &lt;h1&gt;Python Fullstack&lt;/h1&gt;
+
+            &lt;p&gt;AI Vision Platform&lt;/p&gt;
+
+          &lt;/div&gt;
+
+        &lt;/div&gt;
+
+
+        {/* 로그인 회원 및 로그아웃 영역 */}
+
+        &lt;div className="service-user"&gt;
+
+          &lt;div className="service-user-info"&gt;
+
+            {/* 개인정보 수정 후 React State가 갱신되면
+                상단 회원 이름도 자동으로 변경된다. */}
+
+            &lt;strong&gt;{member.name}&lt;/strong&gt;
+
+            &lt;span&gt;
+              {isAdmin ? "관리자" : "일반 회원"}
+            &lt;/span&gt;
+
+          &lt;/div&gt;
+
+          &lt;button
+            type="button"
+            className="service-logout"
+            onClick={onLogout}
+            disabled={busy}
+          &gt;
+
+            {busy ? "처리 중..." : "로그아웃"}
+
+          &lt;/button&gt;
+
+        &lt;/div&gt;
+
+      &lt;/header&gt;
+
+
+      {/* 인증 요청 오류 메시지 */}
+
+      {/* 내 정보 메뉴에서는 ProfileForm이
+          오류 메시지를 직접 표시한다.
+
+          동일한 오류 메시지가 상단과 개인정보
+          수정 화면에 중복 표시되지 않도록 한다. */}
+
+      {error &amp;&amp; selectedMenu !== "profile" &amp;&amp; (
+
+        &lt;div
+          className="auth-error"
+          role="alert"
+        &gt;
+
+          {error}
+
+        &lt;/div&gt;
+
+      )}
+
+
+      {/* 사이드바 및 콘텐츠 영역 */}
+
+      &lt;div className="service-layout"&gt;
+
+
+        {/* 왼쪽 메뉴 영역 */}
+
+        &lt;aside className="service-sidebar"&gt;
+
+          &lt;nav aria-label="서비스 메뉴"&gt;
+
+            {menus.map((menu) =&gt; (
+
+              &lt;button
+                key={menu.id}
+                type="button"
+                className={
+                  selectedMenu === menu.id
+                    ? "service-menu active"
+                    : "service-menu"
+                }
+                aria-current={
+                  selectedMenu === menu.id
+                    ? "page"
+                    : undefined
+                }
+
+                // 개인정보 수정 등의 요청이 진행 중이면
+                // 다른 메뉴로 이동하지 않도록 제한한다.
+                disabled={busy}
+
+                onClick={() =&gt; setActiveMenu(menu.id)}
+              &gt;
+
+                &lt;span aria-hidden="true"&gt;
+                  {menu.icon}
+                &lt;/span&gt;
+
+                &lt;span&gt;{menu.title}&lt;/span&gt;
+
+              &lt;/button&gt;
+
+            ))}
+
+          &lt;/nav&gt;
+
+        &lt;/aside&gt;
+
+
+        {/* 선택한 메뉴의 콘텐츠 표시 */}
+
+        &lt;main className="service-content"&gt;
+
+          {renderContent()}
+
+        &lt;/main&gt;
+
+      &lt;/div&gt;
+
+
+      {/* 서비스 하단 영역 */}
+
+      &lt;footer className="service-footer"&gt;
+
+        Python Fullstack · AI Vision Service
+
+      &lt;/footer&gt;
+
+    &lt;/div&gt;
+
+  );
+
+}</code></pre></div><section class="code-guide"><h4>설정 및 핵심 코드 분석</h4><p>전체 파일 작성 또는 교체는 기존 실습 지시를 따른다. 필수는 이 실습의 구조 기준이며 변경 확인은 환경에 따라 적용한다.</p><div class="code-legend"><span class="code-label required">필수</span><span class="code-label core">핵심</span><span class="code-label change">변경 확인</span><span class="code-label keep">유지 권장</span></div><div class="code-table-wrap"><table><thead><tr><th>구분</th><th>줄 번호</th><th>실제 코드</th><th>역할 및 변경 기준</th></tr></thead><tbody><tr><td>핵심</td><td>22</td><td>import ProfileForm from &quot;@/components/ProfileForm&quot;;</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr><tr><td>필수</td><td>90</td><td>export default function AuthDashboard({</td><td>해당 파일의 실행 또는 구성 진입 구조. 호출부 및 기존 구조와 함께 유지.</td></tr><tr><td>핵심</td><td>97</td><td>onUpdateProfile,</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr><tr><td>핵심</td><td>110</td><td>const [activeMenu, setActiveMenu] = useState(&quot;home&quot;);</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr><tr><td>핵심</td><td>229</td><td>onUpdateProfile={onUpdateProfile}</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr></tbody></table></div></section><p><strong>3. 수정 후 컴포넌트 구조</strong> frontend/src/components/AuthDashboard.js</p><div class="file-code"><div class="bar">INPUT — bash · 원본 안내 코드 — 전체 파일 또는 부분 수정은 앞의 원본 설명 참조 <button class="copy">복사</button></div><pre><code>cat frontend/src/app/page.js</code></pre></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/docker-lab/python-fullstack-member$ <button class="copy">복사</button></div><pre><code>cat frontend/src/app/page.js</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>// ============================================================
+// page.js
+// Python Fullstack 웹서비스 메인 페이지
+//
+// 프로젝트: python-fullstack
+// GitHub Issue: #5
+// 개발 담당자: kim8188
+// 개발 브랜치: feature/auth
+//
+// 로그인, 회원가입, 통합 대시보드를 연결한다.
+// 사용자 인증 상태에 따라 화면을 전환한다.
+// ============================================================
+
+
+// ------------------------------------------------------------
+// 1. Client Component(클라이언트 컴포넌트) 선언
+// ------------------------------------------------------------
+
+// Next.js App Router에서는 기본적으로 Server Component를
+// 사용한다.
+//
+// 현재 페이지는 useState, useEffect 등의 React Hook과
+// 브라우저 이벤트를 사용하므로 Client Component로 선언한다.
+
+"use client";
+
+
+// ------------------------------------------------------------
+// 2. React Hook 및 컴포넌트 가져오기
+// ------------------------------------------------------------
+
+import { useState } from "react";
+
+// 회원 인증 상태 관리 Custom Hook
+import { useAuth } from "@/hooks/useAuth";
+
+// 로그인 화면
+import LoginForm from "@/components/LoginForm";
+
+// 회원가입 화면
+import RegisterForm from "@/components/RegisterForm";
+
+// 로그인 후 통합 서비스 대시보드
+import AuthDashboard from "@/components/AuthDashboard";
+
+
+// ------------------------------------------------------------
+// 3. 메인 페이지 컴포넌트
+// ------------------------------------------------------------
+
+export default function Home() {
+
+  // ----------------------------------------------------------
+  // 4. 인증 상태 및 인증 함수 가져오기
+  // ----------------------------------------------------------
+
+  // useAuth()는 인증 API와 통신하고
+  // 현재 로그인 상태를 관리한다.
+
+  const {
+
+    member,
+    loading,
+    busy,
+    error,
+
+    isAuthenticated,
+    isAdmin,
+
+    register,
+    login,
+    logout,
+
+    clearError,
+
+  } = useAuth();
+
+
+  // ----------------------------------------------------------
+  // 5. 미인증 사용자 화면 상태 관리
+  // ----------------------------------------------------------
+
+  // login:
+  //   로그인 화면
+  //
+  // register:
+  //   회원가입 화면
+  //
+  // 최초 접속 시 기본 화면은 로그인이다.
+
+  const [authView, setAuthView] = useState("login");
+
+
+  // 회원가입 성공 등의 안내 메시지를 저장한다.
+  const [notice, setNotice] = useState("");
+
+
+  // ----------------------------------------------------------
+  // 6. 회원가입 화면으로 전환
+  // ----------------------------------------------------------
+
+  function switchToRegister() {
+
+    // 이전 로그인 오류를 제거한다.
+    clearError();
+
+    // 이전 안내 메시지를 제거한다.
+    setNotice("");
+
+    // 회원가입 화면으로 변경한다.
+    setAuthView("register");
+
+  }
+
+
+  // ----------------------------------------------------------
+  // 7. 로그인 화면으로 전환
+  // ----------------------------------------------------------
+
+  function switchToLogin() {
+
+    clearError();
+
+    setNotice("");
+
+    setAuthView("login");
+
+  }
+
+
+  // ----------------------------------------------------------
+  // 8. 회원가입 성공 처리
+  // ----------------------------------------------------------
+
+  function handleRegistered() {
+
+    // 회원가입 성공 후 이전 오류를 제거한다.
+    clearError();
+
+    // 로그인 화면에서 회원가입 성공 메시지를 표시한다.
+    setNotice(
+      "회원가입이 완료되었습니다. 로그인해 주세요."
+    );
+
+    // 회원가입 성공 후 로그인 화면으로 이동한다.
+    setAuthView("login");
+
+  }
+
+
+  // ----------------------------------------------------------
+  // 9. 로그인 처리
+  // ----------------------------------------------------------
+
+  async function handleLogin(data) {
+
+    // useAuth.js의 로그인 함수를 실행한다.
+    const success = await login(data);
+
+    if (success) {
+
+      // 이전 회원가입 안내 메시지를 제거한다.
+      setNotice("");
+
+      // 이후 로그아웃 시 로그인 화면을 표시하도록
+      // 미인증 화면 상태를 초기화한다.
+      setAuthView("login");
+
+    }
+
+    // LoginForm에 로그인 성공 여부를 반환한다.
+    return success;
+
+  }
+
+
+  // ----------------------------------------------------------
+  // 10. 로그아웃 처리
+  // ----------------------------------------------------------
+
+  async function handleLogout() {
+
+    // Backend에 로그아웃을 요청한다.
+    //
+    // Backend에서 세션을 폐기하고
+    // 브라우저의 인증 쿠키를 삭제한다.
+
+    const success = await logout();
+
+    if (success) {
+
+      // 로그인 화면으로 돌아갈 때
+      // 이전 오류 및 안내 메시지를 제거한다.
+
+      clearError();
+
+      setNotice("");
+
+      setAuthView("login");
+
+    }
+
+    // 로그아웃에 실패하면 기존 대시보드를 유지하고
+    // 오류 메시지를 표시한다.
+
+  }
+
+
+  // ----------------------------------------------------------
+  // 11. 최초 인증 상태 확인 화면
+  // ----------------------------------------------------------
+
+  // 웹서비스에 접속하거나 새로고침하면
+  // useAuth.js에서 GET /api/auth/me를 호출한다.
+  //
+  // 인증 확인이 끝나기 전에는 로그인 화면이나
+  // 회원관리 화면을 표시하지 않는다.
+  //
+  // 이를 통해 불필요한 화면 깜빡임을 방지한다.
+
+  if (loading) {
+
+    return (
+
+      &lt;main className="auth-page"&gt;
+
+        &lt;section
+          className="auth-container"
+          aria-busy="true"
+        &gt;
+
+          &lt;div
+            className="auth-card auth-loading"
+            role="status"
+          &gt;
+
+            &lt;div
+              className="auth-spinner"
+              aria-hidden="true"
+            /&gt;
+
+            &lt;h2&gt;인증 상태 확인 중&lt;/h2&gt;
+
+            &lt;p&gt;
+              로그인 정보를 확인하고 있습니다.
+            &lt;/p&gt;
+
+          &lt;/div&gt;
+
+        &lt;/section&gt;
+
+      &lt;/main&gt;
+
+    );
+
+  }
+
+
+  // ----------------------------------------------------------
+  // 12. 인증된 사용자 화면
+  // ----------------------------------------------------------
+
+  // 로그인에 성공했거나 기존 세션이 유효하면
+  // 통합 서비스 대시보드를 표시한다.
+  //
+  // 관리자 여부는 Backend에서 반환한
+  // 회원 권한 정보를 기준으로 결정한다.
+
+  if (isAuthenticated) {
+
+    return (
+
+      &lt;AuthDashboard
+
+        key={member.id}
+
+        member={member}
+
+        isAdmin={isAdmin}
+
+        onLogout={handleLogout}
+
+        busy={busy}
+
+        error={error}
+
+      /&gt;
+
+    );
+
+  }
+
+
+  // ----------------------------------------------------------
+  // 13. 회원가입 화면
+  // ----------------------------------------------------------
+
+  // 로그인하지 않은 사용자가 회원가입을 선택하면
+  // RegisterForm 컴포넌트를 표시한다.
+
+  if (authView === "register") {
+
+    return (
+
+      &lt;RegisterForm
+
+        onRegister={register}
+
+        onRegistered={handleRegistered}
+
+        onSwitchToLogin={switchToLogin}
+
+        busy={busy}
+
+        error={error}
+
+      /&gt;
+
+    );
+
+  }
+
+
+  // ----------------------------------------------------------
+  // 14. 기본 로그인 화면
+  // ----------------------------------------------------------
+
+  // 인증되지 않은 사용자의 기본 화면이다.
+  //
+  // 로그인 성공 시 useAuth.js의 member 상태가 변경되고
+  // React가 페이지를 다시 렌더링한다.
+  //
+  // 이후 위의 인증 조건에 따라
+  // AuthDashboard가 자동으로 표시된다.
+
+  return (
+
+    &lt;LoginForm
+
+      onLogin={handleLogin}
+
+      onSwitchToRegister={switchToRegister}
+
+      busy={busy}
+
+      error={error}
+
+      notice={notice}
+
+    /&gt;
+
+  );
+
+}</pre></div><p class="analysis">출력은 해당 시점의 파일 내용 또는 검색된 행이다. 설정과 코드가 실제 실행되었음을 보장하지 않는다.</p></div><p><strong>1. 전체 소스 코드 작성</strong> </p><div class="file-code"><div class="bar">INPUT — bash · 원본 안내 코드 — 전체 파일 또는 부분 수정은 앞의 원본 설명 참조 <button class="copy">복사</button></div><pre><code>nano frontend/src/app/page.js</code></pre></div><p class="analysis">전체 파일 교체 — nano에서 Alt+T 후 아래 전체 소스를 붙여넣고 Ctrl+O, Enter, Ctrl+X로 저장한다.</p><div class="file-code"><div class="bar">INPUT — jsx · 전체 파일 작성 또는 교체 <button class="copy">복사</button></div><pre><code>// ============================================================
+// page.js
+// Python Fullstack 웹서비스 메인 페이지
+//
+// 프로젝트: python-fullstack
+// GitHub Issue: #5
+// 개발 담당자: kim8188
+// 개발 브랜치: feature/auth
+//
+// 로그인, 회원가입, 통합 대시보드를 연결한다.
+// 사용자 인증 상태에 따라 화면을 전환한다.
+// 로그인 회원의 개인정보 수정 기능을 연결한다.
+// ============================================================
+
+
+// ------------------------------------------------------------
+// 1. Client Component(클라이언트 컴포넌트) 선언
+// ------------------------------------------------------------
+
+// Next.js App Router에서는 기본적으로 Server Component를
+// 사용한다.
+//
+// 현재 페이지는 React Hook과 브라우저 이벤트를
+// 사용하므로 Client Component로 선언한다.
+
+"use client";
+
+
+// ------------------------------------------------------------
+// 2. React Hook 및 컴포넌트 가져오기
+// ------------------------------------------------------------
+
+import { useState } from "react";
+
+// 회원 인증 상태 관리 Custom Hook
+import { useAuth } from "@/hooks/useAuth";
+
+// 로그인 화면
+import LoginForm from "@/components/LoginForm";
+
+// 회원가입 화면
+import RegisterForm from "@/components/RegisterForm";
+
+// 로그인 후 통합 서비스 대시보드
+import AuthDashboard from "@/components/AuthDashboard";
+
+
+// ------------------------------------------------------------
+// 3. 메인 페이지 컴포넌트
+// ------------------------------------------------------------
+
+<span class="code-mark required">export default function Home() {</span>
+
+  // ----------------------------------------------------------
+  // 4. 인증 상태 및 인증 함수 가져오기
+  // ----------------------------------------------------------
+
+  // useAuth()는 인증 API와 통신하고
+  // 현재 로그인 상태를 관리한다.
+
+  const {
+
+    member,
+    loading,
+    busy,
+    error,
+
+    isAuthenticated,
+    isAdmin,
+
+    register,
+    login,
+
+    // --------------------------------------------------------
+    // 개인정보 수정 함수
+    //
+    // useAuth.js에서 반환하는 updateProfile()을 가져온다.
+    //
+    // Backend에서 수정된 회원 정보를 반환하면
+    // useAuth.js의 setMember()가 실행된다.
+    //
+    // 이를 통해 로그인 회원 정보와 대시보드 화면이
+    // 자동으로 갱신된다.
+    // --------------------------------------------------------
+
+<span class="code-mark core">    updateProfile,</span>
+
+    logout,
+
+    clearError,
+
+  } = useAuth();
+
+
+  // ----------------------------------------------------------
+  // 5. 미인증 사용자 화면 상태 관리
+  // ----------------------------------------------------------
+
+  // login:
+  //   로그인 화면
+  //
+  // register:
+  //   회원가입 화면
+  //
+  // 최초 접속 시 기본 화면은 로그인이다.
+
+<span class="code-mark core">  const [authView, setAuthView] = useState("login");</span>
+
+
+  // 회원가입 성공 등의 안내 메시지를 저장한다.
+<span class="code-mark core">  const [notice, setNotice] = useState("");</span>
+
+
+  // ----------------------------------------------------------
+  // 6. 회원가입 화면으로 전환
+  // ----------------------------------------------------------
+
+  function switchToRegister() {
+
+    // 이전 로그인 오류를 제거한다.
+    clearError();
+
+    // 이전 안내 메시지를 제거한다.
+    setNotice("");
+
+    // 회원가입 화면으로 변경한다.
+    setAuthView("register");
+
+  }
+
+
+  // ----------------------------------------------------------
+  // 7. 로그인 화면으로 전환
+  // ----------------------------------------------------------
+
+  function switchToLogin() {
+
+    clearError();
+
+    setNotice("");
+
+    setAuthView("login");
+
+  }
+
+
+  // ----------------------------------------------------------
+  // 8. 회원가입 성공 처리
+  // ----------------------------------------------------------
+
+  function handleRegistered() {
+
+    // 회원가입 성공 후 이전 오류를 제거한다.
+    clearError();
+
+    // 로그인 화면에서 회원가입 성공 메시지를 표시한다.
+    setNotice(
+      "회원가입이 완료되었습니다. 로그인해 주세요."
+    );
+
+    // 회원가입 성공 후 로그인 화면으로 이동한다.
+    setAuthView("login");
+
+  }
+
+
+  // ----------------------------------------------------------
+  // 9. 로그인 처리
+  // ----------------------------------------------------------
+
+  async function handleLogin(data) {
+
+    // useAuth.js의 로그인 함수를 실행한다.
+    const success = await login(data);
+
+    if (success) {
+
+      // 이전 회원가입 안내 메시지를 제거한다.
+      setNotice("");
+
+      // 이후 로그아웃 시 로그인 화면을 표시하도록
+      // 미인증 화면 상태를 초기화한다.
+      setAuthView("login");
+
+    }
+
+    // LoginForm에 로그인 성공 여부를 반환한다.
+    return success;
+
+  }
+
+
+  // ----------------------------------------------------------
+  // 10. 로그아웃 처리
+  // ----------------------------------------------------------
+
+  async function handleLogout() {
+
+    // Backend에 로그아웃을 요청한다.
+    //
+    // Backend에서 세션을 폐기하고
+    // 브라우저의 인증 쿠키를 삭제한다.
+
+    const success = await logout();
+
+    if (success) {
+
+      // 로그인 화면으로 돌아갈 때
+      // 이전 오류 및 안내 메시지를 제거한다.
+
+      clearError();
+
+      setNotice("");
+
+      setAuthView("login");
+
+    }
+
+    // 로그아웃에 실패하면 기존 대시보드를 유지하고
+    // 오류 메시지를 표시한다.
+
+  }
+
+
+  // ----------------------------------------------------------
+  // 11. 최초 인증 상태 확인 화면
+  // ----------------------------------------------------------
+
+  // 웹서비스에 접속하거나 새로고침하면
+  // useAuth.js에서 GET /api/auth/me를 호출한다.
+  //
+  // 인증 확인이 끝나기 전에는 로그인 화면이나
+  // 회원관리 화면을 표시하지 않는다.
+  //
+  // 이를 통해 불필요한 화면 깜빡임을 방지한다.
+
+  if (loading) {
+
+    return (
+
+      &lt;main className="auth-page"&gt;
+
+        &lt;section
+          className="auth-container"
+          aria-busy="true"
+        &gt;
+
+          &lt;div
+            className="auth-card auth-loading"
+            role="status"
+          &gt;
+
+            &lt;div
+              className="auth-spinner"
+              aria-hidden="true"
+            /&gt;
+
+            &lt;h2&gt;인증 상태 확인 중&lt;/h2&gt;
+
+            &lt;p&gt;
+              로그인 정보를 확인하고 있습니다.
+            &lt;/p&gt;
+
+          &lt;/div&gt;
+
+        &lt;/section&gt;
+
+      &lt;/main&gt;
+
+    );
+
+  }
+
+
+  // ----------------------------------------------------------
+  // 12. 인증된 사용자 화면
+  // ----------------------------------------------------------
+
+  // 로그인에 성공했거나 기존 세션이 유효하면
+  // 통합 서비스 대시보드를 표시한다.
+  //
+  // 관리자 여부는 Backend에서 반환한
+  // 회원 권한 정보를 기준으로 결정한다.
+  //
+  // 개인정보 수정 함수도 Props를 통해 전달한다.
+  //
+  // page.js
+  //   → AuthDashboard.js
+  //   → ProfileForm.js
+  //
+  // ProfileForm에서 개인정보를 수정하면
+  // useAuth.js의 updateProfile()이 실행된다.
+
+  if (isAuthenticated) {
+
+    return (
+
+      &lt;AuthDashboard
+
+        // 회원 ID가 변경되면 대시보드를 새로 생성한다.
+        // 이름이나 전화번호만 변경되는 경우에는
+        // 기존 대시보드 상태를 유지한다.
+        key={member.id}
+
+        // 현재 로그인한 회원 정보
+        member={member}
+
+        // 관리자 권한 여부
+        isAdmin={isAdmin}
+
+        // 개인정보 수정 함수 전달
+        //
+        // AuthDashboard에서 ProfileForm으로 전달한다.
+        //
+        // 개인정보 수정 성공 시 최신 회원 정보가
+        // React State에 저장되고 화면이 자동 갱신된다.
+<span class="code-mark core">        onUpdateProfile={updateProfile}</span>
+
+        // 로그아웃 처리 함수
+        onLogout={handleLogout}
+
+        // API 요청 처리 상태
+        busy={busy}
+
+        // 인증 및 개인정보 수정 오류 메시지
+        error={error}
+
+      /&gt;
+
+    );
+
+  }
+
+
+  // ----------------------------------------------------------
+  // 13. 회원가입 화면
+  // ----------------------------------------------------------
+
+  // 로그인하지 않은 사용자가 회원가입을 선택하면
+  // RegisterForm 컴포넌트를 표시한다.
+
+  if (authView === "register") {
+
+    return (
+
+      &lt;RegisterForm
+
+        onRegister={register}
+
+        onRegistered={handleRegistered}
+
+        onSwitchToLogin={switchToLogin}
+
+        busy={busy}
+
+        error={error}
+
+      /&gt;
+
+    );
+
+  }
+
+
+  // ----------------------------------------------------------
+  // 14. 기본 로그인 화면
+  // ----------------------------------------------------------
+
+  // 인증되지 않은 사용자의 기본 화면이다.
+  //
+  // 로그인 성공 시 useAuth.js의 member 상태가 변경되고
+  // React가 페이지를 다시 렌더링한다.
+  //
+  // 이후 위의 인증 조건에 따라
+  // AuthDashboard가 자동으로 표시된다.
+
+  return (
+
+    &lt;LoginForm
+
+      onLogin={handleLogin}
+
+      onSwitchToRegister={switchToRegister}
+
+      busy={busy}
+
+      error={error}
+
+      notice={notice}
+
+    /&gt;
+
+  );
+
+}</code></pre></div><section class="code-guide"><h4>설정 및 핵심 코드 분석</h4><p>전체 파일 작성 또는 교체는 기존 실습 지시를 따른다. 필수는 이 실습의 구조 기준이며 변경 확인은 환경에 따라 적용한다.</p><div class="code-legend"><span class="code-label required">필수</span><span class="code-label core">핵심</span><span class="code-label change">변경 확인</span><span class="code-label keep">유지 권장</span></div><div class="code-table-wrap"><table><thead><tr><th>구분</th><th>줄 번호</th><th>실제 코드</th><th>역할 및 변경 기준</th></tr></thead><tbody><tr><td>필수</td><td>52</td><td>export default function Home() {</td><td>해당 파일의 실행 또는 구성 진입 구조. 호출부 및 기존 구조와 함께 유지.</td></tr><tr><td>핵심</td><td>86</td><td>updateProfile,</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr><tr><td>핵심</td><td>107</td><td>const [authView, setAuthView] = useState(&quot;login&quot;);</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr><tr><td>핵심</td><td>111</td><td>const [notice, setNotice] = useState(&quot;&quot;);</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr><tr><td>핵심</td><td>317</td><td>onUpdateProfile={updateProfile}</td><td>해당 기능의 구현 또는 연결 지점. 호출 대상, 입력값 및 반환값의 일관성 확인.</td></tr></tbody></table></div></section><p><strong>2. auth.css 수정</strong> </p><div class="file-code"><div class="bar">INPUT — bash · 원본 안내 코드 — 전체 파일 또는 부분 수정은 앞의 원본 설명 참조 <button class="copy">복사</button></div><pre><code>nano frontend/src/app/auth.css</code></pre></div><p><strong>2. auth.css 수정</strong> frontend/src/app/auth.css</p><p>기존 파일을 유지하고 지정된 위치만 수정합니다. Alt+T를 사용하지 않습니다.</p><div class="file-code"><div class="bar">INPUT — css · 부분 수정 — 기존 코드 유지<button class="copy">복사</button></div><pre><code>/* ============================================================
+   31. 로그인 회원 개인정보 수정 화면
+
+   프로젝트: python-fullstack
+   GitHub Issue: #5
+   개발 담당자: kim8188
+   개발 브랜치: feature/auth
+
+   ProfileForm.js에서 사용하는 스타일이다.
+
+   기존 로그인 화면의 디자인과 색상 변수를 재사용하여
+   통합 서비스의 디자인 일관성을 유지한다.
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   31-1. 개인정보 수정 Form(입력 양식)
+
+   입력 영역이 지나치게 넓어지지 않도록 제한한다.
+
+   service-panel 내부에만 적용하므로
+   기존 로그인 및 회원가입 화면에는 영향을 주지 않는다.
+   ------------------------------------------------------------ */
+
+.service-panel .auth-form {
+
+  width: 100%;
+
+  max-width: 640px;
+
+  margin-top: 24px;
+
+  display: grid;
+
+  gap: 20px;
+
+}
+
+
+/* ------------------------------------------------------------
+   31-2. 읽기 전용 입력 필드
+
+   회원 ID, 이메일, 회원 권한에 적용한다.
+
+   readonly 속성이 있는 입력 필드를
+   수정 가능한 입력 필드와 시각적으로 구분한다.
+
+   실제 수정 권한은 Backend에서 검사한다.
+   CSS 자체는 보안 기능이 아니다.
+   ------------------------------------------------------------ */
+
+.service-panel .auth-field input[readonly] {
+
+  background: var(--auth-border);
+
+  color: var(--auth-muted);
+
+  border-color: var(--auth-border);
+
+  cursor: default;
+
+}
+
+
+/* 읽기 전용 입력 필드에 포커스가 발생한 경우 */
+
+.service-panel .auth-field input[readonly]:focus {
+
+  border-color: var(--auth-border);
+
+  box-shadow: none;
+
+}
+
+
+/* ------------------------------------------------------------
+   31-3. 개인정보 수정 버튼 영역
+
+   CSS Grid(그리드)를 사용하여
+   저장 버튼과 취소 버튼을 가로로 배치한다.
+
+   2fr 1fr:
+   저장 버튼은 전체 너비의 약 2/3,
+   취소 버튼은 약 1/3을 사용한다.
+   ------------------------------------------------------------ */
+
+.profile-actions {
+
+  display: grid;
+
+  grid-template-columns: 2fr 1fr;
+
+  gap: 12px;
+
+  margin-top: 8px;
+
+}
+
+
+/* ------------------------------------------------------------
+   31-4. 개인정보 수정 저장 버튼
+
+   기존 auth-submit 스타일을 재사용한다.
+   버튼의 너비와 높이만 추가로 지정한다.
+   ------------------------------------------------------------ */
+
+.profile-actions .auth-submit {
+
+  width: 100%;
+
+  min-height: 48px;
+
+  margin: 0;
+
+}
+
+
+/* 변경 사항이 없거나 API 요청이 진행 중인 경우 */
+
+.profile-actions .auth-submit:disabled {
+
+  opacity: 0.5;
+
+  cursor: not-allowed;
+
+}
+
+
+/* ------------------------------------------------------------
+   31-5. 변경 취소 버튼
+
+   아직 저장하지 않은 입력값을
+   현재 회원 정보로 복원하는 버튼이다.
+
+   기존 다크 테마 색상 변수를 사용한다.
+   ------------------------------------------------------------ */
+
+.profile-reset {
+
+  width: 100%;
+
+  min-height: 48px;
+
+  padding: 12px 18px;
+
+  background: transparent;
+
+  color: var(--auth-text);
+
+  border: 1px solid var(--auth-border);
+
+  border-radius: 10px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+
+}
+
+
+/* 마우스를 취소 버튼 위에 올린 경우 */
+
+.profile-reset:hover:not(:disabled) {
+
+  background: var(--auth-border);
+
+  border-color: var(--auth-muted);
+
+}
+
+
+/* 키보드로 취소 버튼을 선택한 경우 */
+
+.profile-reset:focus-visible {
+
+  outline: 2px solid var(--auth-accent);
+
+  outline-offset: 3px;
+
+}
+
+
+/* API 요청 중에는 취소 버튼을 비활성화한다. */
+
+.profile-reset:disabled {
+
+  opacity: 0.5;
+
+  cursor: not-allowed;
+
+}
+
+
+/* ------------------------------------------------------------
+   31-6. 개인정보 수정 성공 및 오류 메시지
+
+   기존 auth-notice와 auth-error 스타일을 재사용한다.
+   개인정보 수정 화면에 맞춰 너비와 여백을 지정한다.
+   ------------------------------------------------------------ */
+
+.service-panel .auth-notice,
+.service-panel .auth-error {
+
+  max-width: 640px;
+
+  margin-top: 20px;
+
+  margin-bottom: 16px;
+
+}
+
+
+/* ------------------------------------------------------------
+   31-7. API 요청 중 메뉴 이동 제한
+
+   AuthDashboard.js에서 busy가 true이면
+   메뉴 버튼에 disabled 속성이 적용된다.
+   ------------------------------------------------------------ */
+
+.service-menu:disabled {
+
+  opacity: 0.6;
+
+  cursor: not-allowed;
+
+}
+
+
+/* ------------------------------------------------------------
+   31-8. Responsive Design(반응형 디자인)
+
+   화면 너비가 700px 이하인 경우
+   저장 버튼과 취소 버튼을 세로로 배치한다.
+
+   스마트폰 및 작은 화면에서도
+   버튼을 편리하게 사용할 수 있도록 구성한다.
+   ------------------------------------------------------------ */
+
+@media (max-width: 700px) {
+
+  .service-panel .auth-form {
+
+    max-width: 100%;
+
+    gap: 16px;
+
+  }
+
+  .profile-actions {
+
+    grid-template-columns: 1fr;
+
+    gap: 10px;
+
+  }
+
+}</code></pre></div><p><strong>1. Backend 및 Frontend 이미지 재빌드</strong> </p><div class="file-code"><div class="bar">INPUT — bash · 원본 안내 코드 — 전체 파일 또는 부분 수정은 앞의 원본 설명 참조 <button class="copy">복사</button></div><pre><code>sudo docker compose \
+  -p python-fullstack-member \
+  -f compose.yaml \
+  -f compose.member.yaml \
+  build backend frontend</code></pre></div><p><strong>2. Backend 및 Frontend 컨테이너 재생성</strong> </p><div class="file-code"><div class="bar">INPUT — bash · 원본 안내 코드 — 전체 파일 또는 부분 수정은 앞의 원본 설명 참조 <button class="copy">복사</button></div><pre><code>sudo docker compose \
+  -p python-fullstack-member \
+  -f compose.yaml \
+  -f compose.member.yaml \
+  up -d --no-deps --force-recreate --wait backend frontend</code></pre></div><p class="analysis"><strong>원본 결과 설명:</strong> 정상적으로 개인정보 수정 기능이 작동했습니다.</p><p><strong>GUI INPUT</strong> — 내 정보 수정 폼을 저장한다.</p><figure><button type="button" class="zoom" aria-label="그림 확대"><img alt="개인정보 수정 성공" src="assets/ch11-3198.png" style="max-width:100%"/></button><figcaption>그림 3198. 개인정보 수정 성공 — 실제 캡처</figcaption></figure><p class="analysis"><strong>OUTPUT — 실제 화면 분석:</strong> 수정 성공 안내와 내 정보 수정 폼을 확인한다. 새로고침 이후 영속성은 별도 검증 대상이다.</p></section><section><h3>05 TROUBLESHOOTING — 문제 해결</h3><p>실제 오류와 정상 결과를 구분하고 기존 조장 환경 및 DB를 변경하지 않는다.</p></section><section><h3>06 CHECK POINT — 핵심 확인 사항</h3><label><input type="checkbox"/> 개인정보 수정 화면 통합의 역할과 검증 기준을 설명할 수 있다.</label></section></article><p><a href="chapter11-unit06.html">이전 단원</a> <a href="chapter11-unit08.html">다음 단원</a></p></main><dialog id="viewer"><button id="close">닫기</button><img alt="확대 그림"/></dialog><div id="status"></div><script src="app.js"></script></html>

@@ -1,0 +1,43 @@
+# ============================================================
+# 파일명: 13-traefik-tls-values.yaml
+# 목적: Traefik File Provider 및 기본 TLS 인증서 연결
+# ============================================================
+
+# Traefik의 추가 실행 옵션을 설정한다.
+additionalArguments:
+
+  # 동적 설정 파일을 읽는 File Provider를 활성화한다.
+  - "--providers.file.directory=/etc/traefik/dynamic"
+
+  # 설정 파일이 변경되면 변경 내용을 감지한다.
+  - "--providers.file.watch=true"
+
+# Traefik Pod에 연결할 추가 볼륨을 정의한다.
+extraObjects: []
+
+deployment:
+
+  additionalVolumes:
+
+    # TLS 설정 파일을 저장한 ConfigMap을 연결한다.
+    - name: tls-config
+      configMap:
+        name: traefik-tls-config
+
+    # 인증서와 개인키를 저장한 Secret을 연결한다.
+    - name: tls-certs
+      secret:
+        secretName: traefik-default-tls
+
+# 컨테이너 내부에 볼륨을 연결할 경로를 지정한다.
+additionalVolumeMounts:
+
+  # File Provider가 TLS 설정 파일을 읽는 경로이다.
+  - name: tls-config
+    mountPath: /etc/traefik/dynamic
+    readOnly: true
+
+  # tls.crt와 tls.key를 읽는 경로이다.
+  - name: tls-certs
+    mountPath: /etc/traefik/certs
+    readOnly: true

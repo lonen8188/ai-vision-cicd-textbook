@@ -1,0 +1,8 @@
+{
+  "changes": {
+    "log_repaired": 2,
+    "jsx_partial_restored": 6,
+    "yaml_context": 1
+  },
+  "scope": "Runner log expressions and Chapter 11 partial JSX/YAML context. Browser, screenshot redaction and server execution not verified."
+}

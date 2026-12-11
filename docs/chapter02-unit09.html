@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>2-9. Docker Network 이론 및 실습 | Chapter 02</title><link href="style.css" rel="stylesheet"/><header><button id="menu">☰</button><strong>Docker · Kubernetes · CI/CD</strong><span>Chapter 02 · 단원 2-9</span></header><aside class="sidebar"><div class="controls"><button id="expand">전체 펼치기</button><button id="collapse">전체 접기</button></div><details><summary>Chapter 01. Ubuntu 서버 환경 구축 및 점검</summary><details><summary>1-1. 실습 환경 구성 및 원격 접속</summary><a href="chapter01-unit01.html#s1-1">STEP 01. 전체 CI/CD 프로젝트 및 실습 환경 이해</a><a href="chapter01-unit01.html#s1-2">STEP 02. VS Code 원격 접속 및 서버·사용자 확인</a></details><details><summary>1-2. Ubuntu 시스템 및 하드웨어 확인</summary><a href="chapter01-unit02.html#s2-1">STEP 01. Ubuntu 운영체제 및 Kernel 확인</a><a href="chapter01-unit02.html#s2-2">STEP 02. CPU, Memory 및 Swap 확인</a><a href="chapter01-unit02.html#s2-3">STEP 03. 디스크 및 파일 시스템 확인</a><a href="chapter01-unit02.html#s2-4">STEP 04. GPU 및 NVIDIA Driver 확인</a></details><details><summary>1-3. 네트워크 및 기존 서비스 보호</summary><a href="chapter01-unit03.html#s3-1">STEP 01. 네트워크 인터페이스, IP 및 Routing 확인</a><a href="chapter01-unit03.html#s3-2">STEP 02. 기존 서비스 및 사용 중인 포트 확인</a><a href="chapter01-unit03.html#s3-3">STEP 03. UFW 방화벽 및 기존 서비스 HTTP 응답 검증</a><a href="chapter01-unit03.html#s3-4">STEP 04. Docker 및 Kubernetes 설치 여부 확인</a></details><details><summary>1-4. 컨테이너 실행 환경 사전 점검</summary><a href="chapter01-unit04.html#s4-1">STEP 01. Cgroup v2 및 Controller 확인</a><a href="chapter01-unit04.html#s4-2">STEP 02. Kernel Module, IP Forwarding 및 Bridge 설정 확인</a><a href="chapter01-unit04.html#s4-3">STEP 03. Swap 및 영구 마운트 설정 확인</a></details><details><summary>1-5. 외부 네트워크 연결 및 설치 준비 완료</summary><a href="chapter01-unit05.html#s5-1">STEP 01. GitHub, GHCR 및 Docker 저장소 연결 확인</a><a href="chapter01-unit05.html#s5-2">STEP 02. 최초 서버 환경 종합 분석 및 Chapter 02 연결</a></details></details><details open=""><summary>Chapter 02. Docker 기초 구축 및 활용</summary><details><summary>2-1. Docker 기본 이론 및 설치 준비</summary><a href="chapter02-unit01.html#c2-1-1">STEP 01. 가상 머신과 컨테이너의 구조 및 비교</a><a href="chapter02-unit01.html#c2-1-2">STEP 02. Docker Engine 내부 구조 및 동작 원리</a><a href="chapter02-unit01.html#c2-1-3">STEP 03. APT 패키지 갱신 및 설치 준비</a></details><details><summary>2-2. GPG Key 및 Docker 공식 저장소 등록</summary><a href="chapter02-unit02.html#c2-2-1">STEP 01. GPG Key 및 전자서명 검증 원리</a><a href="chapter02-unit02.html#c2-2-2">STEP 02. Keyring 디렉터리 및 GPG Key 등록</a><a href="chapter02-unit02.html#c2-2-3">STEP 03. Docker 공식 저장소 등록 및 검증</a></details><details><summary>2-3. Docker Engine 설치</summary><a href="chapter02-unit03.html#c2-3-1">STEP 01. Docker 구성 패키지 이해 및 설치</a><a href="chapter02-unit03.html#c2-3-2">STEP 02. Docker Engine 및 구성 요소 버전 확인</a></details><details><summary>2-4. Docker 서비스 및 포트 검증</summary><a href="chapter02-unit04.html#c2-4-1">STEP 01. Docker 및 Containerd 서비스 상태 확인</a><a href="chapter02-unit04.html#c2-4-2">STEP 02. 자동 실행 설정 및 설치 전후 환경 비교</a></details><details><summary>2-5. Docker 사용자 권한 관리</summary><a href="chapter02-unit05.html#c2-5-1">STEP 01. Linux 사용자·그룹 및 Docker Socket 권한</a><a href="chapter02-unit05.html#c2-5-2">STEP 02. sudo 실행 및 Docker 접근 권한 검증</a></details><details><summary>2-6. Hello World 컨테이너 실행</summary><a href="chapter02-unit06.html#c2-6-1">STEP 01. Image, Container, Tag 및 Digest 이해</a><a href="chapter02-unit06.html#c2-6-2">STEP 02. Hello World 이미지 다운로드 및 실행</a><a href="chapter02-unit06.html#c2-6-3">STEP 03. 컨테이너 상태 확인 및 삭제</a></details><details><summary>2-7. Nginx 웹 서버 컨테이너 배포</summary><a href="chapter02-unit07.html#c2-7-1">STEP 01. Nginx 웹 서버 이론 및 포트 사전 점검</a><a href="chapter02-unit07.html#c2-7-2">STEP 02. Nginx 이미지 다운로드 및 컨테이너 실행</a><a href="chapter02-unit07.html#c2-7-3">STEP 03. HTTP 응답 및 브라우저 접속 확인</a><a href="chapter02-unit07.html#c2-7-4">STEP 04. 컨테이너 상태 및 자원 사용량 확인</a></details><details><summary>2-8. Docker Port Mapping 및 방화벽 관리</summary><a href="chapter02-unit08.html#c2-8-1">STEP 01. Port Mapping, NAT 및 패킷 전달 원리</a><a href="chapter02-unit08.html#c2-8-2">STEP 02. Docker 네트워크 및 방화벽 규칙 분석</a><a href="chapter02-unit08.html#c2-8-3">STEP 03. 외부 접속 및 DOCKER-USER 접근 제어</a><a href="chapter02-unit08.html#c2-8-4">STEP 04. 방화벽 자동 적용 스크립트 작성</a><a href="chapter02-unit08.html#c2-8-5">STEP 05. systemd 자동 적용 서비스 등록 및 검증</a></details><details open=""><summary>2-9. Docker Network 이론 및 실습</summary><a class="unit-link" href="chapter02-unit09.html#c2-9-1">STEP 01. 기본 Bridge 및 사용자 정의 Bridge Network</a><a class="unit-link" href="chapter02-unit09.html#c2-9-2">STEP 02. IP 주소 및 Embedded DNS 기반 통신</a><a class="unit-link" href="chapter02-unit09.html#c2-9-3">STEP 03. 네트워크 연결 및 해제</a><a class="unit-link" href="chapter02-unit09.html#c2-9-4">STEP 04. Network Isolation 및 Internal Network</a><a class="unit-link" href="chapter02-unit09.html#c2-9-5">STEP 05. Host·None Network 및 Kubernetes 네트워크 비교</a><a class="unit-link" href="chapter02-unit09.html#c2-9-6">STEP 06. 실습 환경 최종 정리</a></details></details><details><summary>Chapter 03. Docker 심화 활용 및 관리</summary><details><summary>3-1. Docker Volume 개념 및 동작 원리</summary><a href="chapter03-unit01.html#c3-1-1">STEP 01. Docker Image 계층 및 저장 구조</a><a href="chapter03-unit01.html#c3-1-2">STEP 02. OverlayFS 및 Snapshotter 내부 구조</a><a href="chapter03-unit01.html#c3-1-3">STEP 03. Copy-on-Write 및 Copy-up 동작 원리</a><a href="chapter03-unit01.html#c3-1-4">STEP 04. Whiteout 파일 및 삭제 처리 원리</a><a href="chapter03-unit01.html#c3-1-5">STEP 05. 컨테이너 생명주기와 데이터 유지</a><a href="chapter03-unit01.html#c3-1-6">STEP 06. Docker Volume 필요성 및 데이터 영속성</a></details><details><summary>3-2. Bind Mount vs Volume</summary><a href="chapter03-unit02.html#c3-2-1">STEP 01. Docker 저장 방식 비교 및 실습 준비</a><a href="chapter03-unit02.html#c3-2-2">STEP 02. Bind Mount 생성 및 연결</a><a href="chapter03-unit02.html#c3-2-3">STEP 03. 호스트와 컨테이너 간 양방향 파일 공유</a><a href="chapter03-unit02.html#c3-2-4">STEP 04. Named Volume 생성 및 연결</a><a href="chapter03-unit02.html#c3-2-5">STEP 05. 컨테이너 삭제 및 재생성 후 데이터 검증</a><a href="chapter03-unit02.html#c3-2-6">STEP 06. 저장 방식별 특징 및 실습 환경 정리</a></details><details><summary>3-3. Volume 생성 및 관리</summary><a href="chapter03-unit03.html#c3-3-1">STEP 01. Volume 종류 및 생명주기</a><a href="chapter03-unit03.html#c3-3-2">STEP 02. Volume 생성 및 상세 정보 확인</a><a href="chapter03-unit03.html#c3-3-3">STEP 03. Filter 및 Format 옵션 활용</a><a href="chapter03-unit03.html#c3-3-4">STEP 04. 여러 컨테이너 간 Volume 공유</a><a href="chapter03-unit03.html#c3-3-5">STEP 05. Volume 연결 상태 및 사용 여부 확인</a><a href="chapter03-unit03.html#c3-3-6">STEP 06. Volume 삭제 및 미사용 Volume 관리</a><a href="chapter03-unit03.html#c3-3-7">STEP 07. 실습 환경 정리</a></details><details><summary>3-4. MariaDB 데이터 영속성</summary><a href="chapter03-unit04.html#c3-4-1">STEP 01. 기존 환경 및 포트 확인</a><a href="chapter03-unit04.html#c3-4-2">STEP 02. MariaDB Image 다운로드</a><a href="chapter03-unit04.html#c3-4-3">STEP 03. Named Volume 생성</a><a href="chapter03-unit04.html#c3-4-4">STEP 04. MariaDB Container 생성 및 관리자 설정</a><a href="chapter03-unit04.html#c3-4-5">STEP 05. MariaDB 접속 및 Database 생성</a><a href="chapter03-unit04.html#c3-4-6">STEP 06. 사용자 계정 생성 및 권한 설정</a><a href="chapter03-unit04.html#c3-4-7">STEP 07. 회원 테이블 생성 및 CRUD</a><a href="chapter03-unit04.html#c3-4-8">STEP 08. Container 중지 및 재시작</a><a href="chapter03-unit04.html#c3-4-9">STEP 09. Container 삭제 및 재생성</a><a href="chapter03-unit04.html#c3-4-10">STEP 10. 데이터 영속성 최종 검증</a><a href="chapter03-unit04.html#c3-4-11">STEP 11. 최종 환경 정리 및 백업 준비</a></details><details><summary>3-5. MariaDB 백업 및 복구</summary><a href="chapter03-unit05.html#c3-5-1">STEP 01. 기존 MariaDB 환경 확인</a><a href="chapter03-unit05.html#c3-5-2">STEP 02. 백업 디렉터리 생성</a><a href="chapter03-unit05.html#c3-5-3">STEP 03. mariadb-dump 논리 백업</a><a href="chapter03-unit05.html#c3-5-4">STEP 04. SQL 백업 파일 구조 분석</a><a href="chapter03-unit05.html#c3-5-5">STEP 05. SHA-256 백업 파일 무결성 검증</a><a href="chapter03-unit05.html#c3-5-6">STEP 06. 복구용 Named Volume 생성</a><a href="chapter03-unit05.html#c3-5-7">STEP 07. 복구용 MariaDB Container 생성</a><a href="chapter03-unit05.html#c3-5-8">STEP 08. SQL 백업 파일 복원</a><a href="chapter03-unit05.html#c3-5-9">STEP 09. 원본 및 복구 데이터 비교 검증</a><a href="chapter03-unit05.html#c3-5-10">STEP 10. 사용자 계정 및 권한 백업·복구</a><a href="chapter03-unit05.html#c3-5-11">STEP 11. 복구용 실습 환경 정리</a></details></details><details><summary>Chapter 04. Docker Compose</summary><details><summary>4-1. Docker Compose 개념 및 동작 원리</summary><a href="chapter04-unit01.html#c4-1-1">STEP 01. 기존 서버 환경 및 Docker Compose 설치 상태 확인</a><a href="chapter04-unit01.html#c4-1-2">STEP 02. Docker CLI와 Docker Compose 비교</a><a href="chapter04-unit01.html#c4-1-3">STEP 03. Docker Compose 내부 동작 원리 및 설정 파일 생성</a><a href="chapter04-unit01.html#c4-1-4">STEP 04. Compose Project, Service, Container 관계 이해</a><a href="chapter04-unit01.html#c4-1-5">STEP 05. Docker Compose 리소스 이름 규칙</a><a href="chapter04-unit01.html#c4-1-6">STEP 06. 실습 디렉터리 및 리소스 구성 계획</a></details><details><summary>4-2. YAML 및 Docker Compose 설정 파일 작성</summary><a href="chapter04-unit02.html#c4-2-1">STEP 01. YAML 기본 개념 및 Compose 설정 구조</a><a href="chapter04-unit02.html#c4-2-2">STEP 02. Key, Value, Mapping, Sequence</a><a href="chapter04-unit02.html#c4-2-3">STEP 03. Indentation, Comment, Data Type</a><a href="chapter04-unit02.html#c4-2-4">STEP 04. Quotation 및 Port Mapping</a><a href="chapter04-unit02.html#c4-2-5">STEP 05. Docker Compose 설정 파일 전체 구조</a><a href="chapter04-unit02.html#c4-2-6">STEP 06. 단일 Nginx 서비스 설정 파일 작성</a><a href="chapter04-unit02.html#c4-2-7">STEP 07. Docker Compose 설정 검증</a></details></details><details><summary>Chapter 05. Python Full Stack 프로젝트 개발</summary><details><summary>5-1. 프로젝트 개요 및 시스템 설계</summary><a href="chapter05-unit01.html#c5-1-1">STEP 01. 개발 환경 및 프로젝트 준비</a><a href="chapter05-unit01.html#c5-1-2">STEP 02. 데이터베이스 스키마 분석</a><a href="chapter05-unit01.html#c5-1-3">STEP 03. REST API 및 데이터 전달 구조 설계</a><a href="chapter05-unit01.html#c5-1-4">STEP 04. 프로젝트 디렉터리 구성</a><a href="chapter05-unit01.html#c5-1-5">STEP 05. 환경변수 및 보안 설정 설계</a></details><details><summary>5-2. MariaDB 개발용 데이터베이스 구축</summary><a href="chapter05-unit02.html#c5-2-1">STEP 01. 개발용 MariaDB 구축 환경 및 기존 리소스 확인</a><a href="chapter05-unit02.html#c5-2-2">STEP 02. 신규 MariaDB 컨테이너 및 데이터 볼륨 구성</a><a href="chapter05-unit02.html#c5-2-3">STEP 03. MariaDB 실행 및 접속 확인</a><a href="chapter05-unit02.html#c5-2-4">STEP 04. 기존 SQL 덤프 복원</a><a href="chapter05-unit02.html#c5-2-5">STEP 05. 회원정보 테이블 및 데이터 검증</a><a href="chapter05-unit02.html#c5-2-6">STEP 06. 애플리케이션 전용 DB 계정 및 권한 설정</a><a href="chapter05-unit02.html#c5-2-7">STEP 07. Flask 연동용 환경변수 설정</a><a href="chapter05-unit02.html#c5-2-8">STEP 08. 데이터베이스 접속 및 CRUD 검증</a></details><details><summary>5-3. Flask 백엔드 개발 환경 구축</summary><a href="chapter05-unit03.html#c5-3-1">STEP 01. Python 가상환경 개념 및 개발 환경 확인</a><a href="chapter05-unit03.html#c5-3-2">STEP 02. 프로젝트 전용 venv 생성 및 활성화</a><a href="chapter05-unit03.html#c5-3-3">STEP 03. Flask, PyMySQL, python-dotenv 설치</a><a href="chapter05-unit03.html#c5-3-4">STEP 04. requirements.txt 작성 및 의존성 관리</a><a href="chapter05-unit03.html#c5-3-5">STEP 05. Flask 기본 애플리케이션 작성</a><a href="chapter05-unit03.html#c5-3-6">STEP 06. 객체지향 백엔드 개발 구조 설계</a><a href="chapter05-unit03.html#c5-3-7">STEP 07. 객체지향 기반 백엔드 전체 소스 코드 구현</a><a href="chapter05-unit03.html#c5-3-8">STEP 08. Python 객체 생성 및 MariaDB 연동 검증</a><a href="chapter05-unit03.html#c5-3-9">STEP 09. 백엔드 전체 모듈 통합 확인</a></details><details><summary>5-4. React + Next.js 프론트엔드 개발</summary><a href="chapter05-unit04.html#c5-4-1">STEP 01. Node.js 및 Next.js 프로젝트 구축</a><a href="chapter05-unit04.html#c5-4-2">STEP 02. Next.js 내부 구조 및 컴포넌트 설계</a><a href="chapter05-unit04.html#c5-4-3">STEP 03. Next.js 회원관리 프론트엔드 구현</a><a href="chapter05-unit04.html#c5-4-4">STEP 04. Flask API 연동 및 Next.js 실행</a><a href="chapter05-unit04.html#c5-4-5">STEP 05. 브라우저 CRUD 통합 실습</a></details><details><summary>5-5. 풀스택 운영 설정 및 배포 준비</summary><a href="chapter05-unit05.html#c5-5-1">STEP 01. 개발 서버 종료 및 프로젝트 정리</a><a href="chapter05-unit05.html#c5-5-2">STEP 02. .gitignore 및 민감정보 보호 설정</a><a href="chapter05-unit05.html#c5-5-3">STEP 03. README.md 및 프로젝트 구조 정리</a></details></details><details><summary>Chapter 06. Git 및 GitHub 협업</summary><details><summary>6-1. Git 기본 개념 및 환경 확인</summary><a href="chapter06-unit01.html#c6-1-1">STEP 01. Git과 GitHub의 역할 및 차이점</a><a href="chapter06-unit01.html#c6-1-2">STEP 02. Git 버전 관리 내부 구조</a><a href="chapter06-unit01.html#c6-1-3">STEP 03. 팀장과 팀원의 협업 구조</a><a href="chapter06-unit01.html#c6-1-4">STEP 04. Git 설치 상태 및 도움말 확인</a></details><details><summary>6-2. 로컬 Git 저장소 구축</summary><a href="chapter06-unit02.html#c6-2-1">STEP 01. 프로젝트 상태 확인 및 Git 저장소 초기화</a><a href="chapter06-unit02.html#c6-2-2">STEP 02. .git 내부 저장소 구조 분석</a><a href="chapter06-unit02.html#c6-2-3">STEP 03. Git 사용자 이름 및 이메일 설정</a><a href="chapter06-unit02.html#c6-2-4">STEP 04. .gitignore 및 민감정보 확인</a><a href="chapter06-unit02.html#c6-2-5">STEP 05. Staging Area(스테이징 영역) 등록</a><a href="chapter06-unit02.html#c6-2-6">STEP 06. 최초 Commit(커밋) 생성</a><a href="chapter06-unit02.html#c6-2-7">STEP 07. 커밋 이력 및 저장소 상태 확인</a></details><details><summary>6-3. GitHub 원격 저장소 생성</summary><a href="chapter06-unit03.html#c6-3-1">STEP 01. GitHub 공개 저장소 생성</a><a href="chapter06-unit03.html#c6-3-2">STEP 02. python-fullstack 저장소 설정 확인</a></details><details><summary>6-4. SSH 인증 환경 구성</summary><a href="chapter06-unit04.html#c6-4-1">STEP 01. SSH 인증 원리 및 기존 환경 확인</a><a href="chapter06-unit04.html#c6-4-2">STEP 02. 팀장 SSH 키 생성</a><a href="chapter06-unit04.html#c6-4-3">STEP 03. GitHub 공개키 등록</a><a href="chapter06-unit04.html#c6-4-4">STEP 04. SSH Config(설정 파일) 작성</a><a href="chapter06-unit04.html#c6-4-5">STEP 05. GitHub SSH 인증 검증</a></details><details><summary>6-5. 원격 저장소 연결 및 팀원 초대</summary><a href="chapter06-unit05.html#c6-5-1">STEP 01. Remote(원격 저장소) 연결</a><a href="chapter06-unit05.html#c6-5-2">STEP 02. 최초 Push(업로드)</a><a href="chapter06-unit05.html#c6-5-3">STEP 03. 공개 저장소 접근 확인</a><a href="chapter06-unit05.html#c6-5-4">STEP 04. 로컬 및 원격 저장소 동기화 확인</a><a href="chapter06-unit05.html#c6-5-5">STEP 05. Collaborator(협업자) 초대</a><a href="chapter06-unit05.html#c6-5-6">STEP 06. 팀원 초대 수락 및 권한 확인</a></details><details><summary>6-6. 팀원 개발 환경 구축</summary><a href="chapter06-unit06.html#c6-6-1">STEP 01. Clone(복제) 및 프로젝트 분리</a><a href="chapter06-unit06.html#c6-6-2">STEP 02. 팀원 Git 사용자 정보 설정</a><a href="chapter06-unit06.html#c6-6-3">STEP 03. 팀원 저장소 및 원격 연결 확인</a><a href="chapter06-unit06.html#c6-6-4">STEP 04. HTTPS 및 PAT(개인 액세스 토큰) 인증 준비</a></details><details><summary>6-7. 기능 브랜치 개발 및 Push</summary><a href="chapter06-unit07.html#c6-7-1">STEP 01. Branch(브랜치) 개념 및 현재 상태 확인</a><a href="chapter06-unit07.html#c6-7-2">STEP 02. feature/member-search 브랜치 생성</a><a href="chapter06-unit07.html#c6-7-3">STEP 03. 회원 검색 기능 설계</a><a href="chapter06-unit07.html#c6-7-4">STEP 04. MemberDashboard.js 수정</a><a href="chapter06-unit07.html#c6-7-5">STEP 05. 변경 코드 및 문법 검증</a><a href="chapter06-unit07.html#c6-7-6">STEP 06. 팀원 백엔드 개발 환경 구성</a><a href="chapter06-unit07.html#c6-7-7">STEP 07. 팀원 프론트엔드 개발 환경 구성</a><a href="chapter06-unit07.html#c6-7-8">STEP 08. 브라우저 회원 검색 기능 검증</a><a href="chapter06-unit07.html#c6-7-9">STEP 09. 변경 사항 Commit</a><a href="chapter06-unit07.html#c6-7-10">STEP 10. HTTPS 인증 및 기능 브랜치 Push</a></details><details><summary>6-8. Pull Request 및 코드 리뷰</summary><a href="chapter06-unit08.html#c6-8-1">STEP 01. Pull Request(병합 요청) 개념</a><a href="chapter06-unit08.html#c6-8-2">STEP 02. 팀원 Pull Request 생성</a><a href="chapter06-unit08.html#c6-8-3">STEP 03. 팀장 Pull Request 확인</a><a href="chapter06-unit08.html#c6-8-4">STEP 04. Commits(커밋 이력) 확인</a><a href="chapter06-unit08.html#c6-8-5">STEP 05. Files changed(변경 파일) 분석</a><a href="chapter06-unit08.html#c6-8-6">STEP 06. Review Comment(검토 의견) 작성</a><a href="chapter06-unit08.html#c6-8-7">STEP 07. Request changes(변경 요청)</a></details><details><summary>6-9. 코드 수정, 승인 및 병합</summary><a href="chapter06-unit09.html#c6-9-1">STEP 01. 팀원 검토 의견 확인</a><a href="chapter06-unit09.html#c6-9-2">STEP 02. 회원 검색 코드 개선</a><a href="chapter06-unit09.html#c6-9-3">STEP 03. 수정 코드 검증 및 추가 Commit</a><a href="chapter06-unit09.html#c6-9-4">STEP 04. 추가 Push 및 Pull Request 갱신</a><a href="chapter06-unit09.html#c6-9-5">STEP 05. 팀장 재검토 및 Approve(승인)</a><a href="chapter06-unit09.html#c6-9-6">STEP 06. Merge(병합) 및 원격 브랜치 정리</a><a href="chapter06-unit09.html#c6-9-7">STEP 07. 팀장 로컬 저장소 동기화</a><a href="chapter06-unit09.html#c6-9-8">STEP 08. 팀원 로컬 저장소 동기화</a><a href="chapter06-unit09.html#c6-9-9">STEP 09. 불필요한 브랜치 정리 및 최종 검증</a></details><details><summary>6-10. 브랜치 보호 정책</summary><a href="chapter06-unit10.html#c6-10-1">STEP 01. Branch Protection(브랜치 보호) 필요성</a><a href="chapter06-unit10.html#c6-10-2">STEP 02. GitHub 브랜치 보호 설정 화면</a><a href="chapter06-unit10.html#c6-10-3">STEP 03. main 브랜치 보호 규칙 구성</a><a href="chapter06-unit10.html#c6-10-4">STEP 04. Pull Request 및 승인 필수 정책</a><a href="chapter06-unit10.html#c6-10-5">STEP 05. 보호 규칙 저장 및 적용 상태 확인</a></details><details><summary>6-11. GitHub 협업과 CI/CD 연결</summary><a href="chapter06-unit11.html#c6-11-1">STEP 01. GitHub 저장소 및 프로젝트 상태 확인</a><a href="chapter06-unit11.html#c6-11-2">STEP 02. 백엔드·프론트엔드 의존성 확인</a><a href="chapter06-unit11.html#c6-11-3">STEP 03. Docker 및 Docker Compose 환경 확인</a><a href="chapter06-unit11.html#c6-11-4">STEP 04. 기존 컨테이너 및 이미지 확인</a><a href="chapter06-unit11.html#c6-11-5">STEP 05. GitHub Actions Runner 환경 확인</a><a href="chapter06-unit11.html#c6-11-6">STEP 06. GitHub Actions 설정 화면 확인</a><a href="chapter06-unit11.html#c6-11-7">STEP 07. 컨테이너 배포 준비 상태 확인</a></details><details><summary>6-12. 협업 종합 정리</summary><a href="chapter06-unit12.html#c6-12-1">STEP 01. 팀장 및 팀원 전체 협업 흐름 정리</a><a href="chapter06-unit12.html#c6-12-2">STEP 02. GitHub 협업에서 Docker 배포로 연결</a></details></details><details><summary>Chapter 07. Docker 기반 Full Stack 애플리케이션 배포</summary><details><summary>7-1. Full Stack 컨테이너 배포 설계</summary><a href="chapter07-unit01.html#c7-1-1">STEP 01. 기존 개발 환경과 배포 환경 비교 및 포트 확인</a><a href="chapter07-unit01.html#c7-1-2">STEP 02. 컨테이너 네트워크 및 포트 설계</a><a href="chapter07-unit01.html#c7-1-3">STEP 03. 프로젝트 배포 파일 구조 설계</a></details><details><summary>7-2. Flask + Gunicorn 백엔드 이미지 구축</summary><a href="chapter07-unit02.html#c7-2-1">STEP 01. requirements-prod.txt 작성</a><a href="chapter07-unit02.html#c7-2-2">STEP 02. Dockerfile 및 .dockerignore 작성</a><a href="chapter07-unit02.html#c7-2-3">STEP 03. 백엔드 Docker 이미지 빌드</a><a href="chapter07-unit02.html#c7-2-4">STEP 04. 백엔드 컨테이너 실행 및 MariaDB 연동</a></details><details><summary>7-3. Next.js 프론트엔드 이미지 구축</summary><a href="chapter07-unit03.html#c7-3-1">STEP 01. 기존 프론트엔드 설정 확인</a><a href="chapter07-unit03.html#c7-3-2">STEP 02. Multi-stage Build(다단계 빌드) Dockerfile 작성</a><a href="chapter07-unit03.html#c7-3-3">STEP 03. 프론트엔드 Docker 이미지 빌드</a><a href="chapter07-unit03.html#c7-3-4">STEP 04. 프론트엔드 컨테이너 실행 및 백엔드 연동</a></details><details><summary>7-4. Nginx Reverse Proxy 구축</summary><a href="chapter07-unit04.html#c7-4-1">STEP 01. 포트 확인 및 설정 환경 준비</a><a href="chapter07-unit04.html#c7-4-2">STEP 02. nginx/default.conf 작성</a><a href="chapter07-unit04.html#c7-4-3">STEP 03. Nginx 컨테이너 실행 및 통합 통신 검증</a></details><details><summary>7-5. Docker Compose 통합 배포 환경 구성</summary><a href="chapter07-unit05.html#c7-5-1">STEP 01. MariaDB 초기화 SQL 작성</a><a href="chapter07-unit05.html#c7-5-2">STEP 02. 운영 환경변수 및 Secret 구성</a><a href="chapter07-unit05.html#c7-5-3">STEP 03. compose.yaml 전체 작성</a><a href="chapter07-unit05.html#c7-5-4">STEP 04. Docker Compose 설정 검증</a></details><details><summary>7-6. Docker Compose 통합 서비스 배포</summary><a href="chapter07-unit06.html#c7-6-1">STEP 01. 기존 개별 실습 컨테이너 정리</a><a href="chapter07-unit06.html#c7-6-2">STEP 02. Docker Compose 통합 이미지 빌드</a><a href="chapter07-unit06.html#c7-6-3">STEP 03. 전체 서비스 실행</a><a href="chapter07-unit06.html#c7-6-4">STEP 04. Health Check(상태 검사) 및 데이터베이스 검증</a><a href="chapter07-unit06.html#c7-6-5">STEP 05. 회원관리 CRUD 통합 실습</a><a href="chapter07-unit06.html#c7-6-6">STEP 06. 재배포 및 데이터 영속성 검증</a></details><details><summary>7-7. 배포 설정 GitHub 등록 및 협업</summary><a href="chapter07-unit07.html#c7-7-1">STEP 01. 변경 파일 및 민감정보 보안 검토</a><a href="chapter07-unit07.html#c7-7-2">STEP 02. README.md 운영 배포 문서 작성</a><a href="chapter07-unit07.html#c7-7-3">STEP 03. 배포 설정 Commit 및 Push</a><a href="chapter07-unit07.html#c7-7-4">STEP 04. Pull Request 생성</a><a href="chapter07-unit07.html#c7-7-5">STEP 05. 팀원 코드 검토 및 승인</a><a href="chapter07-unit07.html#c7-7-6">STEP 06. Pull Request 병합</a><a href="chapter07-unit07.html#c7-7-7">STEP 07. 팀장 및 팀원 저장소 동기화</a></details></details><details><summary>Chapter 08. Portainer(컨테이너 통합 관리)</summary><details><summary>8-1. Portainer 설치 전 환경 검증</summary><a href="chapter08-unit01.html#c8-1-1">STEP 01. 기존 Docker 환경 및 서비스 상태 확인</a></details><details><summary>8-2. Portainer 설치 및 초기 설정</summary><a href="chapter08-unit02.html#c8-2-1">STEP 01. Portainer CE 설치 및 실행</a><a href="chapter08-unit02.html#c8-2-2">STEP 02. HTTPS 접속 및 관리자 계정 생성</a><a href="chapter08-unit02.html#c8-2-3">STEP 03. Docker 관리 환경 연결</a></details><details><summary>8-3. Portainer 기능별 관리 실습</summary><a href="chapter08-unit03.html#c8-3-1">STEP 01. Dashboard(대시보드) 분석</a><a href="chapter08-unit03.html#c8-3-2">STEP 02. Containers(컨테이너) 관리</a><a href="chapter08-unit03.html#c8-3-3">STEP 03. Images(이미지) 관리</a><a href="chapter08-unit03.html#c8-3-4">STEP 04. Networks(네트워크) 관리</a><a href="chapter08-unit03.html#c8-3-5">STEP 05. Volumes(볼륨) 관리</a><a href="chapter08-unit03.html#c8-3-6">STEP 06. Stacks(스택) 관리</a><a href="chapter08-unit03.html#c8-3-7">STEP 07. Events(이벤트) 관리</a><a href="chapter08-unit03.html#c8-3-8">STEP 08. Host(호스트) 정보 관리</a></details></details><details><summary>Chapter 09. GitHub Actions 및 GHCR</summary><details><summary>9-1. GitHub Actions 기본 개념 및 첫 번째 Workflow 실행</summary><a href="chapter09-unit01.html#c9-1-1">STEP 01. GitHub 저장소 상태 검증</a><a href="chapter09-unit01.html#c9-1-2">STEP 02. GitHub Actions 실행 환경 설정 검증</a><a href="chapter09-unit01.html#c9-1-3">STEP 03. 첫 번째 Workflow 작성 및 실행</a></details><details><summary>9-2. CI Workflow 구축</summary><a href="chapter09-unit02.html#c9-2-1">STEP 01. CI 설정 및 YAML 작성</a></details><details><summary>9-3. 실제 CI 실행 결과 분석 및 소스 코드 수정</summary><a href="chapter09-unit03.html#c9-3-1">STEP 01. 실패한 CI 분석</a><a href="chapter09-unit03.html#c9-3-2">STEP 02. CI 재실행 검증</a></details><details><summary>9-4. Pull Request와 CI 자동 검증 연동</summary><a href="chapter09-unit04.html#c9-4-1">STEP 01. PR #3 작성 및 승인</a></details><details><summary>9-5. Ruleset 및 필수 검사 설정</summary><a href="chapter09-unit05.html#c9-5-1">STEP 01. main 브랜치 보호</a></details><details><summary>9-6. GHCR 개념 및 활용</summary><a href="chapter09-unit06.html#c9-6-1">STEP 01. Registry 환경 및 인증</a><a href="chapter09-unit06.html#c9-6-2">STEP 02. 수동 이미지 등록 및 검증</a></details><details><summary>9-7. Docker 이미지 자동 빌드 및 GHCR 등록</summary><a href="chapter09-unit07.html#c9-7-1">STEP 01. 패키지 권한 및 Workflow 수정</a><a href="chapter09-unit07.html#c9-7-2">STEP 02. PR #4 및 자동 등록</a><a href="chapter09-unit07.html#c9-7-3">STEP 03. GHCR 이미지 기반 배포</a></details></details><details><summary>Chapter 10. Kubernetes(K3s)</summary><details><summary>10-1. Kubernetes 개념 및 전체 아키텍처</summary><a href="chapter10-unit01.html#c10-1-1">STEP 01. Docker Compose와 Kubernetes의 차이</a><a href="chapter10-unit01.html#c10-1-2">STEP 02. Kubernetes와 K3s의 관계</a><a href="chapter10-unit01.html#c10-1-3">STEP 03. K3s 설치 전 서버 환경 확인</a></details><details><summary>10-2. K3s 설치 및 클러스터 구축</summary><a href="chapter10-unit02.html#c10-2-1">STEP 01. 설치 환경 최종 점검</a><a href="chapter10-unit02.html#c10-2-2">STEP 02. K3s 설정 파일 작성 및 설치</a><a href="chapter10-unit02.html#c10-2-3">STEP 03. 클러스터 내부 구성 요소 검증</a></details><details><summary>10-3. Pod 생성 및 내부 구조</summary><a href="chapter10-unit03.html#c10-3-1">STEP 01. Pod 선언과 생성</a><a href="chapter10-unit03.html#c10-3-2">STEP 02. Pod 내부 및 포트 전달</a><a href="chapter10-unit03.html#c10-3-3">STEP 03. Pod 생명주기</a></details><details><summary>10-4. Deployment 및 ReplicaSet</summary><a href="chapter10-unit04.html#c10-4-1">STEP 01. Deployment 생성과 복제본 관리</a><a href="chapter10-unit04.html#c10-4-2">STEP 02. Rolling Update 및 Rollback</a></details><details><summary>10-5. Service 및 Ingress</summary><a href="chapter10-unit05.html#c10-5-1">STEP 01. ClusterIP와 EndpointSlice</a><a href="chapter10-unit05.html#c10-5-2">STEP 02. NodePort 외부 접속</a><a href="chapter10-unit05.html#c10-5-3">STEP 03. Helm 및 Traefik 설치</a><a href="chapter10-unit05.html#c10-5-4">STEP 04. Ingress 라우팅 검증</a></details><details><summary>10-6. ConfigMap 및 Secret</summary><a href="chapter10-unit06.html#c10-6-1">STEP 01. ConfigMap 환경변수와 파일</a><a href="chapter10-unit06.html#c10-6-2">STEP 02. Secret 구성 및 사용</a></details><details><summary>10-7. StorageClass · PV · PVC</summary><a href="chapter10-unit07.html#c10-7-1">STEP 01. StorageClass 및 PVC 생성</a><a href="chapter10-unit07.html#c10-7-2">STEP 02. PV 연결 및 Retain 정책</a><a href="chapter10-unit07.html#c10-7-3">STEP 03. 데이터 영속성 최종 검증</a></details><details><summary>10-8. GHCR Private Registry 인증</summary><a href="chapter10-unit08.html#c10-8-1">STEP 01. 임시 인증 디렉터리 준비</a><a href="chapter10-unit08.html#c10-8-2">STEP 02. Secret 생성 및 이미지 Pull</a><a href="chapter10-unit08.html#c10-8-3">STEP 03. 비루트 실행 및 보안 검증</a></details><details><summary>10-9. python-fullstack Kubernetes 배포</summary><a href="chapter10-unit09.html#c10-9-1">STEP 01. 기존 프로젝트 및 환경 분석</a><a href="chapter10-unit09.html#c10-9-2">STEP 02. ConfigMap과 DB Secret</a><a href="chapter10-unit09.html#c10-9-3">STEP 03. MariaDB Deployment 및 Service</a><a href="chapter10-unit09.html#c10-9-4">STEP 04. Backend 배포 및 연결 검증</a><a href="chapter10-unit09.html#c10-9-5">STEP 05. Frontend 배포 및 내부 API</a><a href="chapter10-unit09.html#c10-9-6">STEP 06. Ingress와 NodePort 외부 접속</a><a href="chapter10-unit09.html#c10-9-7">STEP 07. CRUD 및 DB 영속성</a><a href="chapter10-unit09.html#c10-9-8">STEP 08. NetworkPolicy 및 최종 검증</a></details><details><summary>10-10. Scale · Rolling Update · HPA</summary><a href="chapter10-unit10.html#c10-10-1">STEP 01. Backend 수동 확장 및 부하 분산</a><a href="chapter10-unit10.html#c10-10-2">STEP 02. Frontend 확장 및 축소</a><a href="chapter10-unit10.html#c10-10-3">STEP 03. Rolling Update 및 이미지 검증</a><a href="chapter10-unit10.html#c10-10-4">STEP 04. Rollback 및 선언 파일 비교</a><a href="chapter10-unit10.html#c10-10-5">STEP 05. HPA 구성과 Metrics Server</a><a href="chapter10-unit10.html#c10-10-6">STEP 06. 자동 확장·축소 및 운영 상태 복구</a></details></details><details><summary>Chapter 11. Full Stack 기능 확장</summary><details><summary>11-1. GitHub 협업 환경 재구성</summary><a href="chapter11-unit01.html#c11-1-1">STEP 01. 조장·조원 작업 환경 확인</a><a href="chapter11-unit01.html#c11-1-2">STEP 02. SSH 인증 별칭 설정</a><a href="chapter11-unit01.html#c11-1-3">STEP 03. 원격 저장소 및 main 동기화</a></details><details><summary>11-2. 조원 전용 Docker Compose 개발 환경</summary><a href="chapter11-unit02.html#c11-2-1">STEP 01. 환경 점검 및 Override</a><a href="chapter11-unit02.html#c11-2-2">STEP 02. Secret 권한 및 병합 검증</a><a href="chapter11-unit02.html#c11-2-3">STEP 03. 이미지 빌드 및 개발 환경 실행</a></details><details><summary>11-3. Issue 등록 및 인증 기능 설계</summary><a href="chapter11-unit03.html#c11-3-1">STEP 01. Issue 및 feature/auth</a></details><details><summary>11-4. MariaDB 인증 테이블 및 Migration</summary><a href="chapter11-unit04.html#c11-4-1">STEP 01. 인증 스키마 확장</a></details><details><summary>11-5. Backend 회원가입 및 로그인 개발</summary><a href="chapter11-unit05.html#c11-5-1">STEP 01. Repository 및 Service</a><a href="chapter11-unit05.html#c11-5-2">STEP 02. Route 및 애플리케이션 연결</a><a href="chapter11-unit05.html#c11-5-3">STEP 03. 인증 API 검증</a></details><details><summary>11-6. Frontend 인증 화면 개발</summary><a href="chapter11-unit06.html#c11-6-1">STEP 01. API 모듈과 인증 Hook 및 폼</a><a href="chapter11-unit06.html#c11-6-2">STEP 02. 대시보드 및 스타일 연결</a><a href="chapter11-unit06.html#c11-6-3">STEP 03. 빌드 및 브라우저 통합 검증</a></details><details><summary>11-7. 관리자 권한 및 개인정보 수정</summary><a href="chapter11-unit07.html#c11-7-1">STEP 01. 관리자 권한 부여</a><a href="chapter11-unit07.html#c11-7-2">STEP 02. 개인정보 수정 API 및 Hook</a><a href="chapter11-unit07.html#c11-7-3">STEP 03. 개인정보 수정 화면 통합</a></details><details><summary>11-8. 통합 테스트 및 GitHub PR 협업</summary><a href="chapter11-unit08.html#c11-8-1">STEP 01. 초기화 SQL 및 공통 Compose 설정</a><a href="chapter11-unit08.html#c11-8-2">STEP 02. Commit 및 PR 생성</a><a href="chapter11-unit08.html#c11-8-3">STEP 03. 승인 및 main 병합</a></details></details><details><summary>Chapter 12. Kubernetes CI/CD 자동 배포</summary><details><summary>12-1. CI/CD 전체 아키텍처 및 배포 전략</summary><a href="chapter12-unit01.html#c12-1-1">STEP 01. CI와 CD의 개념 및 필요성</a><a href="chapter12-unit01.html#c12-1-2">STEP 02. GitHub Actions · GHCR · Runner · K3s 연결 구조</a></details><details><summary>12-2. GitHub Actions CI 및 GHCR 이미지 확인</summary><a href="chapter12-unit02.html#c12-2-1">STEP 01. PR #6 병합 및 CI #11 실행 결과</a><a href="chapter12-unit02.html#c12-2-2">STEP 02. GHCR 이미지 태그 확인 및 조장 소스 동기화</a></details><details><summary>12-3. Kubernetes MariaDB 백업 및 Migration</summary><a href="chapter12-unit03.html#c12-3-1">STEP 01. 기존 MariaDB 데이터 백업</a><a href="chapter12-unit03.html#c12-3-2">STEP 02. 인증 스키마 Migration 및 기존 회원 데이터 검증</a></details><details><summary>12-4. HTTPS 및 TLS 인증서 설정</summary><a href="chapter12-unit04.html#c12-4-1">STEP 01. 기존 ConfigMap 및 Ingress 확인</a><a href="chapter12-unit04.html#c12-4-2">STEP 02. 인증 환경변수 추가</a><a href="chapter12-unit04.html#c12-4-3">STEP 03. TLS 인증서 생성 및 Secret 등록</a><a href="chapter12-unit04.html#c12-4-4">STEP 04. HTTPS Ingress 적용</a></details><details><summary>12-5. 신규 이미지 수동 배포 및 서비스 검증</summary><a href="chapter12-unit05.html#c12-5-1">STEP 01. Backend·Frontend 이미지 변경</a><a href="chapter12-unit05.html#c12-5-2">STEP 02. Rolling Update 및 배포 상태 확인</a><a href="chapter12-unit05.html#c12-5-3">STEP 03. HTTPS 접속 및 Windows 인증서 등록</a><a href="chapter12-unit05.html#c12-5-4">STEP 04. Traefik 기본 인증서 문제 분석</a><a href="chapter12-unit05.html#c12-5-5">STEP 05. Helm File Provider 설정 및 적용</a><a href="chapter12-unit05.html#c12-5-6">STEP 06. HTTPS 인증서 최종 검증</a><a href="chapter12-unit05.html#c12-5-7">STEP 07. 회원가입·로그인·관리자 기능 검증</a></details><details><summary>12-6. Self-hosted Runner 및 RBAC 권한 설정</summary><a href="chapter12-unit06.html#c12-6-1">STEP 01. Runner 필요성 및 전용 Linux 계정 생성</a><a href="chapter12-unit06.html#c12-6-2">STEP 02. GitHub Runner 설치 및 무결성 검증</a><a href="chapter12-unit06.html#c12-6-3">STEP 03. Runner 등록 및 연결 확인</a><a href="chapter12-unit06.html#c12-6-4">STEP 04. ServiceAccount · Role · RoleBinding 작성</a><a href="chapter12-unit06.html#c12-6-5">STEP 05. Runner 전용 Kubeconfig 생성</a><a href="chapter12-unit06.html#c12-6-6">STEP 06. 최소 권한 및 Kubernetes 접근 검증</a></details><details><summary>12-7. GitHub Actions CD Workflow 작성</summary><a href="chapter12-unit07.html#c12-7-1">STEP 01. 기존 CI Workflow 분석</a><a href="chapter12-unit07.html#c12-7-2">STEP 02. Kubernetes 자동 배포 Job 추가</a><a href="chapter12-unit07.html#c12-7-3">STEP 03. Branch Protection 및 feature 브랜치 Push</a><a href="chapter12-unit07.html#c12-7-4">STEP 04. PR #7 생성·검토·병합</a></details><details><summary>12-8. Kubernetes 자동 배포 및 결과 검증</summary><a href="chapter12-unit08.html#c12-8-1">STEP 01. GitHub Actions 자동 배포 실행</a><a href="chapter12-unit08.html#c12-8-2">STEP 02. GHCR 이미지 및 Kubernetes 배포 결과 확인</a><a href="chapter12-unit08.html#c12-8-3">STEP 03. 브라우저 최종 서비스 검증</a></details><details><summary>12-9. Runner 등록 해제 및 Jenkins 실습 준비</summary><a href="chapter12-unit09.html#c12-9-1">STEP 01. Self-hosted Runner 등록 해제</a><a href="chapter12-unit09.html#c12-9-2">STEP 02. 로컬 인증정보 및 배포 권한 정리</a><a href="chapter12-unit09.html#c12-9-3">STEP 03. GitHub Actions CD 비활성화</a><a href="chapter12-unit09.html#c12-9-4">STEP 04. PR #8 병합 및 기존 CI 유지 확인</a></details></details><details><summary>Chapter 13. Jenkins CI/CD 구축</summary><details><summary>13-1. Jenkins 개념 및 아키텍처</summary><a href="chapter13-unit01.html#c13-1-1">STEP 01. GitHub Actions와 Jenkins 비교</a><a href="chapter13-unit01.html#c13-1-2">STEP 02. Jenkins 핵심 구성 요소</a><a href="chapter13-unit01.html#c13-1-3">STEP 03. 전체 학습 목차</a></details><details><summary>13-2. Docker 기반 Jenkins 설치</summary><a href="chapter13-unit02.html#c13-2-1">STEP 01. Jenkins 설치 환경 구성</a><a href="chapter13-unit02.html#c13-2-2">STEP 02. 설치 디렉터리 생성 및 포트 확인</a><a href="chapter13-unit02.html#c13-2-3">STEP 03. Compose 설정 작성 및 검증</a><a href="chapter13-unit02.html#c13-2-4">STEP 04. 이미지 다운로드 및 컨테이너 실행</a><a href="chapter13-unit02.html#c13-2-5">STEP 05. 실행 환경 및 저장소 검증</a><a href="chapter13-unit02.html#c13-2-6">STEP 06. SSH 터널 및 브라우저 접속</a></details><details><summary>13-3. Jenkins 초기 설정 및 플러그인 설치</summary><a href="chapter13-unit03.html#c13-3-1">STEP 01. 초기 관리자 인증</a><a href="chapter13-unit03.html#c13-3-2">STEP 02. 플러그인 이론 및 설치 방식</a><a href="chapter13-unit03.html#c13-3-3">STEP 03. 추천 플러그인 설치</a><a href="chapter13-unit03.html#c13-3-4">STEP 04. 관리자 계정 생성</a><a href="chapter13-unit03.html#c13-3-5">STEP 05. Jenkins URL 설정</a><a href="chapter13-unit03.html#c13-3-6">STEP 06. Dashboard 구조 분석</a><a href="chapter13-unit03.html#c13-3-7">STEP 07. AI Vision 필수 플러그인 확인</a><a href="chapter13-unit03.html#c13-3-8">STEP 08. 보안 및 시스템 설정</a><a href="chapter13-unit03.html#c13-3-9">STEP 09. 최종 초기 설정 검증</a></details><details><summary>13-4. Credentials 인증 설정</summary><a href="chapter13-unit04.html#c13-4-1">STEP 01. 인증 정보 분리 및 GitHub 소스 인증</a><a href="chapter13-unit04.html#c13-4-2">STEP 02. GHCR Push 토큰 생성</a><a href="chapter13-unit04.html#c13-4-3">STEP 03. GHCR 인증 정보 등록</a><a href="chapter13-unit04.html#c13-4-4">STEP 04. Kubernetes ServiceAccount 및 RBAC</a><a href="chapter13-unit04.html#c13-4-5">STEP 05. Jenkins 네트워크 및 UFW 방화벽</a><a href="chapter13-unit04.html#c13-4-6">STEP 06. 단기 토큰 및 Kubernetes 인증 검증</a><a href="chapter13-unit04.html#c13-4-7">STEP 07. Jenkins 데이터 백업</a><a href="chapter13-unit04.html#c13-4-8">STEP 08. Jenkins 사용자 정의 이미지</a><a href="chapter13-unit04.html#c13-4-9">STEP 09. Kubernetes 배포용 Credentials 등록</a></details><details><summary>13-5. GitHub 연동 및 사용자 권한 분리</summary><a href="chapter13-unit05.html#c13-5-1">STEP 01. GitHub·Jenkins 계정 및 권한 구조</a><a href="chapter13-unit05.html#c13-5-2">STEP 02. Role-Based Authorization Strategy 설치</a><a href="chapter13-unit05.html#c13-5-3">STEP 03. 팀장·팀원 계정 생성</a><a href="chapter13-unit05.html#c13-5-4">STEP 04. Jenkins 보안 및 역할 기반 접근 제어</a><a href="chapter13-unit05.html#c13-5-5">STEP 05. Global Roles 생성</a><a href="chapter13-unit05.html#c13-5-6">STEP 06. Assign Roles 역할 할당</a><a href="chapter13-unit05.html#c13-5-7">STEP 07. GitHub 연동 및 Pipeline 생성</a></details><details><summary>13-6. Jenkinsfile 작성 및 Pipeline 구성</summary><a href="chapter13-unit06.html#c13-6-1">STEP 01. 기존 GitHub 저장소 및 개발 환경 확인</a><a href="chapter13-unit06.html#c13-6-2">STEP 02. Docker Socket 연결 및 그룹 권한 설정</a><a href="chapter13-unit06.html#c13-6-3">STEP 03. Declarative Pipeline 문법 및 동작 원리</a><a href="chapter13-unit06.html#c13-6-4">STEP 04. Jenkinsfile 전체 작성 및 설정 분석</a><a href="chapter13-unit06.html#c13-6-5">STEP 05. Git Commit 및 Push</a><a href="chapter13-unit06.html#c13-6-6">STEP 06. Pull Request 검토 및 병합</a><a href="chapter13-unit06.html#c13-6-7">STEP 07. Jenkins Executor 설정 및 최초 빌드</a></details><details><summary>13-7. Docker Build 및 GHCR Push</summary><a href="chapter13-unit07.html#c13-7-1">STEP 01. Checkout 및 이미지 태그 생성</a><a href="chapter13-unit07.html#c13-7-2">STEP 02. Backend Validation</a><a href="chapter13-unit07.html#c13-7-3">STEP 03. Frontend Validation</a><a href="chapter13-unit07.html#c13-7-4">STEP 04. Backend Docker Build</a><a href="chapter13-unit07.html#c13-7-5">STEP 05. Frontend Docker Build</a><a href="chapter13-unit07.html#c13-7-6">STEP 06. GHCR 인증 및 이미지 Push</a><a href="chapter13-unit07.html#c13-7-7">STEP 07. 이미지 Tag 및 Digest 확인</a></details><details><summary>13-8. Kubernetes 배포 및 서비스 검증</summary><a href="chapter13-unit08.html#c13-8-1">STEP 01. 팀장 배포 승인</a><a href="chapter13-unit08.html#c13-8-2">STEP 02. Kubernetes 인증 정보 연결</a><a href="chapter13-unit08.html#c13-8-3">STEP 03. Backend Rolling Update</a><a href="chapter13-unit08.html#c13-8-4">STEP 04. Frontend Rolling Update</a><a href="chapter13-unit08.html#c13-8-5">STEP 05. Deployment 및 Pod 상태 검증</a><a href="chapter13-unit08.html#c13-8-6">STEP 06. 웹 서비스 및 기존 데이터 유지 확인</a><a href="chapter13-unit08.html#c13-8-7">STEP 07. Pipeline 최종 실행 결과 분석</a></details><details><summary>13-9. GitHub Actions와 Jenkins 비교</summary><a href="chapter13-unit09.html#c13-9-1">STEP 01. 전체 CI/CD 아키텍처 비교</a><a href="chapter13-unit09.html#c13-9-2">STEP 02. Workflow와 Jenkinsfile 비교</a><a href="chapter13-unit09.html#c13-9-3">STEP 03. Runner와 Executor 비교</a><a href="chapter13-unit09.html#c13-9-4">STEP 04. Secrets와 Credentials 비교</a><a href="chapter13-unit09.html#c13-9-5">STEP 05. 자동 실행과 수동 실행 비교</a><a href="chapter13-unit09.html#c13-9-6">STEP 06. 배포 승인 및 보안 구조 비교</a><a href="chapter13-unit09.html#c13-9-7">STEP 07. AI Vision 개발 프로젝트 적용 방안</a></details><details><summary>13-10. 팀장·팀원 CI/CD 통합 협업 실습</summary><a href="chapter13-unit10.html#c13-10-1">STEP 01. 최신 main 동기화</a><a href="chapter13-unit10.html#c13-10-2">STEP 02. Feature Branch 생성</a><a href="chapter13-unit10.html#c13-10-3">STEP 03. AI Vision 웹 화면 수정</a><a href="chapter13-unit10.html#c13-10-4">STEP 04. Commit 및 Push</a><a href="chapter13-unit10.html#c13-10-5">STEP 05. Pull Request 생성</a><a href="chapter13-unit10.html#c13-10-6">STEP 06. CI 결과 확인 및 Review·Merge</a><a href="chapter13-unit10.html#c13-10-7">STEP 07. Jenkins 접근 권한 확인</a><a href="chapter13-unit10.html#c13-10-8">STEP 08. Jenkins Build #4 실행</a><a href="chapter13-unit10.html#c13-10-9">STEP 09. GHCR Push 및 배포 승인</a><a href="chapter13-unit10.html#c13-10-10">STEP 10. Kubernetes 배포 및 웹 서비스 검증</a></details></details></aside><main><div class="crumb">Chapter 02 / 단원 2-9</div><h1>Chapter 02. Docker 기초 구축 및 활용</h1><p>9개 단원 / 30 STEP · 원본 기반 검토본</p><h2>2-9. Docker Network 이론 및 실습</h2><article id="c2-9-1"><div class="eyebrow">STEP 01</div><h2>기본 Bridge 및 사용자 정의 Bridge Network(브리지 네트워크)</h2><section><h3>01 <b>OBJECTIVE — 교육 목적</b></h3><p>기본 Bridge 및 사용자 정의 Bridge Network의 원리와 실습 판단 기준을 이해합니다.</p></section><section><h3>02 <b>THEORY — 이론 및 동작 원리</b></h3><p>Bridge(브리지)는 가상 스위치 역할을 하며 veth 쌍으로 컨테이너 네임스페이스와 연결됩니다. 서브넷 중복을 먼저 확인합니다.</p><p>Bridge는 가상 스위치 역할을 하고 veth는 컨테이너와 호스트를 연결합니다. 서브넷은 기존 LAN 및 VPN 대역과 겹치지 않아야 합니다.</p><figure><button class="zoom"><img alt="docker0 / br-*|veth pair|container eth0" src="assets/ch02/c2-9-1.svg"/></button><figcaption>그림 2-25. 기본 Bridge 및 사용자 정의 Bridge Network (교육용 신규 구성도)</figcaption></figure><div class="learning-model" data-model="network-connect"><h4>인터랙티브 학습 — Network 연결 및 해제</h4><p>lab-client와 lab-web은 lab-network에 연결된 상태로 시작합니다. 기본 bridge에 있는 별도 대상과의 IP 통신을 비교합니다. 실제 서버 명령은 실행하지 않습니다.</p><div class="learning-flow"><span>lab-client</span><span>lab-network → lab-web</span><span>bridge → 별도 대상</span></div><div class="learning-actions"><button type="button" data-op="connect">docker network connect bridge lab-client</button><button type="button" data-op="disconnect">docker network disconnect bridge lab-client</button><button type="button" data-op="name">ping lab-web</button><button type="button" data-op="ip">ping 기본 bridge 대상 IP</button></div><div class="learning-result" aria-live="polite"></div><button type="button" class="learning-reset">초기화</button><p>기본 Docker 격리 정책과 정상 ICMP 응답을 가정합니다. 기본 bridge 연결은 사용자 정의 네트워크 연결을 제거하지 않습니다.</p></div><div class="theory-supplement"><h4>핵심 이론 및 내부 동작</h4><p>사용자 정의 브리지는 기본 브리지보다 애플리케이션별 네트워크 분리와 이름 기반 통신에 적합하다. 동일 네트워크 연결만으로 호스트 외부에 포트가 공개되지는 않는다.</p><h4>기능 및 동작 비교</h4><table><thead><tr><th>항목</th><th>역할 및 특징</th><th>동작 및 주의 사항</th></tr></thead><tbody><tr><td>기본 bridge</td><td>기본 연결 대상</td><td>자동 이름 DNS 제한</td></tr><tr><td>사용자 정의 bridge</td><td>프로젝트별 네트워크</td><td>내장 DNS 이름 해석</td></tr><tr><td>공개 포트</td><td>호스트에서 접근</td><td>네트워크 연결과 별개</td></tr></tbody></table><h4>핵심 용어 및 명령 설명</h4><table><thead><tr><th>용어 또는 명령</th><th>의미 및 역할</th></tr></thead><tbody><tr><td>기본 bridge</td><td>기본 연결 대상 — 자동 이름 DNS 제한</td></tr><tr><td>사용자 정의 bridge</td><td>프로젝트별 네트워크 — 내장 DNS 이름 해석</td></tr><tr><td>공개 포트</td><td>호스트에서 접근 — 네트워크 연결과 별개</td></tr></tbody></table></div></section><section><h3>03 <b>ENVIRONMENT — 실습 환경</b></h3><p>Ubuntu Bash · VS Code Remote SSH · 강사 서버 ai1060-7. 학생 서버의 IP, ID, 이름 및 포트는 직접 확인하세요.</p></section><section class="inputs"><h3>04 <b>INPUT / OUTPUT — 실습 및 실행 결과 분석</b></h3><div class="controls"><button class="toggle">복사 버튼 숨기기</button></div><p>명령어는 한 개씩 확인하여 실행하세요. 원본 오류 및 반복 실행은 OUTPUT에 보존합니다.</p><div class="practice-item"><h4>실습 01 · sudo docker network ls</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker network ls</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker network ls
+[sudo] password for mbc320: 
+NETWORK ID     NAME      DRIVER    SCOPE
+59ca36cf10c7   bridge    bridge    local
+35ddc17f6766   host      host      local
+64ba092255fa   none      null      local</pre></div><p class="result-note">결과 분석 — NAME, DRIVER, SCOPE를 통해 네트워크 종류와 생성 여부를 확인합니다.</p></div><div class="practice-item"><h4>실습 02 · sudo docker network inspect bridge</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker network inspect bridge</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker network inspect bridge
+[
+    {
+        "Name": "bridge",
+        "Id": "59ca36cf10c7a72438067fc0d9160e15d3b40a31b0d6995888fadccf85dc5c25",
+        "Created": "2026-11-25T03:18:51.861298843Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+… (전체 결과는 아래에서 확인)</pre><details class="long-output"><summary>전체 실행 결과 펼치기</summary><pre>mbc320@ai1060-7:~$ sudo docker network inspect bridge
+[
+    {
+        "Name": "bridge",
+        "Id": "59ca36cf10c7a72438067fc0d9160e15d3b40a31b0d6995888fadccf85dc5c25",
+        "Created": "2026-11-25T03:18:51.861298843Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.17.0.0/16",
+                    "Gateway": "172.17.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {
+            "com.docker.network.bridge.default_bridge": "true",
+            "com.docker.network.bridge.enable_icc": "true",
+            "com.docker.network.bridge.enable_ip_masquerade": "true",
+            "com.docker.network.bridge.host_binding_ipv4": "0.0.0.0",
+            "com.docker.network.bridge.name": "docker0",
+            "com.docker.network.driver.mtu": "1500"
+        },
+        "Labels": {},
+        "Containers": {
+            "1e50133a805b6830ffd865509f14f8af97151ce56756073dd0a41bdeab60e8d9": {
+                "Name": "nginx-web",
+                "EndpointID": "23c8855b52b892f8ceaf09e155ca87a922d125ceb4f9b66fcd7e1138db30c92e",
+                "MacAddress": "5a:f8:25:16:96:f7",
+                "IPv4Address": "172.17.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.17.0.0/16": {
+                        "IPsInUse": 4,
+                        "DynamicIPsAvailable": 65532
+                    }
+                }
+            }
+        }
+    }
+]</pre></details></div></div><div class="practice-item"><h4>실습 03 · sudo docker inspect --format='{{json .NetworkSettings.Networks}}' nginx-web</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker inspect --format='{{json .NetworkSettings.Networks}}' nginx-web</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker inspect --format='{{json .NetworkSettings.Networks}}' nginx-web
+{"bridge":{"IPAMConfig":null,"Links":null,"Aliases":null,"DriverOpts":null,"GwPriority":0,"NetworkID":"59ca36cf10c7a72438067fc0d9160e15d3b40a31b0d6995888fadccf85dc5c25","EndpointID":"23c8855b52b892f8ceaf09e155ca87a922d125ceb4f9b66fcd7e1138db30c92e","Gateway":"172.17.0.1","IPAddress":"172.17.0.2","MacAddress":"5a:f8:25:16:96:f7","IPPrefixLen":16,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":null}}</pre></div></div><div class="practice-item"><h4>실습 04 · ip -br addr</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>ip -br addr</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp2s0           UP             192.168.0.147/24 fe80::1e1b:dff:fe78:be59/64 
+docker0          UP             172.17.0.1/16 fe80::b873:fff:fe84:bc7e/64 
+veth921794d@if2  UP             fe80::405f:15ff:fec6:15bd/64</pre></div></div><div class="practice-item"><h4>실습 05 · ip route</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>ip route</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ ip route
+default via 192.168.0.1 dev enp2s0 proto static 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 
+192.168.0.0/24 dev enp2s0 proto kernel scope link src 192.168.0.147</pre></div><p class="result-note">결과 분석 — default 경로와 연결된 서브넷을 확인합니다.</p></div><div class="practice-item"><h4>실습 06 · bridge link</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>bridge link</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ bridge link
+12: veth921794d@enp2s0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 master docker0 state forwarding priority 32 cost 2</pre></div></div><div class="practice-item"><h4>실습 07 · sudo docker network create --driver bridge --subnet 172.30.10.0/24 --gateway 172.30.10.1 lab-network</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker network create --driver bridge --subnet 172.30.10.0/24 --gateway 172.30.10.1 lab-network</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker network create --driver bridge --subnet 172.30.10.0/24 --gateway 172.30.10.1 lab-network
+53a18fd70bef3be2fc6d88386974fcac1137d7ca80a829baf94eb24604098c92</pre></div></div><div class="practice-item"><h4>실습 08 · sudo docker network inspect lab-network</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker network inspect lab-network</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker network inspect lab-network
+[
+    {
+        "Name": "lab-network",
+        "Id": "53a18fd70bef3be2fc6d88386974fcac1137d7ca80a829baf94eb24604098c92",
+        "Created": "2026-11-25T04:41:21.496861289Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+… (전체 결과는 아래에서 확인)</pre><details class="long-output"><summary>전체 실행 결과 펼치기</summary><pre>mbc320@ai1060-7:~$ sudo docker network inspect lab-network
+[
+    {
+        "Name": "lab-network",
+        "Id": "53a18fd70bef3be2fc6d88386974fcac1137d7ca80a829baf94eb24604098c92",
+        "Created": "2026-11-25T04:41:21.496861289Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "172.30.10.0/24",
+                    "Gateway": "172.30.10.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {},
+        "Containers": {},
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.30.10.0/24": {
+                        "IPsInUse": 3,
+                        "DynamicIPsAvailable": 253
+                    }
+                }
+            }
+        }
+    }
+]</pre></details></div></div><div class="practice-item"><h4>실습 09 · ip -br link show type bridge</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>ip -br link show type bridge</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ ip -br link show type bridge
+docker0          UP             ba:73:0f:84:bc:7e &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; 
+br-53a18fd70bef  DOWN           5e:00:66:0a:16:c0 &lt;NO-CARRIER,BROADCAST,MULTICAST,UP&gt;</pre></div></div><h4>추가 실제 실행 결과 및 분석</h4><details><summary>추가 실제 실행 결과 펼치기</summary><div class="terminal"><div class="bar">OUTPUT — 추가 실제 실행 결과 · 원본 참조 [78, 80]</div><pre>mbc320@ai1060-7:~$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp2s0           UP             192.168.0.147/24 fe80::1e1b:dff:fe78:be59/64 
+docker0          UP             172.17.0.1/16 fe80::b873:fff:fe84:bc7e/64 
+veth921794d@if2  UP             fe80::405f:15ff:fec6:15bd/64
+
+mbc320@ai1060-7:~$ ip route
+default via 192.168.0.1 dev enp2s0 proto static 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 
+192.168.0.0/24 dev enp2s0 proto kernel scope link src 192.168.0.147
+
+mbc320@ai1060-7:~$ bridge link
+12: veth921794d@enp2s0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 master docker0 state forwarding priority 32 cost 2
+
+mbc320@ai1060-7:~$ sudo docker network ls
+NETWORK ID     NAME          DRIVER    SCOPE
+59ca36cf10c7   bridge        bridge    local
+35ddc17f6766   host          host      local
+53a18fd70bef   lab-network   bridge    local
+64ba092255fa   none          null      local
+
+mbc320@ai1060-7:~$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp2s0           UP             192.168.0.147/24 fe80::1e1b:dff:fe78:be59/64 
+docker0          UP             172.17.0.1/16 fe80::b873:fff:fe84:bc7e/64 
+veth921794d@if2  UP             fe80::405f:15ff:fec6:15bd/64 
+br-53a18fd70bef  DOWN           172.30.10.1/24
+
+mbc320@ai1060-7:~$ ip route
+default via 192.168.0.1 dev enp2s0 proto static 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 
+172.30.10.0/24 dev br-53a18fd70bef proto kernel scope link src 172.30.10.1 linkdown 
+192.168.0.0/24 dev enp2s0 proto kernel scope link src 192.168.0.147
+
+</pre></div></details><p>Bridge(브리지)는 가상 스위치 역할을 하며 veth 쌍으로 컨테이너 네임스페이스와 연결됩니다. 서브넷 중복을 먼저 확인합니다.</p></section><section><h3>05 <b>TROUBLESHOOTING — 문제 해결</b></h3><p>Bridge(브리지)는 가상 스위치 역할을 하며 veth 쌍으로 컨테이너 네임스페이스와 연결됩니다. 서브넷 중복을 먼저 확인합니다. 결과가 다르면 대상 이름, 주소, 권한 및 이전 STEP 완료 여부를 확인하세요. 원본 오류는 재현하지 않습니다.</p></section></article><article id="c2-9-2"><div class="eyebrow">STEP 02</div><h2>IP 주소 및 Embedded DNS(내장 DNS) 기반 통신</h2><section><h3>01 <b>OBJECTIVE — 교육 목적</b></h3><p>IP 주소 및 Embedded DNS 기반 통신의 원리와 실습 판단 기준을 이해합니다.</p></section><section><h3>02 <b>THEORY — 이론 및 동작 원리</b></h3><p>사용자 정의 브리지는 이름 기반 DNS를 제공합니다. 127.0.0.11은 컨테이너 내부 DNS 주소입니다. 같은 네트워크에서는 포트 공개 없이 HTTP 통신이 가능합니다.</p><p>사용자 정의 Bridge에서는 Docker 내장 DNS가 컨테이너 이름을 해석합니다. 동일 네트워크의 컨테이너 통신에는 호스트 포트 공개가 필요하지 않습니다.</p><figure><button class="zoom"><img alt="lab-client|lab-network / DNS|lab-web:80" src="assets/ch02/c2-9-2.svg"/></button><figcaption>그림 2-26. IP 주소 및 Embedded DNS 기반 통신 (교육용 신규 구성도)</figcaption></figure><div class="theory-supplement"><h4>핵심 이론 및 내부 동작</h4><p>컨테이너 IP는 재생성 시 달라질 수 있다. 사용자 정의 네트워크의 내장 DNS는 컨테이너 이름이나 네트워크 별칭을 주소로 해석하여 IP 직접 의존성을 줄인다.</p><h4>기능 및 동작 비교</h4><table><thead><tr><th>항목</th><th>역할 및 특징</th><th>동작 및 주의 사항</th></tr></thead><tbody><tr><td>IP 직접 지정</td><td>현재 주소 사용</td><td>재생성 시 변경 가능</td></tr><tr><td>DNS 이름</td><td>이름을 주소로 해석</td><td>서비스 연결 유지에 유리</td></tr><tr><td>Network Alias(네트워크 별칭)</td><td>네트워크별 추가 이름</td><td>이름 기반 접근</td></tr></tbody></table><h4>핵심 용어 및 명령 설명</h4><table><thead><tr><th>용어 또는 명령</th><th>의미 및 역할</th></tr></thead><tbody><tr><td>IP 직접 지정</td><td>현재 주소 사용 — 재생성 시 변경 가능</td></tr><tr><td>DNS 이름</td><td>이름을 주소로 해석 — 서비스 연결 유지에 유리</td></tr><tr><td>Network Alias(네트워크 별칭)</td><td>네트워크별 추가 이름 — 이름 기반 접근</td></tr></tbody></table></div></section><section><h3>03 <b>ENVIRONMENT — 실습 환경</b></h3><p>Ubuntu Bash · VS Code Remote SSH · 강사 서버 ai1060-7. 학생 서버의 IP, ID, 이름 및 포트는 직접 확인하세요.</p></section><section class="inputs"><h3>04 <b>INPUT / OUTPUT — 실습 및 실행 결과 분석</b></h3><div class="controls"><button class="toggle">복사 버튼 숨기기</button></div><p>명령어는 한 개씩 확인하여 실행하세요. 원본 오류 및 반복 실행은 OUTPUT에 보존합니다.</p><div class="practice-item"><h4>실습 01 · sudo docker run -d --name lab-web --network lab-network nginx:alpine</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker run -d --name lab-web --network lab-network nginx:alpine</code></pre></div></div><div class="practice-item"><h4>실습 02 · sudo docker pull alpine:latest</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker pull alpine:latest</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker pull alpine:latest
+latest: Pulling from library/alpine
+881fc932939e: Already exists 
+86ff264fe568: Download complete 
+c35a7d82b8fa: Download complete 
+Digest: sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+Status: Downloaded newer image for alpine:latest
+docker.io/library/alpine:latest</pre></div></div><div class="practice-item"><h4>실습 03 · sudo docker run -d --name lab-client --network lab-network alpine:latest sleep infinity</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker run -d --name lab-client --network lab-network alpine:latest sleep infinity</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker run -d --name lab-client --network lab-network alpine:latest sleep infinity
+05eb76920676a44ed1ca69de542dc4efafc554304ef8c0427984880a9e4b6ec5</pre></div></div><div class="practice-item"><h4>실습 04 · sudo docker ps</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker ps</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker ps
+CONTAINER ID   IMAGE           COMMAND                  CREATED          STATUS          PORTS                        NAMES
+05eb76920676   alpine:latest   "sleep infinity"         14 seconds ago   Up 13 seconds                                lab-client
+cddbd5e98ebb   nginx:alpine    "/docker-entrypoint.…"   32 seconds ago   Up 31 seconds   80/tcp                       lab-web
+1e50133a805b   nginx:alpine    "/docker-entrypoint.…"   31 minutes ago   Up 31 minutes   192.168.0.147:8080-&gt;80/tcp   nginx-web</pre></div><p class="result-note">결과 분석 — CONTAINER ID, STATUS, PORTS, NAMES를 확인합니다. -a는 종료된 컨테이너도 표시합니다.</p></div><div class="practice-item"><h4>실습 05 · sudo docker network inspect lab-network</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker network inspect lab-network</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker network inspect lab-network
+[
+    {
+        "Name": "lab-network",
+        "Id": "53a18fd70bef3be2fc6d88386974fcac1137d7ca80a829baf94eb24604098c92",
+        "Created": "2026-11-25T04:41:21.496861289Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+… (전체 결과는 아래에서 확인)</pre><details class="long-output"><summary>전체 실행 결과 펼치기</summary><pre>mbc320@ai1060-7:~$ sudo docker network inspect lab-network
+[
+    {
+        "Name": "lab-network",
+        "Id": "53a18fd70bef3be2fc6d88386974fcac1137d7ca80a829baf94eb24604098c92",
+        "Created": "2026-11-25T04:41:21.496861289Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "172.30.10.0/24",
+                    "Gateway": "172.30.10.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {},
+        "Containers": {
+            "05eb76920676a44ed1ca69de542dc4efafc554304ef8c0427984880a9e4b6ec5": {
+                "Name": "lab-client",
+                "EndpointID": "eff4013c8a8dfbe3bed213ea5661bc2e5932619663ba9ca46a241048bfebf797",
+                "MacAddress": "c2:2e:8d:d9:51:a9",
+                "IPv4Address": "172.30.10.3/24",
+                "IPv6Address": ""
+            },
+            "cddbd5e98ebb8d4a40282ad847f6e4cb3ea63f059a2fd414038471949c885a0e": {
+                "Name": "lab-web",
+                "EndpointID": "3baa87234899be289602c22ec403d6a99bb6e9bf26624048663c36f52f4f227a",
+                "MacAddress": "ca:0a:b6:be:ff:c7",
+                "IPv4Address": "172.30.10.2/24",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.30.10.0/24": {
+                        "IPsInUse": 5,
+                        "DynamicIPsAvailable": 251
+                    }
+                }
+            }
+        }
+    }
+]</pre></details></div></div><div class="practice-item"><h4>실습 06 · ip -br addr</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>ip -br addr</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp2s0           UP             192.168.0.147/24 fe80::1e1b:dff:fe78:be59/64 
+docker0          UP             172.17.0.1/16 fe80::b873:fff:fe84:bc7e/64 
+veth921794d@if2  UP             fe80::405f:15ff:fec6:15bd/64 
+br-53a18fd70bef  UP             172.30.10.1/24 fe80::5c00:66ff:fe0a:16c0/64 
+vethe346ec4@if2  UP             fe80::58b0:a1ff:fe96:8955/64 
+vethecef072@if2  UP             fe80::58d4:2fff:fe92:9f7/64</pre></div></div><div class="practice-item"><h4>실습 07 · ip route</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>ip route</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ ip route
+default via 192.168.0.1 dev enp2s0 proto static 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 
+172.30.10.0/24 dev br-53a18fd70bef proto kernel scope link src 172.30.10.1 
+192.168.0.0/24 dev enp2s0 proto kernel scope link src 192.168.0.147</pre></div><p class="result-note">결과 분석 — default 경로와 연결된 서브넷을 확인합니다.</p></div><div class="practice-item"><h4>실습 08 · bridge link</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>bridge link</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ bridge link
+12: veth921794d@enp2s0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 master docker0 state forwarding priority 32 cost 2 
+14: vethe346ec4@enp2s0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 master br-53a18fd70bef state forwarding priority 32 cost 2 
+15: vethecef072@enp2s0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 master br-53a18fd70bef state forwarding priority 32 cost 2</pre></div></div><div class="practice-item"><h4>실습 09 · sudo docker inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' lab-web</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' lab-web</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' lab-web
+172.30.10.2</pre></div></div><div class="practice-item"><h4>실습 10 · sudo docker inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' lab-client</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' lab-client</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker inspect --format='{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' lab-client
+172.30.10.3</pre></div></div><div class="practice-item"><h4>실습 11 · sudo docker exec lab-client ping -c 4 172.30.10.2</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client ping -c 4 172.30.10.2</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client ping -c 4 172.30.10.2
+PING 172.30.10.2 (172.30.10.2): 56 data bytes
+64 bytes from 172.30.10.2: seq=0 ttl=64 time=0.077 ms
+64 bytes from 172.30.10.2: seq=1 ttl=64 time=0.066 ms
+64 bytes from 172.30.10.2: seq=2 ttl=64 time=0.134 ms
+64 bytes from 172.30.10.2: seq=3 ttl=64 time=0.066 ms
+
+--- 172.30.10.2 ping statistics ---
+4 packets transmitted, 4 packets received, 0% packet loss
+round-trip min/avg/max = 0.066/0.085/0.134 ms</pre></div><p class="result-note">결과 분석 — 응답 및 packet loss를 확인합니다. ICMP 결과만으로 HTTP 연결 여부를 단정하지 않습니다.</p></div><div class="practice-item"><h4>실습 12 · sudo docker exec lab-client wget -qO- http://172.30.10.2:80</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client wget -qO- http://172.30.10.2:80</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client wget -qO- http://172.30.10.2:80
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Welcome to nginx!&lt;/title&gt;
+&lt;style&gt;
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+&lt;/style&gt;
+… (전체 결과는 아래에서 확인)</pre><details class="long-output"><summary>전체 실행 결과 펼치기</summary><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client wget -qO- http://172.30.10.2:80
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Welcome to nginx!&lt;/title&gt;
+&lt;style&gt;
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Welcome to nginx!&lt;/h1&gt;
+&lt;p&gt;If you see this page, nginx is successfully installed and working.
+Further configuration is required for the web server, reverse proxy, 
+API gateway, load balancer, content cache, or other features.&lt;/p&gt;
+
+&lt;p&gt;For online documentation and support please refer to
+&lt;a href="https://nginx.org/"&gt;nginx.org&lt;/a&gt;.&lt;br/&gt;
+To engage with the community please visit
+&lt;a href="https://community.nginx.org/"&gt;community.nginx.org&lt;/a&gt;.&lt;br/&gt;
+For enterprise grade support, professional services, additional 
+security features and capabilities please refer to
+&lt;a href="https://f5.com/nginx"&gt;f5.com/nginx&lt;/a&gt;.&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Thank you for using nginx.&lt;/em&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></details></div></div><div class="practice-item"><h4>실습 13 · sudo docker port lab-web</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker port lab-web</code></pre></div></div><div class="practice-item"><h4>실습 14 · sudo docker port nginx-web</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker port nginx-web</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker port nginx-web
+80/tcp -&gt; 192.168.0.147:8080</pre></div></div><div class="practice-item"><h4>실습 15 · cat /etc/resolv.conf</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>cat /etc/resolv.conf</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ cat /etc/resolv.conf
+# This is /run/systemd/resolve/stub-resolv.conf managed by man:systemd-resolved(8).
+# Do not edit.
+#
+# This file might be symlinked as /etc/resolv.conf. If you're looking at
+# /etc/resolv.conf and seeing this text, you have followed the symlink.
+#
+# This is a dynamic resolv.conf file for connecting local clients to the
+# internal DNS stub resolver of systemd-resolved. This file lists all
+# configured search domains.
+… (전체 결과는 아래에서 확인)</pre><details class="long-output"><summary>전체 실행 결과 펼치기</summary><pre>mbc320@ai1060-7:~$ cat /etc/resolv.conf
+# This is /run/systemd/resolve/stub-resolv.conf managed by man:systemd-resolved(8).
+# Do not edit.
+#
+# This file might be symlinked as /etc/resolv.conf. If you're looking at
+# /etc/resolv.conf and seeing this text, you have followed the symlink.
+#
+# This is a dynamic resolv.conf file for connecting local clients to the
+# internal DNS stub resolver of systemd-resolved. This file lists all
+# configured search domains.
+#
+# Run "resolvectl status" to see details about the uplink DNS servers
+# currently in use.
+#
+# Third party programs should typically not access this file directly, but only
+# through the symlink at /etc/resolv.conf. To manage man:resolv.conf(5) in a
+# different way, replace this symlink by a static file or a different symlink.
+#
+# See man:systemd-resolved.service(8) for details about the supported modes of
+# operation for /etc/resolv.conf.
+
+nameserver 127.0.0.53
+options edns0 trust-ad
+search .</pre></details></div></div><div class="practice-item"><h4>실습 16 · sudo docker exec lab-client nslookup lab-web</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client nslookup lab-web</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client nslookup lab-web
+Server:         127.0.0.11
+Address:        127.0.0.11:53
+
+Non-authoritative answer:
+
+Non-authoritative answer:
+Name:   lab-web
+Address: 172.30.10.2</pre></div><p class="result-note">결과 분석 — DNS 서버와 이름 해석 결과 또는 오류를 확인합니다.</p></div><div class="practice-item"><h4>실습 17 · sudo docker exec lab-client ping -c 4 lab-web</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client ping -c 4 lab-web</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client ping -c 4 lab-web
+PING lab-web (172.30.10.2): 56 data bytes
+64 bytes from 172.30.10.2: seq=0 ttl=64 time=0.044 ms
+64 bytes from 172.30.10.2: seq=1 ttl=64 time=0.149 ms
+64 bytes from 172.30.10.2: seq=2 ttl=64 time=0.152 ms
+64 bytes from 172.30.10.2: seq=3 ttl=64 time=0.061 ms
+
+--- lab-web ping statistics ---
+4 packets transmitted, 4 packets received, 0% packet loss
+round-trip min/avg/max = 0.044/0.101/0.152 ms</pre></div><p class="result-note">결과 분석 — 응답 및 packet loss를 확인합니다. ICMP 결과만으로 HTTP 연결 여부를 단정하지 않습니다.</p></div><div class="practice-item"><h4>실습 18 · sudo docker exec lab-client wget -qO- http://lab-web:80</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client wget -qO- http://lab-web:80</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client wget -qO- http://lab-web:80
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Welcome to nginx!&lt;/title&gt;
+&lt;style&gt;
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+&lt;/style&gt;
+… (전체 결과는 아래에서 확인)</pre><details class="long-output"><summary>전체 실행 결과 펼치기</summary><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client wget -qO- http://lab-web:80
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Welcome to nginx!&lt;/title&gt;
+&lt;style&gt;
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Welcome to nginx!&lt;/h1&gt;
+&lt;p&gt;If you see this page, nginx is successfully installed and working.
+Further configuration is required for the web server, reverse proxy, 
+API gateway, load balancer, content cache, or other features.&lt;/p&gt;
+
+&lt;p&gt;For online documentation and support please refer to
+&lt;a href="https://nginx.org/"&gt;nginx.org&lt;/a&gt;.&lt;br/&gt;
+To engage with the community please visit
+&lt;a href="https://community.nginx.org/"&gt;community.nginx.org&lt;/a&gt;.&lt;br/&gt;
+For enterprise grade support, professional services, additional 
+security features and capabilities please refer to
+&lt;a href="https://f5.com/nginx"&gt;f5.com/nginx&lt;/a&gt;.&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Thank you for using nginx.&lt;/em&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></details></div></div><div class="practice-item"><h4>실습 19 · sudo docker logs --tail 5 lab-web</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker logs --tail 5 lab-web</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker logs --tail 5 lab-web
+2026/11/25 04:43:15 [notice] 1#1: start worker process 31
+2026/11/25 04:43:15 [notice] 1#1: start worker process 32
+2026/11/25 04:43:15 [notice] 1#1: start worker process 33
+172.30.10.3 - - [25/Nov/2026:04:44:39 +0000] "GET / HTTP/1.1" 200 896 "-" "Wget" "-"
+172.30.10.3 - - [25/Nov</pre></div></div></section><section><h3>05 <b>TROUBLESHOOTING — 문제 해결</b></h3><p>사용자 정의 브리지는 이름 기반 DNS를 제공합니다. 127.0.0.11은 컨테이너 내부 DNS 주소입니다. 같은 네트워크에서는 포트 공개 없이 HTTP 통신이 가능합니다. 결과가 다르면 대상 이름, 주소, 권한 및 이전 STEP 완료 여부를 확인하세요. 원본 오류는 재현하지 않습니다.</p></section></article><article id="c2-9-3"><div class="eyebrow">STEP 03</div><h2>네트워크 연결 및 해제</h2><section><h3>01 <b>OBJECTIVE — 교육 목적</b></h3><p>네트워크 연결 및 해제의 원리와 실습 판단 기준을 이해합니다.</p></section><section><h3>02 <b>THEORY — 이론 및 동작 원리</b></h3><p>network connect는 인터페이스와 경로를 추가하고 disconnect는 제거합니다. 여러 네트워크 연결 시 기본 게이트웨이가 달라질 수 있습니다.</p><p>network connect는 추가 네트워크 인터페이스를 연결하고 disconnect는 해당 연결을 제거합니다. 여러 네트워크에 연결하면 경로와 DNS 범위가 달라질 수 있습니다.</p><figure><button class="zoom"><img alt="bridge|lab-client|lab-network" src="assets/ch02/c2-9-3.svg"/></button><figcaption>그림 2-27. 네트워크 연결 및 해제 (교육용 신규 구성도)</figcaption></figure><div class="theory-supplement"><h4>핵심 이론 및 내부 동작</h4><p>컨테이너는 여러 네트워크에 연결될 수 있다. connect와 disconnect는 네트워크 인터페이스 및 연결 상태를 변경하며 컨테이너 자체를 삭제하지 않는다.</p><h4>기능 및 동작 비교</h4><table><thead><tr><th>항목</th><th>역할 및 특징</th><th>동작 및 주의 사항</th></tr></thead><tbody><tr><td>connect</td><td>네트워크 연결</td><td>통신 경로 추가</td></tr><tr><td>disconnect</td><td>네트워크 연결 해제</td><td>해당 경로 제거</td></tr><tr><td>rm network</td><td>네트워크 삭제</td><td>연결된 컨테이너가 있으면 제한</td></tr></tbody></table><h4>핵심 용어 및 명령 설명</h4><table><thead><tr><th>용어 또는 명령</th><th>의미 및 역할</th></tr></thead><tbody><tr><td>connect</td><td>네트워크 연결 — 통신 경로 추가</td></tr><tr><td>disconnect</td><td>네트워크 연결 해제 — 해당 경로 제거</td></tr><tr><td>rm network</td><td>네트워크 삭제 — 연결된 컨테이너가 있으면 제한</td></tr></tbody></table></div></section><section><h3>03 <b>ENVIRONMENT — 실습 환경</b></h3><p>Ubuntu Bash · VS Code Remote SSH · 강사 서버 ai1060-7. 학생 서버의 IP, ID, 이름 및 포트는 직접 확인하세요.</p></section><section class="inputs"><h3>04 <b>INPUT / OUTPUT — 실습 및 실행 결과 분석</b></h3><div class="controls"><button class="toggle">복사 버튼 숨기기</button></div><p>명령어는 한 개씩 확인하여 실행하세요. 원본 오류 및 반복 실행은 OUTPUT에 보존합니다.</p><div class="practice-item"><h4>실습 01 · sudo docker exec lab-client ip addr</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client ip addr</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client ip addr
+1: lo: &lt;LOOPBACK,UP,LOWER_UP&gt; mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: eth0@if15: &lt;BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN&gt; mtu 1500 qdisc noqueue state UP 
+    link/ether c2:2e:8d:d9:51:a9 brd ff:ff:ff:ff:ff:ff
+    inet 172.30.10.3/24 brd 172.30.10.255 scope global eth0
+       valid_lft forever preferred_lft forever</pre></div></div><div class="practice-item"><h4>실습 02 · sudo docker exec lab-client ip route</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client ip route</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client ip route
+default via 172.30.10.1 dev eth0 
+172.30.10.0/24 dev eth0 scope link  src 172.30.10.3</pre></div><p class="result-note">결과 분석 — default 경로와 연결된 서브넷을 확인합니다.</p></div><div class="practice-item"><h4>실습 03 · sudo docker exec lab-client ping -c 3 -W 2 172.17.0.2</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client ping -c 3 -W 2 172.17.0.2</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client ping -c 3 -W 2 172.17.0.2
+PING 172.17.0.2 (172.17.0.2): 56 data bytes
+
+--- 172.17.0.2 ping statistics ---
+3 packets transmitted, 0 packets received, 100% packet loss</pre></div><p class="result-note">결과 분석 — 응답 및 packet loss를 확인합니다. ICMP 결과만으로 HTTP 연결 여부를 단정하지 않습니다.</p></div><div class="practice-item"><h4>실습 04 · sudo docker network connect bridge lab-client</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker network connect bridge lab-client</code></pre></div></div><div class="practice-item"><h4>실습 05 · sudo docker inspect --format='{{json .NetworkSettings.Networks}}' lab-client</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker inspect --format='{{json .NetworkSettings.Networks}}' lab-client</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker inspect --format='{{json .NetworkSettings.Networks}}' lab-client
+{"bridge":{"IPAMConfig":{},"Links":null,"Aliases":[],"DriverOpts":{},"GwPriority":0,"NetworkID":"59ca36cf10c7a72438067fc0d9160e15d3b40a31b0d6995888fadccf85dc5c25","EndpointID":"716de061c77c62ec3bce84115f38828dbeb111deff8f05833bcfad5af88322a5","Gateway":"172.17.0.1","IPAddress":"172.17.0.3","MacAddress":"6e:89:c0:db:5c:85","IPPrefixLen":16,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":null},"lab-network":{"IPAMConfig":null,"Links":null,"Aliases":null,"DriverOpts":null,"GwPriority":0,"NetworkID":"53a18fd70bef3be2fc6d88386974fcac1137d7ca80a829baf94eb24604098c92","EndpointID":"eff4013c8a8dfbe3bed213ea5661bc2e5932619663ba9ca46a241048bfebf797","Gateway":"172.30.10.1","IPAddress":"172.30.10.3","MacAddress":"c2:2e:8d:d9:51:a9","IPPrefixLen":24,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["lab-client","05eb76920676"]}}</pre></div></div><div class="practice-item"><h4>실습 06 · bridge link</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>bridge link</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ bridge link
+12: veth921794d@enp2s0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 master docker0 state forwarding priority 32 cost 2 
+14: vethe346ec4@enp2s0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 master br-53a18fd70bef state forwarding priority 32 cost 2 
+15: vethecef072@enp2s0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 master br-53a18fd70bef state forwarding priority 32 cost 2 
+16: veth0042d74@docker0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 master docker0 state forwarding priority 32 cost 2</pre></div></div><div class="practice-item"><h4>실습 07 · sudo docker ps</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker ps</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker ps
+CONTAINER ID   IMAGE           COMMAND                  CREATED             STATUS             PORTS                        NAMES
+05eb76920676   alpine:latest   "sleep infinity"         38 minutes ago      Up 38 minutes                                   lab-client
+cddbd5e98ebb   nginx:alpine    "/docker-entrypoint.…"   39 minutes ago      Up 39 minutes      80/tcp                       lab-web
+1e50133a805b   nginx:alpine    "/docker-entrypoint.…"   About an hour ago   Up About an hour   192.168.0.147:8080-&gt;80/tcp   nginx-web</pre></div><p class="result-note">결과 분석 — CONTAINER ID, STATUS, PORTS, NAMES를 확인합니다. -a는 종료된 컨테이너도 표시합니다.</p></div><div class="practice-item"><h4>실습 08 · sudo docker exec lab-client ping -c 3 -W 2 172.30.10.2</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client ping -c 3 -W 2 172.30.10.2</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client ping -c 3 -W 2 172.30.10.2
+PING 172.30.10.2 (172.30.10.2): 56 data bytes
+64 bytes from 172.30.10.2: seq=0 ttl=64 time=0.048 ms
+64 bytes from 172.30.10.2: seq=1 ttl=64 time=0.085 ms
+64 bytes from 172.30.10.2: seq=2 ttl=64 time=0.075 ms
+
+--- 172.30.10.2 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.048/0.069/0.085 ms</pre></div><p class="result-note">결과 분석 — 응답 및 packet loss를 확인합니다. ICMP 결과만으로 HTTP 연결 여부를 단정하지 않습니다.</p></div><div class="practice-item"><h4>실습 09 · sudo docker exec lab-client wget -T 5 -qO- http://172.17.0.2:80</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client wget -T 5 -qO- http://172.17.0.2:80</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client wget -T 5 -qO- http://172.17.0.2:80
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Welcome to nginx!&lt;/title&gt;
+&lt;style&gt;
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+&lt;/style&gt;
+… (전체 결과는 아래에서 확인)</pre><details class="long-output"><summary>전체 실행 결과 펼치기</summary><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client wget -T 5 -qO- http://172.17.0.2:80
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Welcome to nginx!&lt;/title&gt;
+&lt;style&gt;
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Welcome to nginx!&lt;/h1&gt;
+&lt;p&gt;If you see this page, nginx is successfully installed and working.
+Further configuration is required for the web server, reverse proxy, 
+API gateway, load balancer, content cache, or other features.&lt;/p&gt;
+
+&lt;p&gt;For online documentation and support please refer to
+&lt;a href="https://nginx.org/"&gt;nginx.org&lt;/a&gt;.&lt;br/&gt;
+To engage with the community please visit
+&lt;a href="https://community.nginx.org/"&gt;community.nginx.org&lt;/a&gt;.&lt;br/&gt;
+For enterprise grade support, professional services, additional 
+security features and capabilities please refer to
+&lt;a href="https://f5.com/nginx"&gt;f5.com/nginx&lt;/a&gt;.&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Thank you for using nginx.&lt;/em&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></details></div></div><div class="practice-item"><h4>실습 10 · sudo docker exec lab-client wget -T 5 -qO- http://lab-web:80</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client wget -T 5 -qO- http://lab-web:80</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client wget -T 5 -qO- http://lab-web:80
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Welcome to nginx!&lt;/title&gt;
+&lt;style&gt;
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+&lt;/style&gt;
+… (전체 결과는 아래에서 확인)</pre><details class="long-output"><summary>전체 실행 결과 펼치기</summary><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client wget -T 5 -qO- http://lab-web:80
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Welcome to nginx!&lt;/title&gt;
+&lt;style&gt;
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Welcome to nginx!&lt;/h1&gt;
+&lt;p&gt;If you see this page, nginx is successfully installed and working.
+Further configuration is required for the web server, reverse proxy, 
+API gateway, load balancer, content cache, or other features.&lt;/p&gt;
+
+&lt;p&gt;For online documentation and support please refer to
+&lt;a href="https://nginx.org/"&gt;nginx.org&lt;/a&gt;.&lt;br/&gt;
+To engage with the community please visit
+&lt;a href="https://community.nginx.org/"&gt;community.nginx.org&lt;/a&gt;.&lt;br/&gt;
+For enterprise grade support, professional services, additional 
+security features and capabilities please refer to
+&lt;a href="https://f5.com/nginx"&gt;f5.com/nginx&lt;/a&gt;.&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Thank you for using nginx.&lt;/em&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></details></div></div><div class="practice-item"><h4>실습 11 · sudo docker network disconnect bridge lab-client</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker network disconnect bridge lab-client</code></pre></div></div><div class="practice-item"><h4>실습 12 · sudo docker exec lab-client ping -c 3 -W 2 lab-web</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client ping -c 3 -W 2 lab-web</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client ping -c 3 -W 2 lab-web
+PING lab-web (172.30.10.2): 56 data bytes
+64 bytes from 172.30.10.2: seq=0 ttl=64 time=0.037 ms
+64 bytes from 172.30.10.2: seq=1 ttl=64 time=0.082 ms
+64 bytes from 172.30.10.2: seq=2 ttl=64 time=0.137 ms
+
+--- lab-web ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.037/0.085/0.137 ms</pre></div><p class="result-note">결과 분석 — 응답 및 packet loss를 확인합니다. ICMP 결과만으로 HTTP 연결 여부를 단정하지 않습니다.</p></div><h4>추가 실제 실행 결과 및 분석</h4><details><summary>추가 실제 실행 결과 펼치기</summary><div class="terminal"><div class="bar">OUTPUT — 추가 실제 실행 결과 · 원본 참조 [86]</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client ip addr
+1: lo: &lt;LOOPBACK,UP,LOWER_UP&gt; mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: eth0@if15: &lt;BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN&gt; mtu 1500 qdisc noqueue state UP 
+    link/ether c2:2e:8d:d9:51:a9 brd ff:ff:ff:ff:ff:ff
+    inet 172.30.10.3/24 brd 172.30.10.255 scope global eth0
+       valid_lft forever preferred_lft forever
+3: eth1@if16: &lt;BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN&gt; mtu 1500 qdisc noqueue state UP 
+    link/ether 6e:89:c0:db:5c:85 brd ff:ff:ff:ff:ff:ff
+    inet 172.17.0.3/16 brd 172.17.255.255 scope global eth1
+       valid_lft forever preferred_lft forever
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client ip route
+default via 172.17.0.1 dev eth1 
+172.17.0.0/16 dev eth1 scope link  src 172.17.0.3 
+172.30.10.0/24 dev eth0 scope link  src 172.30.10.3
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client ping -c 3 -W 2 172.17.0.2
+PING 172.17.0.2 (172.17.0.2): 56 data bytes
+64 bytes from 172.17.0.2: seq=0 ttl=64 time=0.070 ms
+64 bytes from 172.17.0.2: seq=1 ttl=64 time=0.051 ms
+64 bytes from 172.17.0.2: seq=2 ttl=64 time=0.136 ms
+
+--- 172.17.0.2 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.051/0.085/0.136 ms
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client ip addr
+1: lo: &lt;LOOPBACK,UP,LOWER_UP&gt; mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: eth0@if15: &lt;BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN&gt; mtu 1500 qdisc noqueue state UP 
+    link/ether c2:2e:8d:d9:51:a9 brd ff:ff:ff:ff:ff:ff
+    inet 172.30.10.3/24 brd 172.30.10.255 scope global eth0
+       valid_lft forever preferred_lft forever
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client ip route
+default via 172.30.10.1 dev eth0 
+172.30.10.0/24 dev eth0 scope link  src 172.30.10.3
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client ping -c 3 -W 2 172.17.0.2
+PING 172.17.0.2 (172.17.0.2): 56 data bytes
+
+--- 172.17.0.2 ping statistics ---
+3 packets transmitted, 0 packets received, 100% packet loss
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client wget -T 5 -qO- http://lab-web:80
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Welcome to nginx!&lt;/title&gt;
+&lt;style&gt;
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Welcome to nginx!&lt;/h1&gt;
+&lt;p&gt;If you see this page, nginx is successfully installed and working.
+Further configuration is required for the web server, reverse proxy, 
+API gateway, load balancer, content cache, or other features.&lt;/p&gt;</pre></div></details><p>network connect는 인터페이스와 경로를 추가하고 disconnect는 제거합니다. 여러 네트워크 연결 시 기본 게이트웨이가 달라질 수 있습니다.</p></section><section><h3>05 <b>TROUBLESHOOTING — 문제 해결</b></h3><p>network connect는 인터페이스와 경로를 추가하고 disconnect는 제거합니다. 여러 네트워크 연결 시 기본 게이트웨이가 달라질 수 있습니다. 결과가 다르면 대상 이름, 주소, 권한 및 이전 STEP 완료 여부를 확인하세요. 원본 오류는 재현하지 않습니다.</p></section></article><article id="c2-9-4"><div class="eyebrow">STEP 04</div><h2>Network Isolation(네트워크 격리) 및 Internal Network(내부 네트워크)</h2><section><h3>01 <b>OBJECTIVE — 교육 목적</b></h3><p>Network Isolation 및 Internal Network의 원리와 실습 판단 기준을 이해합니다.</p></section><section><h3>02 <b>THEORY — 이론 및 동작 원리</b></h3><p>--internal은 외부 연결을 제한합니다. DNS 실패만으로 격리를 증명하지 말고 IP 및 HTTP 통신 결과를 함께 확인합니다.</p><p>--internal은 외부 연결이 제한된 네트워크를 생성합니다. 다른 외부 연결 네트워크에 동시에 연결된 컨테이너까지 완전히 격리하는 것은 아닙니다.</p><figure><button class="zoom"><img alt="lab-network|격리 경계|lab-internal" src="assets/ch02/c2-9-4.svg"/></button><figcaption>그림 2-28. Network Isolation 및 Internal Network (교육용 신규 구성도)</figcaption></figure><div class="theory-supplement"><h4>핵심 이론 및 내부 동작</h4><p>네트워크 분리는 불필요한 서비스 접근 경로를 줄인다. internal 네트워크는 외부 연결을 제한하지만 여러 네트워크에 연결된 컨테이너까지 모든 외부 접근이 차단된다고 가정하면 안 된다.</p><h4>기능 및 동작 비교</h4><table><thead><tr><th>항목</th><th>역할 및 특징</th><th>동작 및 주의 사항</th></tr></thead><tbody><tr><td>일반 bridge</td><td>기본 외부 통신 가능</td><td>NAT 등 설정 의존</td></tr><tr><td>internal</td><td>외부 연결 제한</td><td>내부 서비스 통신</td></tr><tr><td>다중 네트워크</td><td>여러 경로 연결</td><td>각 연결 정책 확인</td></tr></tbody></table><h4>핵심 용어 및 명령 설명</h4><table><thead><tr><th>용어 또는 명령</th><th>의미 및 역할</th></tr></thead><tbody><tr><td>일반 bridge</td><td>기본 외부 통신 가능 — NAT 등 설정 의존</td></tr><tr><td>internal</td><td>외부 연결 제한 — 내부 서비스 통신</td></tr><tr><td>다중 네트워크</td><td>여러 경로 연결 — 각 연결 정책 확인</td></tr></tbody></table></div></section><section><h3>03 <b>ENVIRONMENT — 실습 환경</b></h3><p>Ubuntu Bash · VS Code Remote SSH · 강사 서버 ai1060-7. 학생 서버의 IP, ID, 이름 및 포트는 직접 확인하세요.</p></section><section class="inputs"><h3>04 <b>INPUT / OUTPUT — 실습 및 실행 결과 분석</b></h3><div class="controls"><button class="toggle">복사 버튼 숨기기</button></div><p>명령어는 한 개씩 확인하여 실행하세요. 원본 오류 및 반복 실행은 OUTPUT에 보존합니다.</p><div class="practice-item"><h4>실습 01 · sudo docker network create --driver bridge --internal --subnet 172.30.20.0/24 --gateway 172.30.20.1 </h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker network create --driver bridge --internal --subnet 172.30.20.0/24 --gateway 172.30.20.1 lab-internal</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker network create --driver bridge --internal --subnet 172.30.20.0/24 --gateway 172.30.20.1 lab-internal
+72a849726ca555ac99235901d25d3aa8193641eabd3c1007afbdb3b2928338ce</pre></div></div><div class="practice-item"><h4>실습 02 · sudo docker network inspect lab-internal</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker network inspect lab-internal</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker network inspect lab-internal
+[
+    {
+        "Name": "lab-internal",
+        "Id": "72a849726ca555ac99235901d25d3aa8193641eabd3c1007afbdb3b2928338ce",
+        "Created": "2026-11-25T05:25:34.046894571Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+… (전체 결과는 아래에서 확인)</pre><details class="long-output"><summary>전체 실행 결과 펼치기</summary><pre>mbc320@ai1060-7:~$ sudo docker network inspect lab-internal
+[
+    {
+        "Name": "lab-internal",
+        "Id": "72a849726ca555ac99235901d25d3aa8193641eabd3c1007afbdb3b2928338ce",
+        "Created": "2026-11-25T05:25:34.046894571Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "172.30.20.0/24",
+                    "Gateway": "172.30.20.1"
+                }
+            ]
+        },
+        "Internal": true,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {},
+        "Containers": {},
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.30.20.0/24": {
+                        "IPsInUse": 3,
+                        "DynamicIPsAvailable": 253
+                    }
+                }
+            }
+        }
+    }
+]</pre></details></div></div><div class="practice-item"><h4>실습 03 · sudo docker run -d --name lab-backend --network lab-internal nginx:alpine</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker run -d --name lab-backend --network lab-internal nginx:alpine</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker run -d --name lab-backend --network lab-internal nginx:alpine
+5236f9bd5dcbaf7a118457d980c71ce10366b065cd3ba8e75146497b6bb67e69</pre></div></div><div class="practice-item"><h4>실습 04 · sudo docker exec lab-backend ip addr</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-backend ip addr</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-backend ip addr
+1: lo: &lt;LOOPBACK,UP,LOWER_UP&gt; mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: eth0@if19: &lt;BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN&gt; mtu 1500 qdisc noqueue state UP 
+    link/ether 56:03:ac:bf:96:84 brd ff:ff:ff:ff:ff:ff
+    inet 172.30.20.2/24 brd 172.30.20.255 scope global eth0
+       valid_lft forever preferred_lft forever</pre></div></div><div class="practice-item"><h4>실습 05 · sudo docker exec lab-backend ip route</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-backend ip route</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-backend ip route
+172.30.20.0/24 dev eth0 scope link  src 172.30.20.2</pre></div><p class="result-note">결과 분석 — default 경로와 연결된 서브넷을 확인합니다.</p></div><div class="practice-item"><h4>실습 06 · sudo docker port lab-backend</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker port lab-backend</code></pre></div></div><div class="practice-item"><h4>실습 07 · sudo docker exec lab-client nslookup lab-backend</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client nslookup lab-backend</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client nslookup lab-backend
+Server:         127.0.0.11
+Address:        127.0.0.11:53
+
+** server can't find lab-backend: SERVFAIL
+
+** server can't find lab-backend: SERVFAIL</pre></div><p class="result-note">결과 분석 — DNS 서버와 이름 해석 결과 또는 오류를 확인합니다.</p></div><div class="practice-item"><h4>실습 08 · sudo docker exec lab-client nslookup lab-web</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client nslookup lab-web</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client nslookup lab-web
+Server:         127.0.0.11
+Address:        127.0.0.11:53
+
+Non-authoritative answer:
+
+Non-authoritative answer:
+Name:   lab-web
+Address: 172.30.10.2</pre></div><p class="result-note">결과 분석 — DNS 서버와 이름 해석 결과 또는 오류를 확인합니다.</p></div><div class="practice-item"><h4>실습 09 · sudo docker exec lab-client nslookup github.com</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client nslookup github.com</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client nslookup github.com
+Server:         127.0.0.11
+Address:        127.0.0.11:53
+
+Non-authoritative answer:
+
+Non-authoritative answer:
+Name:   github.com
+Address: 20.200.245.247</pre></div><p class="result-note">결과 분석 — DNS 서버와 이름 해석 결과 또는 오류를 확인합니다.</p></div><div class="practice-item"><h4>실습 10 · sudo docker exec lab-client ping -c 3 -W 2 172.30.20.2</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client ping -c 3 -W 2 172.30.20.2</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client ping -c 3 -W 2 172.30.20.2
+PING 172.30.20.2 (172.30.20.2): 56 data bytes
+
+--- 172.30.20.2 ping statistics ---
+3 packets transmitted, 0 packets received, 100% packet loss</pre></div><p class="result-note">결과 분석 — 응답 및 packet loss를 확인합니다. ICMP 결과만으로 HTTP 연결 여부를 단정하지 않습니다.</p></div><div class="practice-item"><h4>실습 11 · sudo docker exec lab-client wget -T 5 -O- http://172.30.20.2:80</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client wget -T 5 -O- http://172.30.20.2:80</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client wget -T 5 -O- http://172.30.20.2:80
+Connecting to 172.30.20.2:80 (172.30.20.2:80)
+wget: download timed out</pre></div></div><div class="practice-item"><h4>실습 12 · sudo docker exec lab-client ping -c 3 -W 2 1.1.1.1</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client ping -c 3 -W 2 1.1.1.1</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client ping -c 3 -W 2 1.1.1.1
+PING 1.1.1.1 (1.1.1.1): 56 data bytes
+64 bytes from 1.1.1.1: seq=0 ttl=55 time=3.749 ms
+64 bytes from 1.1.1.1: seq=1 ttl=55 time=3.767 ms
+64 bytes from 1.1.1.1: seq=2 ttl=55 time=3.681 ms
+
+--- 1.1.1.1 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 3.681/3.732/3.767 ms</pre></div><p class="result-note">결과 분석 — 응답 및 packet loss를 확인합니다. ICMP 결과만으로 HTTP 연결 여부를 단정하지 않습니다.</p></div><div class="practice-item"><h4>실습 13 · sudo docker exec lab-backend ping -c 3 -W 2 1.1.1.1</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-backend ping -c 3 -W 2 1.1.1.1</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-backend ping -c 3 -W 2 1.1.1.1
+PING 1.1.1.1 (1.1.1.1): 56 data bytes
+ping: sendto: Network unreachable</pre></div><p class="result-note">결과 분석 — 응답 및 packet loss를 확인합니다. ICMP 결과만으로 HTTP 연결 여부를 단정하지 않습니다.</p></div><div class="practice-item"><h4>실습 14 · sudo docker exec lab-client ping -c 3 -W 2 1.1.1.1</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client ping -c 3 -W 2 1.1.1.1</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client ping -c 3 -W 2 1.1.1.1
+PING 1.1.1.1 (1.1.1.1): 56 data bytes
+64 bytes from 1.1.1.1: seq=0 ttl=55 time=3.749 ms
+64 bytes from 1.1.1.1: seq=1 ttl=55 time=3.767 ms
+64 bytes from 1.1.1.1: seq=2 ttl=55 time=3.681 ms
+
+--- 1.1.1.1 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 3.681/3.732/3.767 ms</pre></div><p class="result-note">결과 분석 — 응답 및 packet loss를 확인합니다. ICMP 결과만으로 HTTP 연결 여부를 단정하지 않습니다.</p></div><div class="practice-item"><h4>실습 15 · sudo docker network connect lab-internal lab-client</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker network connect lab-internal lab-client</code></pre></div></div><div class="practice-item"><h4>실습 16 · sudo docker exec lab-client ip addr</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client ip addr</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client ip addr
+1: lo: &lt;LOOPBACK,UP,LOWER_UP&gt; mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: eth0@if15: &lt;BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN&gt; mtu 1500 qdisc noqueue state UP 
+    link/ether c2:2e:8d:d9:51:a9 brd ff:ff:ff:ff:ff:ff
+    inet 172.30.10.3/24 brd 172.30.10.255 scope global eth0
+       valid_lft forever preferred_lft forever
+4: eth1@if20: &lt;BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN&gt; mtu 1500 qdisc noqueue state UP 
+    link/ether 2a:f1:33:4d:97:38 brd ff:ff:ff:ff:ff:ff
+    inet 172.30.20.3/24 brd 172.30.20.255 scope global eth1
+       valid_lft forever preferred_lft forever</pre></div></div><div class="practice-item"><h4>실습 17 · sudo docker exec lab-client ip route</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client ip route</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client ip route
+default via 172.30.10.1 dev eth0 
+172.30.10.0/24 dev eth0 scope link  src 172.30.10.3 
+172.30.20.0/24 dev eth1 scope link  src 172.30.20.3</pre></div><p class="result-note">결과 분석 — default 경로와 연결된 서브넷을 확인합니다.</p></div><div class="practice-item"><h4>실습 18 · sudo docker exec lab-client ping -c 3 -W 2 lab-backend</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client ping -c 3 -W 2 lab-backend</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client ping -c 3 -W 2 lab-backend
+PING lab-backend (172.30.20.2): 56 data bytes
+64 bytes from 172.30.20.2: seq=0 ttl=64 time=0.058 ms
+64 bytes from 172.30.20.2: seq=1 ttl=64 time=0.082 ms
+64 bytes from 172.30.20.2: seq=2 ttl=64 time=0.091 ms
+
+--- lab-backend ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.058/0.077/0.091 ms</pre></div><p class="result-note">결과 분석 — 응답 및 packet loss를 확인합니다. ICMP 결과만으로 HTTP 연결 여부를 단정하지 않습니다.</p></div><div class="practice-item"><h4>실습 19 · sudo docker exec lab-client wget -T 5 -qO- http://lab-backend:80</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client wget -T 5 -qO- http://lab-backend:80</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client wget -T 5 -qO- http://lab-backend:80
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Welcome to nginx!&lt;/title&gt;
+&lt;style&gt;
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+&lt;/style&gt;
+… (전체 결과는 아래에서 확인)</pre><details class="long-output"><summary>전체 실행 결과 펼치기</summary><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client wget -T 5 -qO- http://lab-backend:80
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Welcome to nginx!&lt;/title&gt;
+&lt;style&gt;
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Welcome to nginx!&lt;/h1&gt;
+&lt;p&gt;If you see this page, nginx is successfully installed and working.
+Further configuration is required for the web server, reverse proxy, 
+API gateway, load balancer, content cache, or other features.&lt;/p&gt;
+
+&lt;p&gt;For online documentation and support please refer to
+&lt;a href="https://nginx.org/"&gt;nginx.org&lt;/a&gt;.&lt;br/&gt;
+To engage with the community please visit
+&lt;a href="https://community.nginx.org/"&gt;community.nginx.org&lt;/a&gt;.&lt;br/&gt;
+For enterprise grade support, professional services, additional 
+security features and capabilities please refer to
+&lt;a href="https://f5.com/nginx"&gt;f5.com/nginx&lt;/a&gt;.&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Thank you for using nginx.&lt;/em&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></details></div></div><div class="practice-item"><h4>실습 20 · sudo docker network disconnect lab-internal lab-client</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker network disconnect lab-internal lab-client</code></pre></div></div><div class="practice-item"><h4>실습 21 · sudo docker exec lab-client wget -T 5 -qO- http://lab-web:80</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client wget -T 5 -qO- http://lab-web:80</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client wget -T 5 -qO- http://lab-web:80
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Welcome to nginx!&lt;/title&gt;
+&lt;style&gt;
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+&lt;/style&gt;
+… (전체 결과는 아래에서 확인)</pre><details class="long-output"><summary>전체 실행 결과 펼치기</summary><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client wget -T 5 -qO- http://lab-web:80
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Welcome to nginx!&lt;/title&gt;
+&lt;style&gt;
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Welcome to nginx!&lt;/h1&gt;
+&lt;p&gt;If you see this page, nginx is successfully installed and working.
+Further configuration is required for the web server, reverse proxy, 
+API gateway, load balancer, content cache, or other features.&lt;/p&gt;
+
+&lt;p&gt;For online documentation and support please refer to
+&lt;a href="https://nginx.org/"&gt;nginx.org&lt;/a&gt;.&lt;br/&gt;
+To engage with the community please visit
+&lt;a href="https://community.nginx.org/"&gt;community.nginx.org&lt;/a&gt;.&lt;br/&gt;
+For enterprise grade support, professional services, additional 
+security features and capabilities please refer to
+&lt;a href="https://f5.com/nginx"&gt;f5.com/nginx&lt;/a&gt;.&lt;/p&gt;
+
+&lt;p&gt;&lt;em&gt;Thank you for using nginx.&lt;/em&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></details></div></div><div class="practice-item"><h4>실습 22 · sudo docker ps</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker ps</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker ps
+CONTAINER ID   IMAGE           COMMAND                  CREATED             STATUS             PORTS                        NAMES
+5236f9bd5dcb   nginx:alpine    "/docker-entrypoint.…"   12 minutes ago      Up 12 minutes      80/tcp                       lab-backend
+05eb76920676   alpine:latest   "sleep infinity"         55 minutes ago      Up 55 minutes                                   lab-client
+cddbd5e98ebb   nginx:alpine    "/docker-entrypoint.…"   55 minutes ago      Up 55 minutes      80/tcp                       lab-web
+1e50133a805b   nginx:alpine    "/docker-entrypoint.…"   About an hour ago   Up About an hour   192.168.0.147:8080-&gt;80/tcp   nginx-web</pre></div><p class="result-note">결과 분석 — CONTAINER ID, STATUS, PORTS, NAMES를 확인합니다. -a는 종료된 컨테이너도 표시합니다.</p></div><div class="practice-item"><h4>실습 23 · sudo docker network ls</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker network ls</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker network ls
+NETWORK ID     NAME           DRIVER    SCOPE
+59ca36cf10c7   bridge         bridge    local
+35ddc17f6766   host           host      local
+72a849726ca5   lab-internal   bridge    local
+53a18fd70bef   lab-network    bridge    local
+64ba092255fa   none           null      local</pre></div><p class="result-note">결과 분석 — NAME, DRIVER, SCOPE를 통해 네트워크 종류와 생성 여부를 확인합니다.</p></div><h4>추가 실제 실행 결과 및 분석</h4><details><summary>추가 실제 실행 결과 펼치기</summary><div class="terminal"><div class="bar">OUTPUT — 추가 실제 실행 결과 · 원본 참조 [88, 91, 93, 95, 97, 99]</div><pre>mbc320@ai1060-7:~$ sudo docker network inspect lab-internal
+[
+    {
+        "Name": "lab-internal",
+        "Id": "72a849726ca555ac99235901d25d3aa8193641eabd3c1007afbdb3b2928338ce",
+        "Created": "2026-11-25T05:25:34.046894571Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "172.30.20.0/24",
+                    "Gateway": "172.30.20.1"
+                }
+            ]
+        },
+        "Internal": true,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {},
+        "Containers": {
+            "5236f9bd5dcbaf7a118457d980c71ce10366b065cd3ba8e75146497b6bb67e69": {
+                "Name": "lab-backend",
+                "EndpointID": "b735bf2454bac9f1f06629e8514076f623a66374ca8dcff53242843f2523941e",
+                "MacAddress": "56:03:ac:bf:96:84",
+                "IPv4Address": "172.30.20.2/24",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.30.20.0/24": {
+                        "IPsInUse": 4,
+                        "DynamicIPsAvailable": 252
+                    }
+                }
+            }
+        }
+    }
+]
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client nslookup lab-backend
+Server:         127.0.0.11
+Address:        127.0.0.11:53
+
+** server can't find lab-backend: SERVFAIL
+
+** server can't find lab-backend: SERVFAIL
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client nslookup lab-web
+Server:         127.0.0.11
+Address:        127.0.0.11:53
+
+Non-authoritative answer:
+Name:   lab-web
+Address: 172.30.10.2
+
+Non-authoritative answer:
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client nslookup lab-backend
+Server:         127.0.0.11
+Address:        127.0.0.11:53
+
+** server can't find lab-backend: SERVFAIL
+
+** server can't find lab-backend: SERVFAIL
+
+mbc320@ai1060-7:~$ sudo docker exec lab-backend ip route
+172.30.20.0/24 dev eth0 scope link  src 172.30.20.2
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client ping -c 3 -W 2 172.30.20.2
+PING 172.30.20.2 (172.30.20.2): 56 data bytes
+
+--- 172.30.20.2 ping statistics ---
+3 packets transmitted, 0 packets received, 100% packet loss
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client wget -T 5 -O- http://172.30.20.2:80
+Connecting to 172.30.20.2:80 (172.30.20.2:80)
+wget: download timed out
+
+mbc320@ai1060-7:~$ 
+mbc320@ai1060-7:~$
+
+mbc320@ai1060-7:~$ 
+mbc320@ai1060-7:~$ sudo docker exec lab-backend ping -c 3 -W 2 1.1.1.1
+PING 1.1.1.1 (1.1.1.1): 56 data bytes
+ping: sendto: Network unreachable
+
+mbc320@ai1060-7:~$ sudo docker exec lab-backend ip route
+172.30.20.0/24 dev eth0 scope link  src 172.30.20.2
+
+mbc320@ai1060-7:~$ sudo docker network inspect lab-internal
+[
+    {
+        "Name": "lab-internal",
+        "Id": "72a849726ca555ac99235901d25d3aa8193641eabd3c1007afbdb3b2928338ce",
+        "Created": "2026-11-25T05:25:34.046894571Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "172.30.20.0/24",
+                    "Gateway": "172.30.20.1"
+                }
+            ]
+        },
+        "Internal": true,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {},
+        "Containers": {
+            "05eb76920676a44ed1ca69de542dc4efafc554304ef8c0427984880a9e4b6ec5": {
+                "Name": "lab-client",
+                "EndpointID": "5ad850c6d04f65125c5af50543ec16ede3b1ec8855e55a68803bef15729fbf46",
+                "MacAddress": "2a:f1:33:4d:97:38",
+                "IPv4Address": "172.30.20.3/24",
+                "IPv6Address": ""
+            },
+            "5236f9bd5dcbaf7a118457d980c71ce10366b065cd3ba8e75146497b6bb67e69": {
+                "Name": "lab-backend",
+                "EndpointID": "b735bf2454bac9f1f06629e8514076f623a66374ca8dcff53242843f2523941e",
+                "MacAddress": "56:03:ac:bf:96:84",
+                "IPv4Address": "172.30.20.2/24",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.30.20.0/24": {
+                        "IPsInUse": 5,
+                        "DynamicIPsAvailable": 251
+                    }
+                }
+            }
+        }
+    }
+]
+
+mbc320@ai1060-7:~$ 
+mbc320@ai1060-7:~$
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client nslookup lab-backend
+Server:         127.0.0.11
+Address:        127.0.0.11:53
+
+Non-authoritative answer:
+
+Non-authoritative answer:
+Name:   lab-backend
+Address: 172.30.20.2
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client ping -c 3 -W 2 1.1.1.1
+PING 1.1.1.1 (1.1.1.1): 56 data bytes
+64 bytes from 1.1.1.1: seq=0 ttl=55 time=3.294 ms
+64 bytes from 1.1.1.1: seq=1 ttl=55 time=3.769 ms
+64 bytes from 1.1.1.1: seq=2 ttl=55 time=3.802 ms
+
+--- 1.1.1.1 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 3.294/3.621/3.802 ms
+
+mbc320@ai1060-7:~$ sudo docker exec lab-backend ping -c 3 -W 2 1.1.1.1
+PING 1.1.1.1 (1.1.1.1): 56 data bytes
+ping: sendto: Network unreachable
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client ip route
+default via 172.30.10.1 dev eth0 
+172.30.10.0/24 dev eth0 scope link  src 172.30.10.3 
+172.30.20.0/24 dev eth1 scope link  src 172.30.20.3
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client ip addr
+1: lo: &lt;LOOPBACK,UP,LOWER_UP&gt; mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: eth0@if15: &lt;BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN&gt; mtu 1500 qdisc noqueue state UP 
+    link/ether c2:2e:8d:d9:51:a9 brd ff:ff:ff:ff:ff:ff
+    inet 172.30.10.3/24 brd 172.30.10.255 scope global eth0
+       valid_lft forever preferred_lft forever
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client ip route
+default via 172.30.10.1 dev eth0 
+172.30.10.0/24 dev eth0 scope link  src 172.30.10.3
+
+mbc320@ai1060-7:~$ sudo docker network inspect lab-internal
+[
+    {
+        "Name": "lab-internal",
+        "Id": "72a849726ca555ac99235901d25d3aa8193641eabd3c1007afbdb3b2928338ce",
+        "Created": "2026-11-25T05:25:34.046894571Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "172.30.20.0/24",
+                    "Gateway": "172.30.20.1"
+                }
+            ]
+        },
+        "Internal": true,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {},
+        "Containers": {
+            "5236f9bd5dcbaf7a118457d980c71ce10366b065cd3ba8e75146497b6bb67e69": {
+                "Name": "lab-backend",
+                "EndpointID": "b735bf2454bac9f1f06629e8514076f623a66374ca8dcff53242843f2523941e",
+                "MacAddress": "56:03:ac:bf:96:84",
+                "IPv4Address": "172.30.20.2/24",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.30.20.0/24": {
+                        "IPsInUse": 4,
+                        "DynamicIPsAvailable": 252
+                    }
+                }
+            }
+        }
+    }
+]
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client nslookup lab-backend
+Server:         127.0.0.11
+Address:        127.0.0.11:53
+
+** server can't find lab-backend: SERVFAIL
+
+** server can't find lab-backend: SERVFAIL
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client ping -c 3 -W 2 172.30.20.2
+PING 172.30.20.2 (172.30.20.2): 56 data bytes
+
+--- 172.30.20.2 ping statistics ---
+3 packets transmitted, 0 packets received, 100% packet loss
+
+mbc320@ai1060-7:~$ sudo docker exec lab-client wget -T 5 -O- http://172.30.20.2:80
+Connecting to 172.30.20.2:80 (172.30.20.2:80)
+wget: download timed out
+
+mbc320@ai1060-7:~$ 
+</pre></div></details><p>--internal은 외부 연결을 제한합니다. DNS 실패만으로 격리를 증명하지 말고 IP 및 HTTP 통신 결과를 함께 확인합니다.</p></section><section><h3>05 <b>TROUBLESHOOTING — 문제 해결</b></h3><p>--internal은 외부 연결을 제한합니다. DNS 실패만으로 격리를 증명하지 말고 IP 및 HTTP 통신 결과를 함께 확인합니다. 결과가 다르면 대상 이름, 주소, 권한 및 이전 STEP 완료 여부를 확인하세요. 원본 오류는 재현하지 않습니다.</p></section></article><article id="c2-9-5"><div class="eyebrow">STEP 05</div><h2>Host·None Network 및 Kubernetes 네트워크 비교</h2><section><h3>01 <b>OBJECTIVE — 교육 목적</b></h3><p>Host·None Network 및 Kubernetes 네트워크 비교의 원리와 실습 판단 기준을 이해합니다.</p></section><section><h3>02 <b>THEORY — 이론 및 동작 원리</b></h3><p>host는 호스트 네트워크 네임스페이스를 공유하고 none은 루프백만 제공합니다. Kubernetes Pod는 같은 Pod 내 컨테이너가 네트워크를 공유하며 CNI가 Pod 네트워크를 구성합니다.</p><p>host는 호스트 네트워크 네임스페이스를 공유하고 none은 일반적으로 루프백만 제공합니다. Kubernetes는 Pod 단위 네트워크를 사용하며 CNI 구현에 따라 동작이 달라집니다.</p><figure><button class="zoom"><img alt="Bridge: 별도 NS|Host: 공유 NS|None: loopback" src="assets/ch02/c2-9-5.svg"/></button><figcaption>그림 2-29. Host·None Network 및 Kubernetes 네트워크 비교 (교육용 신규 구성도)</figcaption></figure><div class="theory-supplement"><h4>핵심 이론 및 내부 동작</h4><p>Docker host 모드는 Linux에서 호스트 네트워크 네임스페이스를 공유한다. none 모드는 일반 외부 네트워크 연결을 제공하지 않는다. Kubernetes는 Pod 단위 IP와 Service 기반 접근을 제공하며 실제 구현은 CNI에 의존한다.</p><h4>기능 및 동작 비교</h4><table><thead><tr><th>항목</th><th>역할 및 특징</th><th>동작 및 주의 사항</th></tr></thead><tbody><tr><td>bridge</td><td>독립 네트워크</td><td>포트 공개 가능</td></tr><tr><td>host</td><td>호스트 네트워크 공유</td><td>포트 충돌 주의</td></tr><tr><td>none</td><td>외부 네트워크 없음</td><td>루프백 중심</td></tr><tr><td>Kubernetes Pod</td><td>Pod 단위 네트워크</td><td>Service로 안정적 접근</td></tr></tbody></table><h4>핵심 용어 및 명령 설명</h4><table><thead><tr><th>용어 또는 명령</th><th>의미 및 역할</th></tr></thead><tbody><tr><td>bridge</td><td>독립 네트워크 — 포트 공개 가능</td></tr><tr><td>host</td><td>호스트 네트워크 공유 — 포트 충돌 주의</td></tr><tr><td>none</td><td>외부 네트워크 없음 — 루프백 중심</td></tr><tr><td>Kubernetes Pod</td><td>Pod 단위 네트워크 — Service로 안정적 접근</td></tr></tbody></table></div></section><section><h3>03 <b>ENVIRONMENT — 실습 환경</b></h3><p>Ubuntu Bash · VS Code Remote SSH · 강사 서버 ai1060-7. 학생 서버의 IP, ID, 이름 및 포트는 직접 확인하세요.</p></section><section class="inputs"><h3>04 <b>INPUT / OUTPUT — 실습 및 실행 결과 분석</b></h3><div class="controls"><button class="toggle">복사 버튼 숨기기</button></div><p>명령어는 한 개씩 확인하여 실행하세요. 원본 오류 및 반복 실행은 OUTPUT에 보존합니다.</p><div class="practice-item"><h4>실습 01 · sudo docker network inspect host</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker network inspect host</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker network inspect host
+[
+    {
+        "Name": "host",
+        "Id": "35ddc17f6766188c73cea94f420a3122191903e88907545bc8cf8a0d907831b5",
+        "Created": "2026-11-25T03:18:51.856236166Z",
+        "Scope": "local",
+        "Driver": "host",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+… (전체 결과는 아래에서 확인)</pre><details class="long-output"><summary>전체 실행 결과 펼치기</summary><pre>mbc320@ai1060-7:~$ sudo docker network inspect host
+[
+    {
+        "Name": "host",
+        "Id": "35ddc17f6766188c73cea94f420a3122191903e88907545bc8cf8a0d907831b5",
+        "Created": "2026-11-25T03:18:51.856236166Z",
+        "Scope": "local",
+        "Driver": "host",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": null
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {},
+        "Containers": {},
+        "Status": {
+            "IPAM": {}
+        }
+    }
+]</pre></details></div></div><div class="practice-item"><h4>실습 02 · sudo docker network inspect none</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker network inspect none</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker network inspect none
+[
+    {
+        "Name": "none",
+        "Id": "64ba092255fad1efed2b61972c92de574f7cefec7e4a50807c48b2b0942d3a57",
+        "Created": "2026-11-25T03:18:51.849380585Z",
+        "Scope": "local",
+        "Driver": "null",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+… (전체 결과는 아래에서 확인)</pre><details class="long-output"><summary>전체 실행 결과 펼치기</summary><pre>mbc320@ai1060-7:~$ sudo docker network inspect none
+[
+    {
+        "Name": "none",
+        "Id": "64ba092255fad1efed2b61972c92de574f7cefec7e4a50807c48b2b0942d3a57",
+        "Created": "2026-11-25T03:18:51.849380585Z",
+        "Scope": "local",
+        "Driver": "null",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": null
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {},
+        "Containers": {},
+        "Status": {
+            "IPAM": {}
+        }
+    }
+]</pre></details></div></div><div class="practice-item"><h4>실습 03 · ip -br addr</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>ip -br addr</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp2s0           UP             192.168.0.147/24 fe80::1e1b:dff:fe78:be59/64 
+docker0          UP             172.17.0.1/16 fe80::b873:fff:fe84:bc7e/64 
+veth921794d@if2  UP             fe80::405f:15ff:fec6:15bd/64 
+br-53a18fd70bef  UP             172.30.10.1/24 fe80::5c00:66ff:fe0a:16c0/64 
+vethe346ec4@if2  UP             fe80::58b0:a1ff:fe96:8955/64 
+vethecef072@if2  UP             fe80::58d4:2fff:fe92:9f7/64 
+br-72a849726ca5  UP             172.30.20.1/24 fe80::fc69:d4ff:fe64:f1ab/64 
+veth0356acf@if2  UP             fe80::78c9:e8ff:febc:7787/64</pre></div></div><div class="practice-item"><h4>실습 04 · ip route</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>ip route</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ ip route
+default via 192.168.0.1 dev enp2s0 proto static 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 
+172.30.10.0/24 dev br-53a18fd70bef proto kernel scope link src 172.30.10.1 
+172.30.20.0/24 dev br-72a849726ca5 proto kernel scope link src 172.30.20.1 
+192.168.0.0/24 dev enp2s0 proto kernel scope link src 192.168.0.147</pre></div><p class="result-note">결과 분석 — default 경로와 연결된 서브넷을 확인합니다.</p></div><div class="practice-item"><h4>실습 05 · sudo readlink /proc/1/ns/net</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo readlink /proc/1/ns/net</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo readlink /proc/1/ns/net
+net:[4026531840]</pre></div></div><div class="practice-item"><h4>실습 06 · sudo docker run -d --name lab-host --network host alpine:latest sleep infinity</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker run -d --name lab-host --network host alpine:latest sleep infinity</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker run -d --name lab-host --network host alpine:latest sleep infinity
+86adff8169896451887701d9ce16db837a2cffe0c135382fb0ea655f20a09c17</pre></div></div><div class="practice-item"><h4>실습 07 · sudo docker run -d --name lab-none --network none alpine:latest sleep infinity</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker run -d --name lab-none --network none alpine:latest sleep infinity</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker run -d --name lab-none --network none alpine:latest sleep infinity
+e90e5093c799354586ed13b40df9ccc55ee3313cb6050ea70b2b042318ab0904</pre></div></div><div class="practice-item"><h4>실습 08 · sudo docker ps</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker ps</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker ps
+CONTAINER ID   IMAGE           COMMAND                  CREATED          STATUS          PORTS                        NAMES
+e90e5093c799   alpine:latest   "sleep infinity"         4 seconds ago    Up 3 seconds                                 lab-none
+86adff816989   alpine:latest   "sleep infinity"         8 seconds ago    Up 7 seconds                                 lab-host
+5236f9bd5dcb   nginx:alpine    "/docker-entrypoint.…"   16 minutes ago   Up 16 minutes   80/tcp                       lab-backend
+05eb76920676   alpine:latest   "sleep infinity"         58 minutes ago   Up 58 minutes                                lab-client
+cddbd5e98ebb   nginx:alpine    "/docker-entrypoint.…"   59 minutes ago   Up 59 minutes   80/tcp                       lab-web
+1e50133a805b   nginx:alpine    "/docker-entrypoint.…"   2 hours ago      Up 2 hours      192.168.0.147:8080-&gt;80/tcp   nginx-web</pre></div><p class="result-note">결과 분석 — CONTAINER ID, STATUS, PORTS, NAMES를 확인합니다. -a는 종료된 컨테이너도 표시합니다.</p></div><div class="practice-item"><h4>실습 09 · sudo docker exec lab-client readlink /proc/1/ns/net</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client readlink /proc/1/ns/net</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client readlink /proc/1/ns/net
+net:[4026532528]</pre></div></div><div class="practice-item"><h4>실습 10 · sudo docker exec lab-host readlink /proc/1/ns/net</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-host readlink /proc/1/ns/net</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-host readlink /proc/1/ns/net
+net:[4026531840]</pre></div></div><div class="practice-item"><h4>실습 11 · sudo docker exec lab-none readlink /proc/1/ns/net</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-none readlink /proc/1/ns/net</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-none readlink /proc/1/ns/net
+net:[4026532665]</pre></div></div><div class="practice-item"><h4>실습 12 · sudo docker exec lab-client ip addr</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client ip addr</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client ip addr
+1: lo: &lt;LOOPBACK,UP,LOWER_UP&gt; mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: eth0@if15: &lt;BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN&gt; mtu 1500 qdisc noqueue state UP 
+    link/ether c2:2e:8d:d9:51:a9 brd ff:ff:ff:ff:ff:ff
+    inet 172.30.10.3/24 brd 172.30.10.255 scope global eth0
+       valid_lft forever preferred_lft forever</pre></div></div><div class="practice-item"><h4>실습 13 · sudo docker exec lab-host ip addr</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-host ip addr</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-host ip addr
+1: lo: &lt;LOOPBACK,UP,LOWER_UP&gt; mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute 
+       valid_lft forever preferred_lft forever
+2: enp2s0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc fq_codel state UP qlen 1000
+    link/ether 1c:1b:0d:78:be:59 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.0.147/24 brd 192.168.0.255 scope global enp2s0
+… (전체 결과는 아래에서 확인)</pre><details class="long-output"><summary>전체 실행 결과 펼치기</summary><pre>mbc320@ai1060-7:~$ sudo docker exec lab-host ip addr
+1: lo: &lt;LOOPBACK,UP,LOWER_UP&gt; mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute 
+       valid_lft forever preferred_lft forever
+2: enp2s0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc fq_codel state UP qlen 1000
+    link/ether 1c:1b:0d:78:be:59 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.0.147/24 brd 192.168.0.255 scope global enp2s0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::1e1b:dff:fe78:be59/64 scope link 
+       valid_lft forever preferred_lft forever
+3: docker0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc noqueue state UP 
+    link/ether ba:73:0f:84:bc:7e brd ff:ff:ff:ff:ff:ff
+    inet 172.17.0.1/16 brd 172.17.255.255 scope global docker0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::b873:fff:fe84:bc7e/64 scope link 
+       valid_lft forever preferred_lft forever
+12: veth921794d@enp2s0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc noqueue master docker0 state UP 
+    link/ether 42:5f:15:c6:15:bd brd ff:ff:ff:ff:ff:ff
+    inet6 fe80::405f:15ff:fec6:15bd/64 scope link 
+       valid_lft forever preferred_lft forever
+13: br-53a18fd70bef: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc noqueue state UP 
+    link/ether 5e:00:66:0a:16:c0 brd ff:ff:ff:ff:ff:ff
+    inet 172.30.10.1/24 brd 172.30.10.255 scope global br-53a18fd70bef
+       valid_lft forever preferred_lft forever
+    inet6 fe80::5c00:66ff:fe0a:16c0/64 scope link 
+       valid_lft forever preferred_lft forever
+14: vethe346ec4@enp2s0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc noqueue master br-53a18fd70bef state UP 
+    link/ether 5a:b0:a1:96:89:55 brd ff:ff:ff:ff:ff:ff
+    inet6 fe80::58b0:a1ff:fe96:8955/64 scope link 
+       valid_lft forever preferred_lft forever
+15: vethecef072@enp2s0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc noqueue master br-53a18fd70bef state UP 
+    link/ether 5a:d4:2f:92:09:f7 brd ff:ff:ff:ff:ff:ff
+    inet6 fe80::58d4:2fff:fe92:9f7/64 scope link 
+       valid_lft forever preferred_lft forever
+18: br-72a849726ca5: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc noqueue state UP 
+    link/ether fe:69:d4:64:f1:ab brd ff:ff:ff:ff:ff:ff
+    inet 172.30.20.1/24 brd 172.30.20.255 scope global br-72a849726ca5
+       valid_lft forever preferred_lft forever
+    inet6 fe80::fc69:d4ff:fe64:f1ab/64 scope link 
+       valid_lft forever preferred_lft forever
+19: veth0356acf@enp2s0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 qdisc noqueue master br-72a849726ca5 state UP 
+    link/ether 7a:c9:e8:bc:77:87 brd ff:ff:ff:ff:ff:ff
+    inet6 fe80::78c9:e8ff:febc:7787/64 scope link 
+       valid_lft forever preferred_lft forever</pre></details></div></div><div class="practice-item"><h4>실습 14 · sudo docker exec lab-none ip addr</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-none ip addr</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-none ip addr
+1: lo: &lt;LOOPBACK,UP,LOWER_UP&gt; mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever</pre></div></div><div class="practice-item"><h4>실습 15 · sudo docker exec lab-client ip route</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client ip route</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client ip route
+default via 172.30.10.1 dev eth0 
+172.30.10.0/24 dev eth0 scope link  src 172.30.10.3</pre></div><p class="result-note">결과 분석 — default 경로와 연결된 서브넷을 확인합니다.</p></div><div class="practice-item"><h4>실습 16 · sudo docker exec lab-host ip route</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-host ip route</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-host ip route
+default via 192.168.0.1 dev enp2s0 
+172.17.0.0/16 dev docker0 scope link  src 172.17.0.1 
+172.30.10.0/24 dev br-53a18fd70bef scope link  src 172.30.10.1 
+172.30.20.0/24 dev br-72a849726ca5 scope link  src 172.30.20.1 
+192.168.0.0/24 dev enp2s0 scope link  src 192.168.0.147</pre></div><p class="result-note">결과 분석 — default 경로와 연결된 서브넷을 확인합니다.</p></div><div class="practice-item"><h4>실습 17 · sudo docker exec lab-none ip route</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-none ip route</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-none ip route</pre></div><p class="result-note">결과 분석 — default 경로와 연결된 서브넷을 확인합니다.</p></div><div class="practice-item"><h4>실습 18 · sudo docker exec lab-client ping -c 3 -W 2 127.0.0.1</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client ping -c 3 -W 2 127.0.0.1</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client ping -c 3 -W 2 127.0.0.1
+PING 127.0.0.1 (127.0.0.1): 56 data bytes
+64 bytes from 127.0.0.1: seq=0 ttl=64 time=0.051 ms
+64 bytes from 127.0.0.1: seq=1 ttl=64 time=0.066 ms
+64 bytes from 127.0.0.1: seq=2 ttl=64 time=0.087 ms
+
+--- 127.0.0.1 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.051/0.068/0.087 ms</pre></div><p class="result-note">결과 분석 — 응답 및 packet loss를 확인합니다. ICMP 결과만으로 HTTP 연결 여부를 단정하지 않습니다.</p></div><div class="practice-item"><h4>실습 19 · sudo docker exec lab-host ping -c 3 -W 2 127.0.0.1</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-host ping -c 3 -W 2 127.0.0.1</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-host ping -c 3 -W 2 127.0.0.1
+PING 127.0.0.1 (127.0.0.1): 56 data bytes
+64 bytes from 127.0.0.1: seq=0 ttl=64 time=0.043 ms
+64 bytes from 127.0.0.1: seq=1 ttl=64 time=0.147 ms
+64 bytes from 127.0.0.1: seq=2 ttl=64 time=0.147 ms
+
+--- 127.0.0.1 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.043/0.112/0.147 ms</pre></div><p class="result-note">결과 분석 — 응답 및 packet loss를 확인합니다. ICMP 결과만으로 HTTP 연결 여부를 단정하지 않습니다.</p></div><div class="practice-item"><h4>실습 20 · sudo docker exec lab-none ping -c 3 -W 2 127.0.0.1</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-none ping -c 3 -W 2 127.0.0.1</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-none ping -c 3 -W 2 127.0.0.1
+PING 127.0.0.1 (127.0.0.1): 56 data bytes
+64 bytes from 127.0.0.1: seq=0 ttl=64 time=0.032 ms
+64 bytes from 127.0.0.1: seq=1 ttl=64 time=0.057 ms
+64 bytes from 127.0.0.1: seq=2 ttl=64 time=0.116 ms
+
+--- 127.0.0.1 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.032/0.068/0.116 ms</pre></div><p class="result-note">결과 분석 — 응답 및 packet loss를 확인합니다. ICMP 결과만으로 HTTP 연결 여부를 단정하지 않습니다.</p></div><div class="practice-item"><h4>실습 21 · sudo docker exec lab-none ip route show table local</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-none ip route show table local</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-none ip route show table local
+local 127.0.0.0/8 dev lo scope host  src 127.0.0.1 
+local 127.0.0.1 dev lo scope host  src 127.0.0.1 
+broadcast 127.255.255.255 dev lo scope link  src 127.0.0.1</pre></div><p class="result-note">결과 분석 — default 경로와 연결된 서브넷을 확인합니다.</p></div><div class="practice-item"><h4>실습 22 · sudo docker exec lab-client ping -c 3 -W 2 1.1.1.1</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client ping -c 3 -W 2 1.1.1.1</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client ping -c 3 -W 2 1.1.1.1
+PING 1.1.1.1 (1.1.1.1): 56 data bytes
+64 bytes from 1.1.1.1: seq=0 ttl=55 time=3.915 ms
+64 bytes from 1.1.1.1: seq=1 ttl=55 time=3.383 ms
+64 bytes from 1.1.1.1: seq=2 ttl=55 time=4.012 ms
+
+--- 1.1.1.1 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 3.383/3.770/4.012 ms</pre></div><p class="result-note">결과 분석 — 응답 및 packet loss를 확인합니다. ICMP 결과만으로 HTTP 연결 여부를 단정하지 않습니다.</p></div><div class="practice-item"><h4>실습 23 · sudo docker exec lab-host ping -c 3 -W 2 1.1.1.1</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-host ping -c 3 -W 2 1.1.1.1</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-host ping -c 3 -W 2 1.1.1.1
+PING 1.1.1.1 (1.1.1.1): 56 data bytes
+64 bytes from 1.1.1.1: seq=0 ttl=56 time=3.393 ms
+64 bytes from 1.1.1.1: seq=1 ttl=56 time=3.419 ms
+64 bytes from 1.1.1.1: seq=2 ttl=56 time=3.724 ms
+
+--- 1.1.1.1 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 3.393/3.512/3.724 ms</pre></div><p class="result-note">결과 분석 — 응답 및 packet loss를 확인합니다. ICMP 결과만으로 HTTP 연결 여부를 단정하지 않습니다.</p></div><div class="practice-item"><h4>실습 24 · sudo docker exec lab-none ping -c 3 -W 2 1.1.1.1</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-none ping -c 3 -W 2 1.1.1.1</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-none ping -c 3 -W 2 1.1.1.1
+PING 1.1.1.1 (1.1.1.1): 56 data bytes
+ping: sendto: Network</pre></div><p class="result-note">결과 분석 — 응답 및 packet loss를 확인합니다. ICMP 결과만으로 HTTP 연결 여부를 단정하지 않습니다.</p></div><div class="practice-item"><h4>실습 25 · sudo ss -lntup 'sport = :18080'</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo ss -lntup 'sport = :18080'</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo ss -lntup 'sport = :18080'
+Netid                State                Recv-Q                Send-Q                               Local Address:Port                                Peer Address:Port                Process</pre></div></div><div class="practice-item"><h4>실습 26 · sudo docker exec lab-none ping -c 1 -W 2 1.1.1.1</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-none ping -c 1 -W 2 1.1.1.1</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-none ping -c 1 -W 2 1.1.1.1
+PING 1.1.1.1 (1.1.1.1): 56 data bytes
+ping: sendto: Network unreachable</pre></div><p class="result-note">결과 분석 — 응답 및 packet loss를 확인합니다. ICMP 결과만으로 HTTP 연결 여부를 단정하지 않습니다.</p></div><div class="practice-item"><h4>실습 27 · curl --noproxy '*' --connect-timeout 3 http://127.0.0.1:18080</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>curl --noproxy '*' --connect-timeout 3 http://127.0.0.1:18080</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ curl --noproxy '*' --connect-timeout 3 http://127.0.0.1:18080
+&lt;h1&gt;Host Network Test&lt;/h1&gt;
+&lt;p&gt;ai1060-7 - TCP 18080&lt;/p&gt;</pre></div></div><div class="practice-item"><h4>실습 28 · sudo docker exec lab-host wget -Y off -T 5 -O- http://127.0.0.1:18080</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-host wget -Y off -T 5 -O- http://127.0.0.1:18080</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-host wget -Y off -T 5 -O- http://127.0.0.1:18080
+Connecting to 127.0.0.1:18080 (127.0.0.1:18080)
+writing to stdout
+-                    100% |********************************|    55  0:00:00 ETA
+written to stdout
+&lt;h1&gt;Host Network Test&lt;/h1&gt;
+&lt;p&gt;ai1060-7 - TCP 18080&lt;/p&gt;</pre></div></div><div class="practice-item"><h4>실습 29 · sudo docker exec lab-client wget -Y off -T 5 -O- http://127.0.0.1:18080</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-client wget -Y off -T 5 -O- http://127.0.0.1:18080</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-client wget -Y off -T 5 -O- http://127.0.0.1:18080
+Connecting to 127.0.0.1:18080 (127.0.0.1:18080)
+wget: can't connect to remote host (127.0.0.1): Connection refused</pre></div></div><div class="practice-item"><h4>실습 30 · sudo docker exec lab-none wget -Y off -T 5 -O- http://127.0.0.1:18080</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker exec lab-none wget -Y off -T 5 -O- http://127.0.0.1:18080</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker exec lab-none wget -Y off -T 5 -O- http://127.0.0.1:18080
+Connecting to 127.0.0.1:18080 (127.0.0.1:18080)
+wget: can't connect to remote host (127.0.0.1): Connection refused</pre></div></div><div class="practice-item"><h4>실습 31 · sudo docker stop lab-host lab-none</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker stop lab-host lab-none</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker stop lab-host lab-none
+lab-host
+lab-none</pre></div></div><div class="practice-item"><h4>실습 32 · sudo docker rm lab-host lab-none</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker rm lab-host lab-none</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker rm lab-host lab-none
+lab-host
+lab-none</pre></div></div><div class="practice-item"><h4>실습 33 · sudo docker ps -a</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker ps -a</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker ps -a
+CONTAINER ID   IMAGE           COMMAND                  CREATED             STATUS             PORTS                        NAMES
+5236f9bd5dcb   nginx:alpine    "/docker-entrypoint.…"   26 minutes ago      Up 26 minutes      80/tcp                       lab-backend
+05eb76920676   alpine:latest   "sleep infinity"         About an hour ago   Up About an hour                                lab-client
+cddbd5e98ebb   nginx:alpine    "/docker-entrypoint.…"   About an hour ago   Up About an hour   80/tcp                       lab-web
+1e50133a805b   nginx:alpine    "/docker-entrypoint.…"   2 hours ago         Up 2 hours         192.168.0.147:8080-&gt;80/tcp   nginx-web</pre></div><p class="result-note">결과 분석 — CONTAINER ID, STATUS, PORTS, NAMES를 확인합니다. -a는 종료된 컨테이너도 표시합니다.</p></div><div class="practice-item"><h4>실습 34 · sudo docker network ls</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker network ls</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker network ls
+NETWORK ID     NAME           DRIVER    SCOPE
+59ca36cf10c7   bridge         bridge    local
+35ddc17f6766   host           host      local
+72a849726ca5   lab-internal   bridge    local
+53a18fd70bef   lab-network    bridge    local
+64ba092255fa   none           null      local</pre></div><p class="result-note">결과 분석 — NAME, DRIVER, SCOPE를 통해 네트워크 종류와 생성 여부를 확인합니다.</p></div><div class="practice-item"><h4>실습 35 · curl -I --connect-timeout 3 http://192.168.0.147:8080</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>curl -I --connect-timeout 3 http://192.168.0.147:8080</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ curl -I --connect-timeout 3 http://192.168.0.147:8080
+HTTP/1.1 200 OK
+Server: nginx/1.31.10
+Date: Wed, 25 Nov 2026 05:52:33 GMT
+Content-Type: text/html
+Content-Length: 896
+Last-Modified: Thu, 19 Nov 2026 19:39:06 GMT
+Connection: keep-alive
+ETag: "6aff505a-380"
+Accept-Ranges: bytes</pre></div><p class="result-note">결과 분석 — HTTP 상태 코드 또는 연결 오류를 확인하여 웹 서버 응답 여부를 판단합니다.</p></div><div class="practice-item"><h4>실습 36 · sudo iptables -L DOCKER-USER -n -v --line-numbers</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo iptables -L DOCKER-USER -n -v --line-numbers</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo iptables -L DOCKER-USER -n -v --line-numbers
+Chain DOCKER-USER (1 references)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        0     0 DROP       6    --  *      *      !192.168.0.0/24       0.0.0.0/0            ctorigdst 192.168.0.147 ctorigdstport 8080 ctdir ORIGINAL</pre></div></div><div class="practice-item"><h4>실습 37 · sudo ufw status numbered</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo ufw status numbered</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo ufw status numbered
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    Anywhere                  
+[ 2] 8000/tcp                   ALLOW IN    Anywhere                  
+[ 3] 9090/tcp                   ALLOW IN    Anywhere                  
+[ 4] 9100/tcp                   ALLOW IN    Anywhere                  
+[ 5] 9835/tcp                   ALLOW IN    Anywhere                  
+[ 6] 22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+[ 7] 8000/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[ 8] 9090/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[ 9] 9100/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[10] 9835/tcp (v6)              ALLOW IN    Anywhere (v6)</pre></div></div><h4>추가 실제 실행 결과 및 분석</h4><details><summary>추가 실제 실행 결과 펼치기</summary><div class="terminal"><div class="bar">OUTPUT — 추가 실제 실행 결과 · 원본 참조 [101, 103, 105, 108, 110, 112]</div><pre>mbc320@ai1060-7:~$ sudo readlink /proc/1/ns/net
+net:[4026531840]
+
+mbc320@ai1060-7:~$ sudo readlink /proc/1/ns/net
+net:[4026531840]
+
+mbc320@ai1060-7:~$ sudo docker exec lab-none ip route
+
+mbc320@ai1060-7:~$ sudo docker exec lab-none ip route
+
+mbc320@ai1060-7:~$ sudo docker exec lab-none ip route show table local
+local 127.0.0.0/8 dev lo scope host  src 127.0.0.1 
+local 127.0.0.1 dev lo scope host  src 127.0.0.1 
+broadcast 127.255.255.255 dev lo scope link  src 127.0.0.1
+
+mbc320@ai1060-7:~$ sudo docker exec lab-host busybox httpd --help
+httpd: applet not found
+
+mbc320@ai1060-7:~$ sudo ss -lntup 'sport = :18080'
+[sudo] password for mbc320: 
+Netid              State               Recv-Q              Send-Q                           Local Address:Port                            Peer Address:Port              Process              
+tcp                LISTEN              0                   5                                    127.0.0.1:18080                                0.0.0.0:*                  users:(("python3",pid=942572,fd=3))
+
+mbc320@ai1060-7:~$ sudo ss -lntup 'sport = :18080'
+Netid              State              Recv-Q              Send-Q                           Local Address:Port                             Peer Address:Port              Process
+
+mbc320@ai1060-7:~$ curl --noproxy '*' --connect-timeout 3 http://127.0.0.1:18080
+curl: (7) Failed to connect to 127.0.0.1 port 18080 after 0 ms: Couldn't connect to server
+
+</pre></div></details><p>host는 호스트 네트워크 네임스페이스를 공유하고 none은 루프백만 제공합니다. Kubernetes Pod는 같은 Pod 내 컨테이너가 네트워크를 공유하며 CNI가 Pod 네트워크를 구성합니다.</p></section><section><h3>05 <b>TROUBLESHOOTING — 문제 해결</b></h3><p>host는 호스트 네트워크 네임스페이스를 공유하고 none은 루프백만 제공합니다. Kubernetes Pod는 같은 Pod 내 컨테이너가 네트워크를 공유하며 CNI가 Pod 네트워크를 구성합니다. 결과가 다르면 대상 이름, 주소, 권한 및 이전 STEP 완료 여부를 확인하세요. 원본 오류는 재현하지 않습니다.</p></section></article><article id="c2-9-6"><div class="eyebrow">STEP 06</div><h2>실습 환경 최종 정리</h2><section><h3>01 <b>OBJECTIVE — 교육 목적</b></h3><p>실습 환경 최종 정리의 원리와 실습 판단 기준을 이해합니다.</p></section><section><h3>02 <b>THEORY — 이론 및 동작 원리</b></h3><p>컨테이너를 종료하고 삭제한 뒤 연결이 없는 사용자 정의 네트워크를 삭제합니다. 기존 nginx-web과 기존 서비스는 유지합니다.</p><p>실습 컨테이너를 중지·삭제한 뒤 네트워크의 연결 상태를 확인합니다. 다른 학생이나 기존 서비스의 컨테이너와 네트워크는 삭제하지 마세요. 종료 코드 137은 SIGKILL에 해당하며 원인은 별도 확인이 필요합니다.</p><figure><button class="zoom"><img alt="stop|rm|network rm|기존 서비스 검증" src="assets/ch02/c2-9-6.svg"/></button><figcaption>그림 2-30. 실습 환경 최종 정리 (교육용 신규 구성도)</figcaption></figure><div class="theory-supplement"><h4>핵심 이론 및 내부 동작</h4><p>실습 정리는 생성한 리소스만 대상으로 해야 한다. 컨테이너, 네트워크, 이미지, 볼륨은 별개 객체이며 특히 볼륨 삭제는 데이터 손실을 일으킬 수 있다.</p><h4>기능 및 동작 비교</h4><table><thead><tr><th>항목</th><th>역할 및 특징</th><th>동작 및 주의 사항</th></tr></thead><tbody><tr><td>컨테이너 삭제</td><td>실행 인스턴스 제거</td><td>이미지 유지</td></tr><tr><td>네트워크 삭제</td><td>통신 구성 제거</td><td>연결 확인 필요</td></tr><tr><td>볼륨 삭제</td><td>저장 데이터 제거</td><td>복구 가능성 확인 필요</td></tr></tbody></table><h4>핵심 용어 및 명령 설명</h4><table><thead><tr><th>용어 또는 명령</th><th>의미 및 역할</th></tr></thead><tbody><tr><td>컨테이너 삭제</td><td>실행 인스턴스 제거 — 이미지 유지</td></tr><tr><td>네트워크 삭제</td><td>통신 구성 제거 — 연결 확인 필요</td></tr><tr><td>볼륨 삭제</td><td>저장 데이터 제거 — 복구 가능성 확인 필요</td></tr></tbody></table></div></section><section><h3>03 <b>ENVIRONMENT — 실습 환경</b></h3><p>Ubuntu Bash · VS Code Remote SSH · 강사 서버 ai1060-7. 학생 서버의 IP, ID, 이름 및 포트는 직접 확인하세요.</p></section><section class="inputs"><h3>04 <b>INPUT / OUTPUT — 실습 및 실행 결과 분석</b></h3><div class="controls"><button class="toggle">복사 버튼 숨기기</button></div><p>명령어는 한 개씩 확인하여 실행하세요. 원본 오류 및 반복 실행은 OUTPUT에 보존합니다.</p><div class="practice-item"><h4>실습 01 · sudo docker network inspect lab-internal --format='{{json .Containers}}'</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker network inspect lab-internal --format='{{json .Containers}}'</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker network inspect lab-internal --format='{{json .Containers}}'
+{"5236f9bd5dcbaf7a118457d980c71ce10366b065cd3ba8e75146497b6bb67e69":{"Name":"lab-backend","EndpointID":"b735bf2454bac9f1f06629e8514076f623a66374ca8dcff53242843f2523941e","MacAddress":"56:03:ac:bf:96:84","IPv4Address":"172.30.20.2/24","IPv6Address":""}}</pre></div></div><div class="practice-item"><h4>실습 02 · ip -br addr</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>ip -br addr</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp2s0           UP             192.168.0.147/24 fe80::1e1b:dff:fe78:be59/64 
+docker0          UP             172.17.0.1/16 fe80::b873:fff:fe84:bc7e/64 
+veth921794d@if2  UP             fe80::405f:15ff:fec6:15bd/64 
+br-53a18fd70bef  UP             172.30.10.1/24 fe80::5c00:66ff:fe0a:16c0/64 
+vethe346ec4@if2  UP             fe80::58b0:a1ff:fe96:8955/64 
+vethecef072@if2  UP             fe80::58d4:2fff:fe92:9f7/64 
+br-72a849726ca5  UP             172.30.20.1/24 fe80::fc69:d4ff:fe64:f1ab/64 
+veth0356acf@if2  UP             fe80::78c9:e8ff:febc:7787/64</pre></div></div><div class="practice-item"><h4>실습 03 · ip route</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>ip route</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ ip route
+default via 192.168.0.1 dev enp2s0 proto static 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 
+172.30.10.0/24 dev br-53a18fd70bef proto kernel scope link src 172.30.10.1 
+172.30.20.0/24 dev br-72a849726ca5 proto kernel scope link src 172.30.20.1 
+192.168.0.0/24 dev enp2s0 proto kernel scope link src 192.168.0.147</pre></div><p class="result-note">결과 분석 — default 경로와 연결된 서브넷을 확인합니다.</p></div><div class="practice-item"><h4>실습 04 · sudo docker inspect --format='{{.Name}} StopSignal={{.Config.StopSignal}}' lab-web lab-client lab-ba</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker inspect --format='{{.Name}} StopSignal={{.Config.StopSignal}}' lab-web lab-client lab-backend</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker inspect --format='{{.Name}} StopSignal={{.Config.StopSignal}}' lab-web lab-client lab-backend
+/lab-web StopSignal=SIGQUIT
+/lab-client StopSignal=
+/lab-backend StopSignal=SIGQUIT</pre></div></div><div class="practice-item"><h4>실습 05 · sudo docker stop lab-web lab-client lab-backend</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker stop lab-web lab-client lab-backend</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker stop lab-web lab-client lab-backend
+lab-web
+lab-client
+lab-backend</pre></div></div><div class="practice-item"><h4>실습 06 · sudo docker ps</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker ps</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker ps
+CONTAINER ID   IMAGE          COMMAND                  CREATED       STATUS       PORTS                        NAMES
+1e50133a805b   nginx:alpine   "/docker-entrypoint.…"   2 hours ago   Up 2 hours   192.168.0.147:8080-&gt;80/tcp   nginx-web</pre></div><p class="result-note">결과 분석 — CONTAINER ID, STATUS, PORTS, NAMES를 확인합니다. -a는 종료된 컨테이너도 표시합니다.</p></div><div class="practice-item"><h4>실습 07 · sudo docker ps -a</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker ps -a</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker ps -a
+CONTAINER ID   IMAGE           COMMAND                  CREATED          STATUS                       PORTS                        NAMES
+5236f9bd5dcb   nginx:alpine    "/docker-entrypoint.…"   47 minutes ago   Exited (0) 14 seconds ago                                 lab-backend
+05eb76920676   alpine:latest   "sleep infinity"         2 hours ago      Exited (137) 4 seconds ago                                lab-client
+cddbd5e98ebb   nginx:alpine    "/docker-entrypoint.…"   2 hours ago      Exited (0) 14 seconds ago                                 lab-web
+1e50133a805b   nginx:alpine    "/docker-entrypoint.…"   2 hours ago      Up 2 hours                   192.168.0.147:8080-&gt;80/tcp   nginx-web</pre></div><p class="result-note">결과 분석 — CONTAINER ID, STATUS, PORTS, NAMES를 확인합니다. -a는 종료된 컨테이너도 표시합니다.</p></div><div class="practice-item"><h4>실습 08 · sudo docker rm lab-web lab-client lab-backend</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker rm lab-web lab-client lab-backend</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker rm lab-web lab-client lab-backend
+lab-web
+lab-client
+lab-backend</pre></div></div><div class="practice-item"><h4>실습 09 · sudo docker images</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker images</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker images
+                                                                                                                                                                          i Info →   U  In Use
+IMAGE           ID             DISK USAGE   CONTENT SIZE   EXTRA
+alpine:latest   f59abe656b69         13MB         3.94MB        
+nginx:alpine    b50897d5c7b1        103MB         29.7MB    U</pre></div></div><div class="practice-item"><h4>실습 10 · sudo docker network ls</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker network ls</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker network ls
+NETWORK ID     NAME           DRIVER    SCOPE
+59ca36cf10c7   bridge         bridge    local
+35ddc17f6766   host           host      local
+72a849726ca5   lab-internal   bridge    local
+53a18fd70bef   lab-network    bridge    local
+64ba092255fa   none           null      local</pre></div><p class="result-note">결과 분석 — NAME, DRIVER, SCOPE를 통해 네트워크 종류와 생성 여부를 확인합니다.</p></div><div class="practice-item"><h4>실습 11 · sudo docker network inspect lab-network --format='{{json .Containers}}'</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker network inspect lab-network --format='{{json .Containers}}'</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker network inspect lab-network --format='{{json .Containers}}'
+{}</pre></div></div><div class="practice-item"><h4>실습 12 · bridge link</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>bridge link</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ bridge link
+12: veth921794d@enp2s0: &lt;BROADCAST,MULTICAST,UP,LOWER_UP&gt; mtu 1500 master docker0 state forwarding priority 32 cost 2</pre></div></div><div class="practice-item"><h4>실습 13 · sudo docker network inspect bridge --format='{{json .Containers}}'</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo docker network inspect bridge --format='{{json .Containers}}'</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo docker network inspect bridge --format='{{json .Containers}}'
+{"1e50133a805b6830ffd865509f14f8af97151ce56756073dd0a41bdeab60e8d9":{"Name":"nginx-web","EndpointID":"23c8855b52b892f8ceaf09e155ca87a922d125ceb4f9b66fcd7e1138db30c92e","MacAddress":"5a:f8:25:16:96:f7","IPv4Address":"172.17.0.2/16","IPv6Address":""}}</pre></div></div><div class="practice-item"><h4>실습 14 · sudo ss -lntup</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo ss -lntup</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo ss -lntup
+Netid        State         Recv-Q         Send-Q                 Local Address:Port                  Peer Address:Port        Process                                                         
+udp          UNCONN        0              0                         127.0.0.54:53                         0.0.0.0:*            users:(("systemd-resolve",pid=619,fd=16))                      
+udp          UNCONN        0              0                      127.0.0.53%lo:53                         0.0.0.0:*            users:(("systemd-resolve",pid=619,fd=14))                      
+tcp          LISTEN        0              5                            0.0.0.0:9835                       0.0.0.0:*            users:(("python3",pid=1221,fd=3))                              
+tcp          LISTEN        0              128                        127.0.0.1:39463                      0.0.0.0:*            users:(("code-7debcd0e2a",pid=907876,fd=9))                    
+tcp          LISTEN        0              4096                         0.0.0.0:22                         0.0.0.0:*            users:(("sshd",pid=1354,fd=3),("systemd",pid=1,fd=106))        
+tcp          LISTEN        0              511                        127.0.0.1:8001                       0.0.0.0:*            users:(("node",pid=1318,fd=24))                                
+tcp          LISTEN        0              4096                   127.0.0.53%lo:53                         0.0.0.0:*            users:(("systemd-resolve",pid=619,fd=15))                      
+tcp          LISTEN        0              128                        127.0.0.1:8081                       0.0.0.0:*            users:(("jupyterhub",pid=1255,fd=12))                          
+tcp          LISTEN        0              128                        127.0.0.1:41033                      0.0.0.0:*            users:(("code-7debcd0e2a",pid=907525,fd=11))                   
+tcp          LISTEN        0              511                          0.0.0.0:8000                       0.0.0.0:*            users:(("node",pid=1318,fd=23))                                
+tcp          LISTEN        0              4096                   192.168.0.147:8080                       0.0.0.0:*            users:(("docker-proxy",pid=925232,fd=8))                       
+tcp          LISTEN        0              4096                      127.0.0.54:53                         0.0.0.0:*            users:(("systemd-resolve",pid=619,fd=17))                      
+tcp          LISTEN        0              4096                            [::]:22                            [::]:*            users:(("sshd",pid=1354,fd=4),("systemd",pid=1,fd=107))        
+tcp          LISTEN        0              4096                               *:9100                             *:*            users:(("prometheus-node",pid=718,fd=3))                       
+tcp          LISTEN        0              4096                               *:9090                             *:*            users:(("systemd",pid=1,fd=110))</pre></div></div><div class="practice-item"><h4>실습 15 · curl -I --connect-timeout 3 http://192.168.0.147:8080</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>curl -I --connect-timeout 3 http://192.168.0.147:8080</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ curl -I --connect-timeout 3 http://192.168.0.147:8080
+HTTP/1.1 200 OK
+Server: nginx/1.31.10
+Date: Wed, 25 Nov 2026 06:18:09 GMT
+Content-Type: text/html
+Content-Length: 896
+Last-Modified: Thu, 19 Nov 2026 19:39:06 GMT
+Connection: keep-alive
+ETag: "6aff505a-380"
+Accept-Ranges: bytes</pre></div><p class="result-note">결과 분석 — HTTP 상태 코드 또는 연결 오류를 확인하여 웹 서버 응답 여부를 판단합니다.</p></div><div class="practice-item"><h4>실습 16 · sudo iptables -L DOCKER-USER -n -v --line-numbers</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo iptables -L DOCKER-USER -n -v --line-numbers</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo iptables -L DOCKER-USER -n -v --line-numbers
+Chain DOCKER-USER (1 references)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        0     0 DROP       6    --  *      *      !192.168.0.0/24       0.0.0.0/0            ctorigdst 192.168.0.147 ctorigdstport 8080 ctdir ORIGINAL</pre></div></div><div class="practice-item"><h4>실습 17 · sudo ufw status numbered</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>sudo ufw status numbered</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ sudo ufw status numbered
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    Anywhere                  
+[ 2] 8000/tcp                   ALLOW IN    Anywhere                  
+[ 3] 9090/tcp                   ALLOW IN    Anywhere                  
+[ 4] 9100/tcp                   ALLOW IN    Anywhere                  
+[ 5] 9835/tcp                   ALLOW IN    Anywhere                  
+[ 6] 22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+[ 7] 8000/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[ 8] 9090/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[ 9] 9100/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[10] 9835/tcp (v6)              ALLOW IN    Anywhere (v6)</pre></div></div><div class="practice-item"><h4>실습 18 · systemctl is-enabled docker-lab-firewall.service</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>systemctl is-enabled docker-lab-firewall.service</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ systemctl is-enabled docker-lab-firewall.service
+enabled</pre></div><p class="result-note">결과 분석 — enabled는 부팅 시 자동 시작하도록 설정되었음을 뜻합니다.</p></div><div class="practice-item"><h4>실습 19 · systemctl is-active docker-lab-firewall.service</h4><div class="command"><div class="bar">mbc320@ai1060-7:~$ <button class="copy">복사</button></div><pre><code>systemctl is-active docker-lab-firewall.service</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>mbc320@ai1060-7:~$ systemctl is-active docker-lab-firewall.service
+active</pre></div><p class="result-note">결과 분석 — active는 현재 서비스가 실행 중임을 뜻합니다.</p></div><p>연결된 컨테이너가 없는 것을 확인한 뒤 sudo docker network rm lab-network lab-internal 을 실행합니다.</p><h4>추가 실제 실행 결과 및 분석</h4><details><summary>추가 실제 실행 결과 펼치기</summary><div class="terminal"><div class="bar">OUTPUT — 추가 실제 실행 결과 · 원본 참조 [122, 124, 126, 128, 130]</div><pre>mbc320@ai1060-7:~$ sudo docker network rm lab-network
+Error response from daemon: error while removing network: network lab-network has active endpoints (name:"lab-web" id:"3baa87234899", name:"lab-client" id:"eff4013c8a8d")
+exit status 1
+
+mbc320@ai1060-7:~$ sudo docker ps -a
+CONTAINER ID   IMAGE          COMMAND                  CREATED       STATUS       PORTS                        NAMES
+1e50133a805b   nginx:alpine   "/docker-entrypoint.…"   2 hours ago   Up 2 hours   192.168.0.147:8080-&gt;80/tcp   nginx-web
+
+mbc320@ai1060-7:~$ sudo docker images
+                                                                                                                                                                          i Info →   U  In Use
+IMAGE           ID             DISK USAGE   CONTENT SIZE   EXTRA
+alpine:latest   f59abe656b69         13MB         3.94MB        
+nginx:alpine    b50897d5c7b1        103MB         29.7MB    U
+
+mbc320@ai1060-7:~$ sudo docker network inspect lab-internal --format='{{json .Containers}}'
+{}
+
+mbc320@ai1060-7:~$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp2s0           UP             192.168.0.147/24 fe80::1e1b:dff:fe78:be59/64 
+docker0          UP             172.17.0.1/16 fe80::b873:fff:fe84:bc7e/64 
+veth921794d@if2  UP             fe80::405f:15ff:fec6:15bd/64 
+br-53a18fd70bef  DOWN           172.30.10.1/24 fe80::5c00:66ff:fe0a:16c0/64 
+br-72a849726ca5  DOWN           172.30.20.1/24 fe80::fc69:d4ff:fe64:f1ab/64
+
+mbc320@ai1060-7:~$ ip route
+default via 192.168.0.1 dev enp2s0 proto static 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 
+172.30.10.0/24 dev br-53a18fd70bef proto kernel scope link src 172.30.10.1 linkdown 
+172.30.20.0/24 dev br-72a849726ca5 proto kernel scope link src 172.30.20.1 linkdown 
+192.168.0.0/24 dev enp2s0 proto kernel scope link src 192.168.0.147
+
+mbc320@ai1060-7:~$ sudo docker network rm lab-network lab-internal
+lab-network
+lab-internal
+
+mbc320@ai1060-7:~$ sudo docker network ls
+NETWORK ID     NAME      DRIVER    SCOPE
+59ca36cf10c7   bridge    bridge    local
+35ddc17f6766   host      host      local
+64ba092255fa   none      null      local
+
+mbc320@ai1060-7:~$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp2s0           UP             192.168.0.147/24 fe80::1e1b:dff:fe78:be59/64 
+docker0          UP             172.17.0.1/16 fe80::b873:fff:fe84:bc7e/64 
+veth921794d@if2  UP             fe80::405f:15ff:fec6:15bd/64 
+br-53a18fd70bef  DOWN           172.30.10.1/24 fe80::5c00:66ff:fe0a:16c0/64 
+br-72a849726ca5  DOWN           172.30.20.1/24 fe80::fc69:d4ff:fe64:f1ab/64
+
+mbc320@ai1060-7:~$ ip route
+default via 192.168.0.1 dev enp2s0 proto static 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 
+172.30.10.0/24 dev br-53a18fd70bef proto kernel scope link src 172.30.10.1 linkdown 
+172.30.20.0/24 dev br-72a849726ca5 proto kernel scope link src 172.30.20.1 linkdown 
+192.168.0.0/24 dev enp2s0 proto kernel scope link src 192.168.0.147
+
+mbc320@ai1060-7:~$ sudo docker network rm lab-network lab-internal
+lab-network
+lab-internal
+
+mbc320@ai1060-7:~$ sudo docker network ls
+NETWORK ID     NAME      DRIVER    SCOPE
+59ca36cf10c7   bridge    bridge    local
+35ddc17f6766   host      host      local
+64ba092255fa   none      null      local
+
+mbc320@ai1060-7:~$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp2s0           UP             192.168.0.147/24 fe80::1e1b:dff:fe78:be59/64 
+docker0          UP             172.17.0.1/16 fe80::b873:fff:fe84:bc7e/64 
+veth921794d@if2  UP             fe80::405f:15ff:fec6:15bd/64
+
+mbc320@ai1060-7:~$ ip route
+default via 192.168.0.1 dev enp2s0 proto static 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 
+192.168.0.0/24 dev enp2s0 proto kernel scope link src 192.168.0.147
+
+mbc320@ai1060-7:~$ sudo docker network ls
+NETWORK ID     NAME      DRIVER    SCOPE
+59ca36cf10c7   bridge    bridge    local
+35ddc17f6766   host      host      local
+64ba092255fa   none      null      local
+
+mbc320@ai1060-7:~$ sudo docker ps -a
+CONTAINER ID   IMAGE          COMMAND                  CREATED       STATUS       PORTS                        NAMES
+1e50133a805b   nginx:alpine   "/docker-entrypoint.…"   2 hours ago   Up 2 hours   192.168.0.147:8080-&gt;80/tcp   nginx-web
+
+mbc320@ai1060-7:~$ 
+</pre></div></details><p>컨테이너를 종료하고 삭제한 뒤 연결이 없는 사용자 정의 네트워크를 삭제합니다. 기존 nginx-web과 기존 서비스는 유지합니다.</p></section><section><h3>05 <b>TROUBLESHOOTING — 문제 해결</b></h3><p>컨테이너를 종료하고 삭제한 뒤 연결이 없는 사용자 정의 네트워크를 삭제합니다. 기존 nginx-web과 기존 서비스는 유지합니다. 결과가 다르면 대상 이름, 주소, 권한 및 이전 STEP 완료 여부를 확인하세요. 원본 오류는 재현하지 않습니다.</p></section></article><nav aria-label="단원 이동" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:24px 0"><a href="chapter02-unit08.html">← 이전 단원</a><a href="chapter03-unit01.html">다음 단원 →</a></nav></main><dialog id="viewer"><button id="close">닫기</button><img alt="확대 그림"/></dialog><div id="status"></div><script src="app.js"></script></html>

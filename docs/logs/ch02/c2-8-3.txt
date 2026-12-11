@@ -1,0 +1,63 @@
+mbc320@ai1060-7:~$ sudo iptables -I DOCKER-USER 1 -p tcp ! -s 192.168.0.0/24 -m conntrack --ctdir ORIGINAL --ctorigdst 192.168.0.147 --ctorigdstport 8080 -j DROP
+
+mbc320@ai1060-7:~$ sudo iptables -L DOCKER-USER -n -v --line-numbers
+Chain DOCKER-USER (1 references)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        0     0 DROP       6    --  *      *      !192.168.0.0/24       0.0.0.0/0            ctorigdst 192.168.0.147 ctorigdstport 8080 ctdir ORIGINAL
+
+mbc320@ai1060-7:~$ sudo docker stop nginx-web
+nginx-web
+
+mbc320@ai1060-7:~$ sudo docker rm nginx-web
+nginx-web
+
+mbc320@ai1060-7:~$ sudo docker run -d --name nginx-web -p 192.168.0.147:8080:80 nginx:alpine
+1e50133a805b6830ffd865509f14f8af97151ce56756073dd0a41bdeab60e8d9
+
+mbc320@ai1060-7:~$ sudo docker ps
+CONTAINER ID   IMAGE          COMMAND                  CREATED          STATUS         PORTS                        NAMES
+1e50133a805b   nginx:alpine   "/docker-entrypoint.…"   10 seconds ago   Up 9 seconds   192.168.0.147:8080->80/tcp   nginx-web
+
+mbc320@ai1060-7:~$ sudo docker port nginx-web
+80/tcp -> 192.168.0.147:8080
+
+mbc320@ai1060-7:~$ sudo ss -lntup 'sport = :8080'
+Netid                State                 Recv-Q                Send-Q                               Local Address:Port                               Peer Address:Port                Process                
+tcp                  LISTEN                0                     4096                                 192.168.0.147:8080                                    0.0.0.0:*                    users:(("docker-proxy",pid=925232,fd=8))
+
+mbc320@ai1060-7:~$ curl -I --connect-timeout 3 http://192.168.0.147:8080
+HTTP/1.1 200 OK
+Server: nginx/1.31.10
+Date: Wed, 25 Nov 2026 04:12:31 GMT
+Content-Type: text/html
+Content-Length: 896
+Last-Modified: Thu, 19 Nov 2026 19:39:06 GMT
+Connection: keep-alive
+ETag: "6aff505a-380"
+Accept-Ranges: bytes
+
+mbc320@ai1060-7:~$ sudo iptables -L DOCKER-USER -n -v --line-numbers
+Chain DOCKER-USER (1 references)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        0     0 DROP       6    --  *      *      !192.168.0.0/24       0.0.0.0/0            ctorigdst 192.168.0.147 ctorigdstport 8080 ctdir ORIGINAL
+
+mbc320@ai1060-7:~$ sudo iptables -t nat -L DOCKER -n -v
+Chain DOCKER (2 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    3   164 DNAT       6    --  !docker0 *       0.0.0.0/0            192.168.0.147        tcp dpt:8080 to:172.17.0.2:80
+
+mbc320@ai1060-7:~$ sudo ufw status numbered
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    Anywhere                  
+[ 2] 8000/tcp                   ALLOW IN    Anywhere                  
+[ 3] 9090/tcp                   ALLOW IN    Anywhere                  
+[ 4] 9100/tcp                   ALLOW IN    Anywhere                  
+[ 5] 9835/tcp                   ALLOW IN    Anywhere                  
+[ 6] 22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+[ 7] 8000/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[ 8] 9090/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[ 9] 9100/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[10] 9835/tcp (v6)              ALLOW IN    Anywhere (v6)

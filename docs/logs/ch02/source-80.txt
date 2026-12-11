@@ -1,0 +1,76 @@
+mbc320@ai1060-7:~$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp2s0           UP             192.168.0.147/24 fe80::1e1b:dff:fe78:be59/64 
+docker0          UP             172.17.0.1/16 fe80::b873:fff:fe84:bc7e/64 
+veth921794d@if2  UP             fe80::405f:15ff:fec6:15bd/64 
+mbc320@ai1060-7:~$ ip route
+default via 192.168.0.1 dev enp2s0 proto static 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 
+192.168.0.0/24 dev enp2s0 proto kernel scope link src 192.168.0.147 
+mbc320@ai1060-7:~$ bridge link
+12: veth921794d@enp2s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master docker0 state forwarding priority 32 cost 2 
+mbc320@ai1060-7:~$ sudo docker network create --driver bridge --subnet 172.30.10.0/24 --gateway 172.30.10.1 lab-network
+53a18fd70bef3be2fc6d88386974fcac1137d7ca80a829baf94eb24604098c92
+mbc320@ai1060-7:~$ sudo docker network ls
+NETWORK ID     NAME          DRIVER    SCOPE
+59ca36cf10c7   bridge        bridge    local
+35ddc17f6766   host          host      local
+53a18fd70bef   lab-network   bridge    local
+64ba092255fa   none          null      local
+mbc320@ai1060-7:~$ sudo docker network inspect lab-network
+[
+    {
+        "Name": "lab-network",
+        "Id": "53a18fd70bef3be2fc6d88386974fcac1137d7ca80a829baf94eb24604098c92",
+        "Created": "2026-11-25T04:41:21.496861289Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "172.30.10.0/24",
+                    "Gateway": "172.30.10.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {},
+        "Containers": {},
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.30.10.0/24": {
+                        "IPsInUse": 3,
+                        "DynamicIPsAvailable": 253
+                    }
+                }
+            }
+        }
+    }
+]
+mbc320@ai1060-7:~$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp2s0           UP             192.168.0.147/24 fe80::1e1b:dff:fe78:be59/64 
+docker0          UP             172.17.0.1/16 fe80::b873:fff:fe84:bc7e/64 
+veth921794d@if2  UP             fe80::405f:15ff:fec6:15bd/64 
+br-53a18fd70bef  DOWN           172.30.10.1/24 
+mbc320@ai1060-7:~$ ip route
+default via 192.168.0.1 dev enp2s0 proto static 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 
+172.30.10.0/24 dev br-53a18fd70bef proto kernel scope link src 172.30.10.1 linkdown 
+192.168.0.0/24 dev enp2s0 proto kernel scope link src 192.168.0.147 
+mbc320@ai1060-7:~$ ip -br link show type bridge
+docker0          UP             ba:73:0f:84:bc:7e <BROADCAST,MULTICAST,UP,LOWER_UP> 
+br-53a18fd70bef  DOWN           5e:00:66:0a:16:c0 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+mbc320@ai1060-7:~$

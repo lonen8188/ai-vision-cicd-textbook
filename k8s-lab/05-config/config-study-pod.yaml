@@ -1,0 +1,45 @@
+apiVersion: v1
+kind: Pod
+
+metadata:
+  name: config-study-pod
+  namespace: k8s-study
+  labels:
+    app: config-reader
+    lab: config-study
+
+spec:
+  restartPolicy: Always
+  automountServiceAccountToken: false
+
+  containers:
+    - name: config-reader
+      image: nginx:alpine
+      imagePullPolicy: IfNotPresent
+
+      command:
+        - /bin/sh
+        - -c
+        - sleep infinity
+
+      envFrom:
+        - configMapRef:
+            name: app-config
+
+      volumeMounts:
+        - name: app-config-volume
+          mountPath: /etc/app-config
+          readOnly: true
+
+      resources:
+        requests:
+          cpu: "10m"
+          memory: "16Mi"
+        limits:
+          cpu: "100m"
+          memory: "64Mi"
+
+  volumes:
+    - name: app-config-volume
+      configMap:
+        name: app-config

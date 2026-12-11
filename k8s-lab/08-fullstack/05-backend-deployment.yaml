@@ -1,0 +1,186 @@
+# Deployment 리소스에서 사용하는 API 버전
+apiVersion: apps/v1
+
+# Pod 생성 및 복제본 관리
+kind: Deployment
+
+metadata:
+  name: backend
+  namespace: python-fullstack
+
+  labels:
+    app: python-fullstack
+    component: backend
+
+spec:
+  # 최초에는 Backend Pod 1개로 배포
+  # 이후 Scale 및 HPA 실습에서 확장
+  replicas: 1
+
+  # 새로운 버전 배포 시 점진적으로 Pod 교체
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+
+  # Deployment가 관리할 Pod 선택 조건
+  selector:
+    matchLabels:
+      app: python-fullstack
+      component: backend
+
+  template:
+    metadata:
+      # 이후 Backend Service에서 사용할 레이블
+      labels:
+        app: python-fullstack
+        component: backend
+
+    spec:
+      # Kubernetes API 인증 토큰 자동 연결 방지
+      automountServiceAccountToken: false
+
+      # 정상적인 프로세스 종료를 위한 대기 시간
+      terminationGracePeriodSeconds: 60
+
+      # GHCR Private Registry 인증 정보
+      imagePullSecrets:
+        - name: ghcr-secret
+
+      # Pod 전체에 적용할 보안 설정
+      securityContext:
+
+        # root 사용자 실행 금지
+        runAsNonRoot: true
+
+        # 기존 Backend Docker 이미지의 UID
+        runAsUser: 10001
+
+        # 기존 Backend Docker 이미지의 GID
+        runAsGroup: 10001
+
+        # Secret 및 임시 볼륨 접근 그룹
+        fsGroup: 10001
+
+        # 기본 시스템 호출 보안 정책 적용
+        seccompProfile:
+          type: RuntimeDefault
+
+      containers:
+        - name: backend
+
+          # GitHub Actions에서 빌드한 GHCR 이미지
+          image: ghcr.io/lonen8188/python-fullstack-backend:ci-11-1
+
+          # 컨테이너 시작 시 레지스트리에서
+          # 이미지 참조를 확인
+          # 동일한 이미지 레이어는 재사용 가능
+          imagePullPolicy: Always
+
+          ports:
+            - name: http
+              containerPort: 5000
+              protocol: TCP
+
+          # ConfigMap의 설정값 10개를
+          # 컨테이너 환경변수로 전달
+          envFrom:
+            - configMapRef:
+                name: backend-config
+
+          volumeMounts:
+
+            # DB 비밀번호 파일 연결
+            # ConfigMap의 DB_PASSWORD_FILE과
+            # 실제 Secret 파일 경로가 일치해야 함
+            - name: database-secret
+              mountPath: /run/secrets
+              readOnly: true
+
+            # Gunicorn의 임시 파일 저장 공간
+            # 루트 파일시스템이 읽기 전용이므로
+            # 별도의 쓰기 가능한 볼륨 제공
+            - name: temporary-data
+              mountPath: /tmp
+
+          # 컨테이너 단위 보안 설정
+          securityContext:
+
+            # 실행 중 권한 상승 방지
+            allowPrivilegeEscalation: false
+
+            # 컨테이너 루트 파일시스템 보호
+            readOnlyRootFilesystem: true
+
+            # 불필요한 Linux 커널 권한 제거
+            capabilities:
+              drop:
+                - ALL
+
+          # Startup Probe(시작 상태 검사)
+          # Flask 및 Gunicorn 초기 실행 확인
+          # 성공 전에는 다른 Probe 실행을 보류
+          startupProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 30
+
+          # Readiness Probe(준비 상태 검사)
+          # 실패한 Pod는 Service의 정상 요청
+          # 전달 대상에서 제외
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
+
+          # Liveness Probe(생존 상태 검사)
+          # 반복적으로 실패하면 컨테이너 재시작
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+
+          # CPU 및 메모리 자원 관리
+          resources:
+
+            # Scheduler가 배치 시 고려할 자원량
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+
+            # 컨테이너의 최대 자원 사용 한도
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+
+      volumes:
+
+        # Backend에는 App 계정 비밀번호만 제공
+        # MariaDB Root 비밀번호는 제공하지 않음
+        - name: database-secret
+          secret:
+            secretName: mariadb-app-secret
+
+            # 소유자 및 그룹 읽기 권한
+            defaultMode: 0440
+
+            items:
+              - key: mariadb_app_password
+                path: mariadb_app_password
+
+        # Pod 단위 임시 저장 공간
+        # 컨테이너가 재시작되어도 유지되지만
+        # Pod가 삭제되면 함께 제거됨
+        - name: temporary-data
+          emptyDir:
+            sizeLimit: 128Mi

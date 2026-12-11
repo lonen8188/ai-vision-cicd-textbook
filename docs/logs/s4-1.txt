@@ -1,0 +1,4 @@
+mbc320@ai1060-7:~$ stat -fc %T /sys/fs/cgroup
+cgroup2fs
+mbc320@ai1060-7:~$ cat /sys/fs/cgroup/cgroup.controllers
+cpuset cpu io memory hugetlb pids rdma misc

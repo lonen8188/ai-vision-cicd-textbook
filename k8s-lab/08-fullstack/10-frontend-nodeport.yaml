@@ -1,0 +1,45 @@
+# Service 리소스의 Kubernetes API 버전
+apiVersion: v1
+
+# Pod에 네트워크 접속 경로를 제공하는 리소스
+kind: Service
+
+metadata:
+  # 기존 frontend ClusterIP와 구분되는 이름
+  name: frontend-nodeport
+
+  # Frontend Pod가 존재하는 Namespace
+  namespace: python-fullstack
+
+  # 리소스 분류 및 관리용 레이블
+  labels:
+    app: python-fullstack
+    component: frontend
+
+spec:
+  # 외부 PC에서 서버 IP와 포트로 접속하는 방식
+  # 별도의 DNS 또는 hosts 파일 설정이 필요 없음
+  type: NodePort
+
+  # 연결할 Frontend Pod의 레이블 조건
+  # 기존 Frontend Deployment와 동일한 값 사용
+  selector:
+    app: python-fullstack
+    component: frontend
+
+  ports:
+    # HTTP 통신용 포트 이름
+    - name: http
+
+      # HTTP 통신에 사용하는 전송 프로토콜
+      protocol: TCP
+
+      # Kubernetes Service 내부 접속 포트
+      port: 3000
+
+      # 실제 Frontend 컨테이너의 수신 포트
+      targetPort: 3000
+
+      # 외부 PC에서 접속할 Kubernetes 노드 포트
+      # 기본 NodePort 범위: 30000~32767
+      nodePort: 30082

@@ -1,0 +1,10 @@
+mbc320@ai1060-7:~$ modinfo -F filename overlay
+/lib/modules/6.8.0-149-generic/kernel/fs/overlayfs/overlay.ko.zst
+mbc320@ai1060-7:~$ modinfo -F filename br_netfilter
+/lib/modules/6.8.0-149-generic/kernel/net/bridge/br_netfilter.ko.zst
+mbc320@ai1060-7:~$ modinfo -F filename vxlan
+/lib/modules/6.8.0-149-generic/kernel/drivers/net/vxlan/vxlan.ko.zst
+mbc320@ai1060-7:~$ sysctl net.ipv4.ip_forward
+net.ipv4.ip_forward = 0
+mbc320@ai1060-7:~$ sysctl net.bridge.bridge-nf-call-iptables
+sysctl: cannot stat /proc/sys/net/bridge/bridge-nf-call-iptables: No such file or directory

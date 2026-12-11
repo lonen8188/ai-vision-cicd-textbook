@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>5-3. Flask 백엔드 개발 환경 구축 | Chapter 05</title><link href="style.css" rel="stylesheet"/><header><button id="menu">☰</button><strong>Docker · Kubernetes · CI/CD</strong><span>Chapter 05 · 단원 5-3</span></header><aside class="sidebar"><div class="controls"><button id="expand">전체 펼치기</button><button id="collapse">전체 접기</button></div><details><summary>Chapter 01. Ubuntu 서버 환경 구축 및 점검</summary><details><summary>1-1. 실습 환경 구성 및 원격 접속</summary><a href="chapter01-unit01.html#s1-1">STEP 01. 전체 CI/CD 프로젝트 및 실습 환경 이해</a><a href="chapter01-unit01.html#s1-2">STEP 02. VS Code 원격 접속 및 서버·사용자 확인</a></details><details><summary>1-2. Ubuntu 시스템 및 하드웨어 확인</summary><a href="chapter01-unit02.html#s2-1">STEP 01. Ubuntu 운영체제 및 Kernel 확인</a><a href="chapter01-unit02.html#s2-2">STEP 02. CPU, Memory 및 Swap 확인</a><a href="chapter01-unit02.html#s2-3">STEP 03. 디스크 및 파일 시스템 확인</a><a href="chapter01-unit02.html#s2-4">STEP 04. GPU 및 NVIDIA Driver 확인</a></details><details><summary>1-3. 네트워크 및 기존 서비스 보호</summary><a href="chapter01-unit03.html#s3-1">STEP 01. 네트워크 인터페이스, IP 및 Routing 확인</a><a href="chapter01-unit03.html#s3-2">STEP 02. 기존 서비스 및 사용 중인 포트 확인</a><a href="chapter01-unit03.html#s3-3">STEP 03. UFW 방화벽 및 기존 서비스 HTTP 응답 검증</a><a href="chapter01-unit03.html#s3-4">STEP 04. Docker 및 Kubernetes 설치 여부 확인</a></details><details><summary>1-4. 컨테이너 실행 환경 사전 점검</summary><a href="chapter01-unit04.html#s4-1">STEP 01. Cgroup v2 및 Controller 확인</a><a href="chapter01-unit04.html#s4-2">STEP 02. Kernel Module, IP Forwarding 및 Bridge 설정 확인</a><a href="chapter01-unit04.html#s4-3">STEP 03. Swap 및 영구 마운트 설정 확인</a></details><details><summary>1-5. 외부 네트워크 연결 및 설치 준비 완료</summary><a href="chapter01-unit05.html#s5-1">STEP 01. GitHub, GHCR 및 Docker 저장소 연결 확인</a><a href="chapter01-unit05.html#s5-2">STEP 02. 최초 서버 환경 종합 분석 및 Chapter 02 연결</a></details></details><details><summary>Chapter 02. Docker 기초 구축 및 활용</summary><details><summary>2-1. Docker 기본 이론 및 설치 준비</summary><a href="chapter02-unit01.html#c2-1-1">STEP 01. 가상 머신과 컨테이너의 구조 및 비교</a><a href="chapter02-unit01.html#c2-1-2">STEP 02. Docker Engine 내부 구조 및 동작 원리</a><a href="chapter02-unit01.html#c2-1-3">STEP 03. APT 패키지 갱신 및 설치 준비</a></details><details><summary>2-2. GPG Key 및 Docker 공식 저장소 등록</summary><a href="chapter02-unit02.html#c2-2-1">STEP 01. GPG Key 및 전자서명 검증 원리</a><a href="chapter02-unit02.html#c2-2-2">STEP 02. Keyring 디렉터리 및 GPG Key 등록</a><a href="chapter02-unit02.html#c2-2-3">STEP 03. Docker 공식 저장소 등록 및 검증</a></details><details><summary>2-3. Docker Engine 설치</summary><a href="chapter02-unit03.html#c2-3-1">STEP 01. Docker 구성 패키지 이해 및 설치</a><a href="chapter02-unit03.html#c2-3-2">STEP 02. Docker Engine 및 구성 요소 버전 확인</a></details><details><summary>2-4. Docker 서비스 및 포트 검증</summary><a href="chapter02-unit04.html#c2-4-1">STEP 01. Docker 및 Containerd 서비스 상태 확인</a><a href="chapter02-unit04.html#c2-4-2">STEP 02. 자동 실행 설정 및 설치 전후 환경 비교</a></details><details><summary>2-5. Docker 사용자 권한 관리</summary><a href="chapter02-unit05.html#c2-5-1">STEP 01. Linux 사용자·그룹 및 Docker Socket 권한</a><a href="chapter02-unit05.html#c2-5-2">STEP 02. sudo 실행 및 Docker 접근 권한 검증</a></details><details><summary>2-6. Hello World 컨테이너 실행</summary><a href="chapter02-unit06.html#c2-6-1">STEP 01. Image, Container, Tag 및 Digest 이해</a><a href="chapter02-unit06.html#c2-6-2">STEP 02. Hello World 이미지 다운로드 및 실행</a><a href="chapter02-unit06.html#c2-6-3">STEP 03. 컨테이너 상태 확인 및 삭제</a></details><details><summary>2-7. Nginx 웹 서버 컨테이너 배포</summary><a href="chapter02-unit07.html#c2-7-1">STEP 01. Nginx 웹 서버 이론 및 포트 사전 점검</a><a href="chapter02-unit07.html#c2-7-2">STEP 02. Nginx 이미지 다운로드 및 컨테이너 실행</a><a href="chapter02-unit07.html#c2-7-3">STEP 03. HTTP 응답 및 브라우저 접속 확인</a><a href="chapter02-unit07.html#c2-7-4">STEP 04. 컨테이너 상태 및 자원 사용량 확인</a></details><details><summary>2-8. Docker Port Mapping 및 방화벽 관리</summary><a href="chapter02-unit08.html#c2-8-1">STEP 01. Port Mapping, NAT 및 패킷 전달 원리</a><a href="chapter02-unit08.html#c2-8-2">STEP 02. Docker 네트워크 및 방화벽 규칙 분석</a><a href="chapter02-unit08.html#c2-8-3">STEP 03. 외부 접속 및 DOCKER-USER 접근 제어</a><a href="chapter02-unit08.html#c2-8-4">STEP 04. 방화벽 자동 적용 스크립트 작성</a><a href="chapter02-unit08.html#c2-8-5">STEP 05. systemd 자동 적용 서비스 등록 및 검증</a></details><details><summary>2-9. Docker Network 이론 및 실습</summary><a href="chapter02-unit09.html#c2-9-1">STEP 01. 기본 Bridge 및 사용자 정의 Bridge Network</a><a href="chapter02-unit09.html#c2-9-2">STEP 02. IP 주소 및 Embedded DNS 기반 통신</a><a href="chapter02-unit09.html#c2-9-3">STEP 03. 네트워크 연결 및 해제</a><a href="chapter02-unit09.html#c2-9-4">STEP 04. Network Isolation 및 Internal Network</a><a href="chapter02-unit09.html#c2-9-5">STEP 05. Host·None Network 및 Kubernetes 네트워크 비교</a><a href="chapter02-unit09.html#c2-9-6">STEP 06. 실습 환경 최종 정리</a></details></details><details><summary>Chapter 03. Docker 심화 활용 및 관리</summary><details><summary>3-1. Docker Volume 개념 및 동작 원리</summary><a href="chapter03-unit01.html#c3-1-1">STEP 01. Docker Image 계층 및 저장 구조</a><a href="chapter03-unit01.html#c3-1-2">STEP 02. OverlayFS 및 Snapshotter 내부 구조</a><a href="chapter03-unit01.html#c3-1-3">STEP 03. Copy-on-Write 및 Copy-up 동작 원리</a><a href="chapter03-unit01.html#c3-1-4">STEP 04. Whiteout 파일 및 삭제 처리 원리</a><a href="chapter03-unit01.html#c3-1-5">STEP 05. 컨테이너 생명주기와 데이터 유지</a><a href="chapter03-unit01.html#c3-1-6">STEP 06. Docker Volume 필요성 및 데이터 영속성</a></details><details><summary>3-2. Bind Mount vs Volume</summary><a href="chapter03-unit02.html#c3-2-1">STEP 01. Docker 저장 방식 비교 및 실습 준비</a><a href="chapter03-unit02.html#c3-2-2">STEP 02. Bind Mount 생성 및 연결</a><a href="chapter03-unit02.html#c3-2-3">STEP 03. 호스트와 컨테이너 간 양방향 파일 공유</a><a href="chapter03-unit02.html#c3-2-4">STEP 04. Named Volume 생성 및 연결</a><a href="chapter03-unit02.html#c3-2-5">STEP 05. 컨테이너 삭제 및 재생성 후 데이터 검증</a><a href="chapter03-unit02.html#c3-2-6">STEP 06. 저장 방식별 특징 및 실습 환경 정리</a></details><details><summary>3-3. Volume 생성 및 관리</summary><a href="chapter03-unit03.html#c3-3-1">STEP 01. Volume 종류 및 생명주기</a><a href="chapter03-unit03.html#c3-3-2">STEP 02. Volume 생성 및 상세 정보 확인</a><a href="chapter03-unit03.html#c3-3-3">STEP 03. Filter 및 Format 옵션 활용</a><a href="chapter03-unit03.html#c3-3-4">STEP 04. 여러 컨테이너 간 Volume 공유</a><a href="chapter03-unit03.html#c3-3-5">STEP 05. Volume 연결 상태 및 사용 여부 확인</a><a href="chapter03-unit03.html#c3-3-6">STEP 06. Volume 삭제 및 미사용 Volume 관리</a><a href="chapter03-unit03.html#c3-3-7">STEP 07. 실습 환경 정리</a></details><details><summary>3-4. MariaDB 데이터 영속성</summary><a href="chapter03-unit04.html#c3-4-1">STEP 01. 기존 환경 및 포트 확인</a><a href="chapter03-unit04.html#c3-4-2">STEP 02. MariaDB Image 다운로드</a><a href="chapter03-unit04.html#c3-4-3">STEP 03. Named Volume 생성</a><a href="chapter03-unit04.html#c3-4-4">STEP 04. MariaDB Container 생성 및 관리자 설정</a><a href="chapter03-unit04.html#c3-4-5">STEP 05. MariaDB 접속 및 Database 생성</a><a href="chapter03-unit04.html#c3-4-6">STEP 06. 사용자 계정 생성 및 권한 설정</a><a href="chapter03-unit04.html#c3-4-7">STEP 07. 회원 테이블 생성 및 CRUD</a><a href="chapter03-unit04.html#c3-4-8">STEP 08. Container 중지 및 재시작</a><a href="chapter03-unit04.html#c3-4-9">STEP 09. Container 삭제 및 재생성</a><a href="chapter03-unit04.html#c3-4-10">STEP 10. 데이터 영속성 최종 검증</a><a href="chapter03-unit04.html#c3-4-11">STEP 11. 최종 환경 정리 및 백업 준비</a></details><details><summary>3-5. MariaDB 백업 및 복구</summary><a class="unit-link" href="chapter03-unit05.html#c3-5-1">STEP 01. 기존 MariaDB 환경 확인</a><a class="unit-link" href="chapter03-unit05.html#c3-5-2">STEP 02. 백업 디렉터리 생성</a><a class="unit-link" href="chapter03-unit05.html#c3-5-3">STEP 03. mariadb-dump 논리 백업</a><a class="unit-link" href="chapter03-unit05.html#c3-5-4">STEP 04. SQL 백업 파일 구조 분석</a><a class="unit-link" href="chapter03-unit05.html#c3-5-5">STEP 05. SHA-256 백업 파일 무결성 검증</a><a class="unit-link" href="chapter03-unit05.html#c3-5-6">STEP 06. 복구용 Named Volume 생성</a><a class="unit-link" href="chapter03-unit05.html#c3-5-7">STEP 07. 복구용 MariaDB Container 생성</a><a class="unit-link" href="chapter03-unit05.html#c3-5-8">STEP 08. SQL 백업 파일 복원</a><a class="unit-link" href="chapter03-unit05.html#c3-5-9">STEP 09. 원본 및 복구 데이터 비교 검증</a><a class="unit-link" href="chapter03-unit05.html#c3-5-10">STEP 10. 사용자 계정 및 권한 백업·복구</a><a class="unit-link" href="chapter03-unit05.html#c3-5-11">STEP 11. 복구용 실습 환경 정리</a></details></details><details><summary>Chapter 04. Docker Compose</summary><details><summary>4-1. Docker Compose 개념 및 동작 원리</summary><a href="chapter04-unit01.html#c4-1-1">STEP 01. 기존 서버 환경 및 Docker Compose 설치 상태 확인</a><a href="chapter04-unit01.html#c4-1-2">STEP 02. Docker CLI와 Docker Compose 비교</a><a href="chapter04-unit01.html#c4-1-3">STEP 03. Docker Compose 내부 동작 원리 및 설정 파일 생성</a><a href="chapter04-unit01.html#c4-1-4">STEP 04. Compose Project, Service, Container 관계 이해</a><a href="chapter04-unit01.html#c4-1-5">STEP 05. Docker Compose 리소스 이름 규칙</a><a href="chapter04-unit01.html#c4-1-6">STEP 06. 실습 디렉터리 및 리소스 구성 계획</a></details><details><summary>4-2. YAML 및 Docker Compose 설정 파일 작성</summary><a href="chapter04-unit02.html#c4-2-1">STEP 01. YAML 기본 개념 및 Compose 설정 구조</a><a href="chapter04-unit02.html#c4-2-2">STEP 02. Key, Value, Mapping, Sequence</a><a href="chapter04-unit02.html#c4-2-3">STEP 03. Indentation, Comment, Data Type</a><a href="chapter04-unit02.html#c4-2-4">STEP 04. Quotation 및 Port Mapping</a><a href="chapter04-unit02.html#c4-2-5">STEP 05. Docker Compose 설정 파일 전체 구조</a><a href="chapter04-unit02.html#c4-2-6">STEP 06. 단일 Nginx 서비스 설정 파일 작성</a><a href="chapter04-unit02.html#c4-2-7">STEP 07. Docker Compose 설정 검증</a></details></details><details open=""><summary>Chapter 05. Python Full Stack 프로젝트 개발</summary><details><summary>5-1. 프로젝트 개요 및 시스템 설계</summary><a href="chapter05-unit01.html#c5-1-1">STEP 01. 개발 환경 및 프로젝트 준비</a><a href="chapter05-unit01.html#c5-1-2">STEP 02. 데이터베이스 스키마 분석</a><a href="chapter05-unit01.html#c5-1-3">STEP 03. REST API 및 데이터 전달 구조 설계</a><a href="chapter05-unit01.html#c5-1-4">STEP 04. 프로젝트 디렉터리 구성</a><a href="chapter05-unit01.html#c5-1-5">STEP 05. 환경변수 및 보안 설정 설계</a></details><details><summary>5-2. MariaDB 개발용 데이터베이스 구축</summary><a href="chapter05-unit02.html#c5-2-1">STEP 01. 개발용 MariaDB 구축 환경 및 기존 리소스 확인</a><a href="chapter05-unit02.html#c5-2-2">STEP 02. 신규 MariaDB 컨테이너 및 데이터 볼륨 구성</a><a href="chapter05-unit02.html#c5-2-3">STEP 03. MariaDB 실행 및 접속 확인</a><a href="chapter05-unit02.html#c5-2-4">STEP 04. 기존 SQL 덤프 복원</a><a href="chapter05-unit02.html#c5-2-5">STEP 05. 회원정보 테이블 및 데이터 검증</a><a href="chapter05-unit02.html#c5-2-6">STEP 06. 애플리케이션 전용 DB 계정 및 권한 설정</a><a href="chapter05-unit02.html#c5-2-7">STEP 07. Flask 연동용 환경변수 설정</a><a href="chapter05-unit02.html#c5-2-8">STEP 08. 데이터베이스 접속 및 CRUD 검증</a></details><details open=""><summary>5-3. Flask 백엔드 개발 환경 구축</summary><a href="chapter05-unit03.html#c5-3-1">STEP 01. Python 가상환경 개념 및 개발 환경 확인</a><a href="chapter05-unit03.html#c5-3-2">STEP 02. 프로젝트 전용 venv 생성 및 활성화</a><a href="chapter05-unit03.html#c5-3-3">STEP 03. Flask, PyMySQL, python-dotenv 설치</a><a href="chapter05-unit03.html#c5-3-4">STEP 04. requirements.txt 작성 및 의존성 관리</a><a href="chapter05-unit03.html#c5-3-5">STEP 05. Flask 기본 애플리케이션 작성</a><a href="chapter05-unit03.html#c5-3-6">STEP 06. 객체지향 백엔드 개발 구조 설계</a><a href="chapter05-unit03.html#c5-3-7">STEP 07. 객체지향 기반 백엔드 전체 소스 코드 구현</a><a href="chapter05-unit03.html#c5-3-8">STEP 08. Python 객체 생성 및 MariaDB 연동 검증</a><a href="chapter05-unit03.html#c5-3-9">STEP 09. 백엔드 전체 모듈 통합 확인</a></details><details><summary>5-4. React + Next.js 프론트엔드 개발</summary><a href="chapter05-unit04.html#c5-4-1">STEP 01. Node.js 및 Next.js 프로젝트 구축</a><a href="chapter05-unit04.html#c5-4-2">STEP 02. Next.js 내부 구조 및 컴포넌트 설계</a><a href="chapter05-unit04.html#c5-4-3">STEP 03. Next.js 회원관리 프론트엔드 구현</a><a href="chapter05-unit04.html#c5-4-4">STEP 04. Flask API 연동 및 Next.js 실행</a><a href="chapter05-unit04.html#c5-4-5">STEP 05. 브라우저 CRUD 통합 실습</a></details><details><summary>5-5. 풀스택 운영 설정 및 배포 준비</summary><a href="chapter05-unit05.html#c5-5-1">STEP 01. 개발 서버 종료 및 프로젝트 정리</a><a href="chapter05-unit05.html#c5-5-2">STEP 02. .gitignore 및 민감정보 보호 설정</a><a href="chapter05-unit05.html#c5-5-3">STEP 03. README.md 및 프로젝트 구조 정리</a></details></details><details><summary>Chapter 06. Git 및 GitHub 협업</summary><details><summary>6-1. Git 기본 개념 및 환경 확인</summary><a href="chapter06-unit01.html#c6-1-1">STEP 01. Git과 GitHub의 역할 및 차이점</a><a href="chapter06-unit01.html#c6-1-2">STEP 02. Git 버전 관리 내부 구조</a><a href="chapter06-unit01.html#c6-1-3">STEP 03. 팀장과 팀원의 협업 구조</a><a href="chapter06-unit01.html#c6-1-4">STEP 04. Git 설치 상태 및 도움말 확인</a></details><details><summary>6-2. 로컬 Git 저장소 구축</summary><a href="chapter06-unit02.html#c6-2-1">STEP 01. 프로젝트 상태 확인 및 Git 저장소 초기화</a><a href="chapter06-unit02.html#c6-2-2">STEP 02. .git 내부 저장소 구조 분석</a><a href="chapter06-unit02.html#c6-2-3">STEP 03. Git 사용자 이름 및 이메일 설정</a><a href="chapter06-unit02.html#c6-2-4">STEP 04. .gitignore 및 민감정보 확인</a><a href="chapter06-unit02.html#c6-2-5">STEP 05. Staging Area(스테이징 영역) 등록</a><a href="chapter06-unit02.html#c6-2-6">STEP 06. 최초 Commit(커밋) 생성</a><a href="chapter06-unit02.html#c6-2-7">STEP 07. 커밋 이력 및 저장소 상태 확인</a></details><details><summary>6-3. GitHub 원격 저장소 생성</summary><a href="chapter06-unit03.html#c6-3-1">STEP 01. GitHub 공개 저장소 생성</a><a href="chapter06-unit03.html#c6-3-2">STEP 02. python-fullstack 저장소 설정 확인</a></details><details><summary>6-4. SSH 인증 환경 구성</summary><a href="chapter06-unit04.html#c6-4-1">STEP 01. SSH 인증 원리 및 기존 환경 확인</a><a href="chapter06-unit04.html#c6-4-2">STEP 02. 팀장 SSH 키 생성</a><a href="chapter06-unit04.html#c6-4-3">STEP 03. GitHub 공개키 등록</a><a href="chapter06-unit04.html#c6-4-4">STEP 04. SSH Config(설정 파일) 작성</a><a href="chapter06-unit04.html#c6-4-5">STEP 05. GitHub SSH 인증 검증</a></details><details><summary>6-5. 원격 저장소 연결 및 팀원 초대</summary><a href="chapter06-unit05.html#c6-5-1">STEP 01. Remote(원격 저장소) 연결</a><a href="chapter06-unit05.html#c6-5-2">STEP 02. 최초 Push(업로드)</a><a href="chapter06-unit05.html#c6-5-3">STEP 03. 공개 저장소 접근 확인</a><a href="chapter06-unit05.html#c6-5-4">STEP 04. 로컬 및 원격 저장소 동기화 확인</a><a href="chapter06-unit05.html#c6-5-5">STEP 05. Collaborator(협업자) 초대</a><a href="chapter06-unit05.html#c6-5-6">STEP 06. 팀원 초대 수락 및 권한 확인</a></details><details><summary>6-6. 팀원 개발 환경 구축</summary><a href="chapter06-unit06.html#c6-6-1">STEP 01. Clone(복제) 및 프로젝트 분리</a><a href="chapter06-unit06.html#c6-6-2">STEP 02. 팀원 Git 사용자 정보 설정</a><a href="chapter06-unit06.html#c6-6-3">STEP 03. 팀원 저장소 및 원격 연결 확인</a><a href="chapter06-unit06.html#c6-6-4">STEP 04. HTTPS 및 PAT(개인 액세스 토큰) 인증 준비</a></details><details><summary>6-7. 기능 브랜치 개발 및 Push</summary><a href="chapter06-unit07.html#c6-7-1">STEP 01. Branch(브랜치) 개념 및 현재 상태 확인</a><a href="chapter06-unit07.html#c6-7-2">STEP 02. feature/member-search 브랜치 생성</a><a href="chapter06-unit07.html#c6-7-3">STEP 03. 회원 검색 기능 설계</a><a href="chapter06-unit07.html#c6-7-4">STEP 04. MemberDashboard.js 수정</a><a href="chapter06-unit07.html#c6-7-5">STEP 05. 변경 코드 및 문법 검증</a><a href="chapter06-unit07.html#c6-7-6">STEP 06. 팀원 백엔드 개발 환경 구성</a><a href="chapter06-unit07.html#c6-7-7">STEP 07. 팀원 프론트엔드 개발 환경 구성</a><a href="chapter06-unit07.html#c6-7-8">STEP 08. 브라우저 회원 검색 기능 검증</a><a href="chapter06-unit07.html#c6-7-9">STEP 09. 변경 사항 Commit</a><a href="chapter06-unit07.html#c6-7-10">STEP 10. HTTPS 인증 및 기능 브랜치 Push</a></details><details><summary>6-8. Pull Request 및 코드 리뷰</summary><a href="chapter06-unit08.html#c6-8-1">STEP 01. Pull Request(병합 요청) 개념</a><a href="chapter06-unit08.html#c6-8-2">STEP 02. 팀원 Pull Request 생성</a><a href="chapter06-unit08.html#c6-8-3">STEP 03. 팀장 Pull Request 확인</a><a href="chapter06-unit08.html#c6-8-4">STEP 04. Commits(커밋 이력) 확인</a><a href="chapter06-unit08.html#c6-8-5">STEP 05. Files changed(변경 파일) 분석</a><a href="chapter06-unit08.html#c6-8-6">STEP 06. Review Comment(검토 의견) 작성</a><a href="chapter06-unit08.html#c6-8-7">STEP 07. Request changes(변경 요청)</a></details><details><summary>6-9. 코드 수정, 승인 및 병합</summary><a href="chapter06-unit09.html#c6-9-1">STEP 01. 팀원 검토 의견 확인</a><a href="chapter06-unit09.html#c6-9-2">STEP 02. 회원 검색 코드 개선</a><a href="chapter06-unit09.html#c6-9-3">STEP 03. 수정 코드 검증 및 추가 Commit</a><a href="chapter06-unit09.html#c6-9-4">STEP 04. 추가 Push 및 Pull Request 갱신</a><a href="chapter06-unit09.html#c6-9-5">STEP 05. 팀장 재검토 및 Approve(승인)</a><a href="chapter06-unit09.html#c6-9-6">STEP 06. Merge(병합) 및 원격 브랜치 정리</a><a href="chapter06-unit09.html#c6-9-7">STEP 07. 팀장 로컬 저장소 동기화</a><a href="chapter06-unit09.html#c6-9-8">STEP 08. 팀원 로컬 저장소 동기화</a><a href="chapter06-unit09.html#c6-9-9">STEP 09. 불필요한 브랜치 정리 및 최종 검증</a></details><details><summary>6-10. 브랜치 보호 정책</summary><a href="chapter06-unit10.html#c6-10-1">STEP 01. Branch Protection(브랜치 보호) 필요성</a><a href="chapter06-unit10.html#c6-10-2">STEP 02. GitHub 브랜치 보호 설정 화면</a><a href="chapter06-unit10.html#c6-10-3">STEP 03. main 브랜치 보호 규칙 구성</a><a href="chapter06-unit10.html#c6-10-4">STEP 04. Pull Request 및 승인 필수 정책</a><a href="chapter06-unit10.html#c6-10-5">STEP 05. 보호 규칙 저장 및 적용 상태 확인</a></details><details><summary>6-11. GitHub 협업과 CI/CD 연결</summary><a href="chapter06-unit11.html#c6-11-1">STEP 01. GitHub 저장소 및 프로젝트 상태 확인</a><a href="chapter06-unit11.html#c6-11-2">STEP 02. 백엔드·프론트엔드 의존성 확인</a><a href="chapter06-unit11.html#c6-11-3">STEP 03. Docker 및 Docker Compose 환경 확인</a><a href="chapter06-unit11.html#c6-11-4">STEP 04. 기존 컨테이너 및 이미지 확인</a><a href="chapter06-unit11.html#c6-11-5">STEP 05. GitHub Actions Runner 환경 확인</a><a href="chapter06-unit11.html#c6-11-6">STEP 06. GitHub Actions 설정 화면 확인</a><a href="chapter06-unit11.html#c6-11-7">STEP 07. 컨테이너 배포 준비 상태 확인</a></details><details><summary>6-12. 협업 종합 정리</summary><a href="chapter06-unit12.html#c6-12-1">STEP 01. 팀장 및 팀원 전체 협업 흐름 정리</a><a href="chapter06-unit12.html#c6-12-2">STEP 02. GitHub 협업에서 Docker 배포로 연결</a></details></details><details><summary>Chapter 07. Docker 기반 Full Stack 애플리케이션 배포</summary><details><summary>7-1. Full Stack 컨테이너 배포 설계</summary><a href="chapter07-unit01.html#c7-1-1">STEP 01. 기존 개발 환경과 배포 환경 비교 및 포트 확인</a><a href="chapter07-unit01.html#c7-1-2">STEP 02. 컨테이너 네트워크 및 포트 설계</a><a href="chapter07-unit01.html#c7-1-3">STEP 03. 프로젝트 배포 파일 구조 설계</a></details><details><summary>7-2. Flask + Gunicorn 백엔드 이미지 구축</summary><a href="chapter07-unit02.html#c7-2-1">STEP 01. requirements-prod.txt 작성</a><a href="chapter07-unit02.html#c7-2-2">STEP 02. Dockerfile 및 .dockerignore 작성</a><a href="chapter07-unit02.html#c7-2-3">STEP 03. 백엔드 Docker 이미지 빌드</a><a href="chapter07-unit02.html#c7-2-4">STEP 04. 백엔드 컨테이너 실행 및 MariaDB 연동</a></details><details><summary>7-3. Next.js 프론트엔드 이미지 구축</summary><a href="chapter07-unit03.html#c7-3-1">STEP 01. 기존 프론트엔드 설정 확인</a><a href="chapter07-unit03.html#c7-3-2">STEP 02. Multi-stage Build(다단계 빌드) Dockerfile 작성</a><a href="chapter07-unit03.html#c7-3-3">STEP 03. 프론트엔드 Docker 이미지 빌드</a><a href="chapter07-unit03.html#c7-3-4">STEP 04. 프론트엔드 컨테이너 실행 및 백엔드 연동</a></details><details><summary>7-4. Nginx Reverse Proxy 구축</summary><a href="chapter07-unit04.html#c7-4-1">STEP 01. 포트 확인 및 설정 환경 준비</a><a href="chapter07-unit04.html#c7-4-2">STEP 02. nginx/default.conf 작성</a><a href="chapter07-unit04.html#c7-4-3">STEP 03. Nginx 컨테이너 실행 및 통합 통신 검증</a></details><details><summary>7-5. Docker Compose 통합 배포 환경 구성</summary><a href="chapter07-unit05.html#c7-5-1">STEP 01. MariaDB 초기화 SQL 작성</a><a href="chapter07-unit05.html#c7-5-2">STEP 02. 운영 환경변수 및 Secret 구성</a><a href="chapter07-unit05.html#c7-5-3">STEP 03. compose.yaml 전체 작성</a><a href="chapter07-unit05.html#c7-5-4">STEP 04. Docker Compose 설정 검증</a></details><details><summary>7-6. Docker Compose 통합 서비스 배포</summary><a href="chapter07-unit06.html#c7-6-1">STEP 01. 기존 개별 실습 컨테이너 정리</a><a href="chapter07-unit06.html#c7-6-2">STEP 02. Docker Compose 통합 이미지 빌드</a><a href="chapter07-unit06.html#c7-6-3">STEP 03. 전체 서비스 실행</a><a href="chapter07-unit06.html#c7-6-4">STEP 04. Health Check(상태 검사) 및 데이터베이스 검증</a><a href="chapter07-unit06.html#c7-6-5">STEP 05. 회원관리 CRUD 통합 실습</a><a href="chapter07-unit06.html#c7-6-6">STEP 06. 재배포 및 데이터 영속성 검증</a></details><details><summary>7-7. 배포 설정 GitHub 등록 및 협업</summary><a href="chapter07-unit07.html#c7-7-1">STEP 01. 변경 파일 및 민감정보 보안 검토</a><a href="chapter07-unit07.html#c7-7-2">STEP 02. README.md 운영 배포 문서 작성</a><a href="chapter07-unit07.html#c7-7-3">STEP 03. 배포 설정 Commit 및 Push</a><a href="chapter07-unit07.html#c7-7-4">STEP 04. Pull Request 생성</a><a href="chapter07-unit07.html#c7-7-5">STEP 05. 팀원 코드 검토 및 승인</a><a href="chapter07-unit07.html#c7-7-6">STEP 06. Pull Request 병합</a><a href="chapter07-unit07.html#c7-7-7">STEP 07. 팀장 및 팀원 저장소 동기화</a></details></details><details><summary>Chapter 08. Portainer(컨테이너 통합 관리)</summary><details><summary>8-1. Portainer 설치 전 환경 검증</summary><a href="chapter08-unit01.html#c8-1-1">STEP 01. 기존 Docker 환경 및 서비스 상태 확인</a></details><details><summary>8-2. Portainer 설치 및 초기 설정</summary><a href="chapter08-unit02.html#c8-2-1">STEP 01. Portainer CE 설치 및 실행</a><a href="chapter08-unit02.html#c8-2-2">STEP 02. HTTPS 접속 및 관리자 계정 생성</a><a href="chapter08-unit02.html#c8-2-3">STEP 03. Docker 관리 환경 연결</a></details><details><summary>8-3. Portainer 기능별 관리 실습</summary><a href="chapter08-unit03.html#c8-3-1">STEP 01. Dashboard(대시보드) 분석</a><a href="chapter08-unit03.html#c8-3-2">STEP 02. Containers(컨테이너) 관리</a><a href="chapter08-unit03.html#c8-3-3">STEP 03. Images(이미지) 관리</a><a href="chapter08-unit03.html#c8-3-4">STEP 04. Networks(네트워크) 관리</a><a href="chapter08-unit03.html#c8-3-5">STEP 05. Volumes(볼륨) 관리</a><a href="chapter08-unit03.html#c8-3-6">STEP 06. Stacks(스택) 관리</a><a href="chapter08-unit03.html#c8-3-7">STEP 07. Events(이벤트) 관리</a><a href="chapter08-unit03.html#c8-3-8">STEP 08. Host(호스트) 정보 관리</a></details></details><details><summary>Chapter 09. GitHub Actions 및 GHCR</summary><details><summary>9-1. GitHub Actions 기본 개념 및 첫 번째 Workflow 실행</summary><a href="chapter09-unit01.html#c9-1-1">STEP 01. GitHub 저장소 상태 검증</a><a href="chapter09-unit01.html#c9-1-2">STEP 02. GitHub Actions 실행 환경 설정 검증</a><a href="chapter09-unit01.html#c9-1-3">STEP 03. 첫 번째 Workflow 작성 및 실행</a></details><details><summary>9-2. CI Workflow 구축</summary><a href="chapter09-unit02.html#c9-2-1">STEP 01. CI 설정 및 YAML 작성</a></details><details><summary>9-3. 실제 CI 실행 결과 분석 및 소스 코드 수정</summary><a href="chapter09-unit03.html#c9-3-1">STEP 01. 실패한 CI 분석</a><a href="chapter09-unit03.html#c9-3-2">STEP 02. CI 재실행 검증</a></details><details><summary>9-4. Pull Request와 CI 자동 검증 연동</summary><a href="chapter09-unit04.html#c9-4-1">STEP 01. PR #3 작성 및 승인</a></details><details><summary>9-5. Ruleset 및 필수 검사 설정</summary><a href="chapter09-unit05.html#c9-5-1">STEP 01. main 브랜치 보호</a></details><details><summary>9-6. GHCR 개념 및 활용</summary><a href="chapter09-unit06.html#c9-6-1">STEP 01. Registry 환경 및 인증</a><a href="chapter09-unit06.html#c9-6-2">STEP 02. 수동 이미지 등록 및 검증</a></details><details><summary>9-7. Docker 이미지 자동 빌드 및 GHCR 등록</summary><a href="chapter09-unit07.html#c9-7-1">STEP 01. 패키지 권한 및 Workflow 수정</a><a href="chapter09-unit07.html#c9-7-2">STEP 02. PR #4 및 자동 등록</a><a href="chapter09-unit07.html#c9-7-3">STEP 03. GHCR 이미지 기반 배포</a></details></details><details><summary>Chapter 10. Kubernetes(K3s)</summary><details><summary>10-1. Kubernetes 개념 및 전체 아키텍처</summary><a href="chapter10-unit01.html#c10-1-1">STEP 01. Docker Compose와 Kubernetes의 차이</a><a href="chapter10-unit01.html#c10-1-2">STEP 02. Kubernetes와 K3s의 관계</a><a href="chapter10-unit01.html#c10-1-3">STEP 03. K3s 설치 전 서버 환경 확인</a></details><details><summary>10-2. K3s 설치 및 클러스터 구축</summary><a href="chapter10-unit02.html#c10-2-1">STEP 01. 설치 환경 최종 점검</a><a href="chapter10-unit02.html#c10-2-2">STEP 02. K3s 설정 파일 작성 및 설치</a><a href="chapter10-unit02.html#c10-2-3">STEP 03. 클러스터 내부 구성 요소 검증</a></details><details><summary>10-3. Pod 생성 및 내부 구조</summary><a href="chapter10-unit03.html#c10-3-1">STEP 01. Pod 선언과 생성</a><a href="chapter10-unit03.html#c10-3-2">STEP 02. Pod 내부 및 포트 전달</a><a href="chapter10-unit03.html#c10-3-3">STEP 03. Pod 생명주기</a></details><details><summary>10-4. Deployment 및 ReplicaSet</summary><a href="chapter10-unit04.html#c10-4-1">STEP 01. Deployment 생성과 복제본 관리</a><a href="chapter10-unit04.html#c10-4-2">STEP 02. Rolling Update 및 Rollback</a></details><details><summary>10-5. Service 및 Ingress</summary><a href="chapter10-unit05.html#c10-5-1">STEP 01. ClusterIP와 EndpointSlice</a><a href="chapter10-unit05.html#c10-5-2">STEP 02. NodePort 외부 접속</a><a href="chapter10-unit05.html#c10-5-3">STEP 03. Helm 및 Traefik 설치</a><a href="chapter10-unit05.html#c10-5-4">STEP 04. Ingress 라우팅 검증</a></details><details><summary>10-6. ConfigMap 및 Secret</summary><a href="chapter10-unit06.html#c10-6-1">STEP 01. ConfigMap 환경변수와 파일</a><a href="chapter10-unit06.html#c10-6-2">STEP 02. Secret 구성 및 사용</a></details><details><summary>10-7. StorageClass · PV · PVC</summary><a href="chapter10-unit07.html#c10-7-1">STEP 01. StorageClass 및 PVC 생성</a><a href="chapter10-unit07.html#c10-7-2">STEP 02. PV 연결 및 Retain 정책</a><a href="chapter10-unit07.html#c10-7-3">STEP 03. 데이터 영속성 최종 검증</a></details><details><summary>10-8. GHCR Private Registry 인증</summary><a href="chapter10-unit08.html#c10-8-1">STEP 01. 임시 인증 디렉터리 준비</a><a href="chapter10-unit08.html#c10-8-2">STEP 02. Secret 생성 및 이미지 Pull</a><a href="chapter10-unit08.html#c10-8-3">STEP 03. 비루트 실행 및 보안 검증</a></details><details><summary>10-9. python-fullstack Kubernetes 배포</summary><a href="chapter10-unit09.html#c10-9-1">STEP 01. 기존 프로젝트 및 환경 분석</a><a href="chapter10-unit09.html#c10-9-2">STEP 02. ConfigMap과 DB Secret</a><a href="chapter10-unit09.html#c10-9-3">STEP 03. MariaDB Deployment 및 Service</a><a href="chapter10-unit09.html#c10-9-4">STEP 04. Backend 배포 및 연결 검증</a><a href="chapter10-unit09.html#c10-9-5">STEP 05. Frontend 배포 및 내부 API</a><a href="chapter10-unit09.html#c10-9-6">STEP 06. Ingress와 NodePort 외부 접속</a><a href="chapter10-unit09.html#c10-9-7">STEP 07. CRUD 및 DB 영속성</a><a href="chapter10-unit09.html#c10-9-8">STEP 08. NetworkPolicy 및 최종 검증</a></details><details><summary>10-10. Scale · Rolling Update · HPA</summary><a href="chapter10-unit10.html#c10-10-1">STEP 01. Backend 수동 확장 및 부하 분산</a><a href="chapter10-unit10.html#c10-10-2">STEP 02. Frontend 확장 및 축소</a><a href="chapter10-unit10.html#c10-10-3">STEP 03. Rolling Update 및 이미지 검증</a><a href="chapter10-unit10.html#c10-10-4">STEP 04. Rollback 및 선언 파일 비교</a><a href="chapter10-unit10.html#c10-10-5">STEP 05. HPA 구성과 Metrics Server</a><a href="chapter10-unit10.html#c10-10-6">STEP 06. 자동 확장·축소 및 운영 상태 복구</a></details></details><details><summary>Chapter 11. Full Stack 기능 확장</summary><details><summary>11-1. GitHub 협업 환경 재구성</summary><a href="chapter11-unit01.html#c11-1-1">STEP 01. 조장·조원 작업 환경 확인</a><a href="chapter11-unit01.html#c11-1-2">STEP 02. SSH 인증 별칭 설정</a><a href="chapter11-unit01.html#c11-1-3">STEP 03. 원격 저장소 및 main 동기화</a></details><details><summary>11-2. 조원 전용 Docker Compose 개발 환경</summary><a href="chapter11-unit02.html#c11-2-1">STEP 01. 환경 점검 및 Override</a><a href="chapter11-unit02.html#c11-2-2">STEP 02. Secret 권한 및 병합 검증</a><a href="chapter11-unit02.html#c11-2-3">STEP 03. 이미지 빌드 및 개발 환경 실행</a></details><details><summary>11-3. Issue 등록 및 인증 기능 설계</summary><a href="chapter11-unit03.html#c11-3-1">STEP 01. Issue 및 feature/auth</a></details><details><summary>11-4. MariaDB 인증 테이블 및 Migration</summary><a href="chapter11-unit04.html#c11-4-1">STEP 01. 인증 스키마 확장</a></details><details><summary>11-5. Backend 회원가입 및 로그인 개발</summary><a href="chapter11-unit05.html#c11-5-1">STEP 01. Repository 및 Service</a><a href="chapter11-unit05.html#c11-5-2">STEP 02. Route 및 애플리케이션 연결</a><a href="chapter11-unit05.html#c11-5-3">STEP 03. 인증 API 검증</a></details><details><summary>11-6. Frontend 인증 화면 개발</summary><a href="chapter11-unit06.html#c11-6-1">STEP 01. API 모듈과 인증 Hook 및 폼</a><a href="chapter11-unit06.html#c11-6-2">STEP 02. 대시보드 및 스타일 연결</a><a href="chapter11-unit06.html#c11-6-3">STEP 03. 빌드 및 브라우저 통합 검증</a></details><details><summary>11-7. 관리자 권한 및 개인정보 수정</summary><a href="chapter11-unit07.html#c11-7-1">STEP 01. 관리자 권한 부여</a><a href="chapter11-unit07.html#c11-7-2">STEP 02. 개인정보 수정 API 및 Hook</a><a href="chapter11-unit07.html#c11-7-3">STEP 03. 개인정보 수정 화면 통합</a></details><details><summary>11-8. 통합 테스트 및 GitHub PR 협업</summary><a href="chapter11-unit08.html#c11-8-1">STEP 01. 초기화 SQL 및 공통 Compose 설정</a><a href="chapter11-unit08.html#c11-8-2">STEP 02. Commit 및 PR 생성</a><a href="chapter11-unit08.html#c11-8-3">STEP 03. 승인 및 main 병합</a></details></details><details><summary>Chapter 12. Kubernetes CI/CD 자동 배포</summary><details><summary>12-1. CI/CD 전체 아키텍처 및 배포 전략</summary><a href="chapter12-unit01.html#c12-1-1">STEP 01. CI와 CD의 개념 및 필요성</a><a href="chapter12-unit01.html#c12-1-2">STEP 02. GitHub Actions · GHCR · Runner · K3s 연결 구조</a></details><details><summary>12-2. GitHub Actions CI 및 GHCR 이미지 확인</summary><a href="chapter12-unit02.html#c12-2-1">STEP 01. PR #6 병합 및 CI #11 실행 결과</a><a href="chapter12-unit02.html#c12-2-2">STEP 02. GHCR 이미지 태그 확인 및 조장 소스 동기화</a></details><details><summary>12-3. Kubernetes MariaDB 백업 및 Migration</summary><a href="chapter12-unit03.html#c12-3-1">STEP 01. 기존 MariaDB 데이터 백업</a><a href="chapter12-unit03.html#c12-3-2">STEP 02. 인증 스키마 Migration 및 기존 회원 데이터 검증</a></details><details><summary>12-4. HTTPS 및 TLS 인증서 설정</summary><a href="chapter12-unit04.html#c12-4-1">STEP 01. 기존 ConfigMap 및 Ingress 확인</a><a href="chapter12-unit04.html#c12-4-2">STEP 02. 인증 환경변수 추가</a><a href="chapter12-unit04.html#c12-4-3">STEP 03. TLS 인증서 생성 및 Secret 등록</a><a href="chapter12-unit04.html#c12-4-4">STEP 04. HTTPS Ingress 적용</a></details><details><summary>12-5. 신규 이미지 수동 배포 및 서비스 검증</summary><a href="chapter12-unit05.html#c12-5-1">STEP 01. Backend·Frontend 이미지 변경</a><a href="chapter12-unit05.html#c12-5-2">STEP 02. Rolling Update 및 배포 상태 확인</a><a href="chapter12-unit05.html#c12-5-3">STEP 03. HTTPS 접속 및 Windows 인증서 등록</a><a href="chapter12-unit05.html#c12-5-4">STEP 04. Traefik 기본 인증서 문제 분석</a><a href="chapter12-unit05.html#c12-5-5">STEP 05. Helm File Provider 설정 및 적용</a><a href="chapter12-unit05.html#c12-5-6">STEP 06. HTTPS 인증서 최종 검증</a><a href="chapter12-unit05.html#c12-5-7">STEP 07. 회원가입·로그인·관리자 기능 검증</a></details><details><summary>12-6. Self-hosted Runner 및 RBAC 권한 설정</summary><a href="chapter12-unit06.html#c12-6-1">STEP 01. Runner 필요성 및 전용 Linux 계정 생성</a><a href="chapter12-unit06.html#c12-6-2">STEP 02. GitHub Runner 설치 및 무결성 검증</a><a href="chapter12-unit06.html#c12-6-3">STEP 03. Runner 등록 및 연결 확인</a><a href="chapter12-unit06.html#c12-6-4">STEP 04. ServiceAccount · Role · RoleBinding 작성</a><a href="chapter12-unit06.html#c12-6-5">STEP 05. Runner 전용 Kubeconfig 생성</a><a href="chapter12-unit06.html#c12-6-6">STEP 06. 최소 권한 및 Kubernetes 접근 검증</a></details><details><summary>12-7. GitHub Actions CD Workflow 작성</summary><a href="chapter12-unit07.html#c12-7-1">STEP 01. 기존 CI Workflow 분석</a><a href="chapter12-unit07.html#c12-7-2">STEP 02. Kubernetes 자동 배포 Job 추가</a><a href="chapter12-unit07.html#c12-7-3">STEP 03. Branch Protection 및 feature 브랜치 Push</a><a href="chapter12-unit07.html#c12-7-4">STEP 04. PR #7 생성·검토·병합</a></details><details><summary>12-8. Kubernetes 자동 배포 및 결과 검증</summary><a href="chapter12-unit08.html#c12-8-1">STEP 01. GitHub Actions 자동 배포 실행</a><a href="chapter12-unit08.html#c12-8-2">STEP 02. GHCR 이미지 및 Kubernetes 배포 결과 확인</a><a href="chapter12-unit08.html#c12-8-3">STEP 03. 브라우저 최종 서비스 검증</a></details><details><summary>12-9. Runner 등록 해제 및 Jenkins 실습 준비</summary><a href="chapter12-unit09.html#c12-9-1">STEP 01. Self-hosted Runner 등록 해제</a><a href="chapter12-unit09.html#c12-9-2">STEP 02. 로컬 인증정보 및 배포 권한 정리</a><a href="chapter12-unit09.html#c12-9-3">STEP 03. GitHub Actions CD 비활성화</a><a href="chapter12-unit09.html#c12-9-4">STEP 04. PR #8 병합 및 기존 CI 유지 확인</a></details></details><details><summary>Chapter 13. Jenkins CI/CD 구축</summary><details><summary>13-1. Jenkins 개념 및 아키텍처</summary><a href="chapter13-unit01.html#c13-1-1">STEP 01. GitHub Actions와 Jenkins 비교</a><a href="chapter13-unit01.html#c13-1-2">STEP 02. Jenkins 핵심 구성 요소</a><a href="chapter13-unit01.html#c13-1-3">STEP 03. 전체 학습 목차</a></details><details><summary>13-2. Docker 기반 Jenkins 설치</summary><a href="chapter13-unit02.html#c13-2-1">STEP 01. Jenkins 설치 환경 구성</a><a href="chapter13-unit02.html#c13-2-2">STEP 02. 설치 디렉터리 생성 및 포트 확인</a><a href="chapter13-unit02.html#c13-2-3">STEP 03. Compose 설정 작성 및 검증</a><a href="chapter13-unit02.html#c13-2-4">STEP 04. 이미지 다운로드 및 컨테이너 실행</a><a href="chapter13-unit02.html#c13-2-5">STEP 05. 실행 환경 및 저장소 검증</a><a href="chapter13-unit02.html#c13-2-6">STEP 06. SSH 터널 및 브라우저 접속</a></details><details><summary>13-3. Jenkins 초기 설정 및 플러그인 설치</summary><a href="chapter13-unit03.html#c13-3-1">STEP 01. 초기 관리자 인증</a><a href="chapter13-unit03.html#c13-3-2">STEP 02. 플러그인 이론 및 설치 방식</a><a href="chapter13-unit03.html#c13-3-3">STEP 03. 추천 플러그인 설치</a><a href="chapter13-unit03.html#c13-3-4">STEP 04. 관리자 계정 생성</a><a href="chapter13-unit03.html#c13-3-5">STEP 05. Jenkins URL 설정</a><a href="chapter13-unit03.html#c13-3-6">STEP 06. Dashboard 구조 분석</a><a href="chapter13-unit03.html#c13-3-7">STEP 07. AI Vision 필수 플러그인 확인</a><a href="chapter13-unit03.html#c13-3-8">STEP 08. 보안 및 시스템 설정</a><a href="chapter13-unit03.html#c13-3-9">STEP 09. 최종 초기 설정 검증</a></details><details><summary>13-4. Credentials 인증 설정</summary><a href="chapter13-unit04.html#c13-4-1">STEP 01. 인증 정보 분리 및 GitHub 소스 인증</a><a href="chapter13-unit04.html#c13-4-2">STEP 02. GHCR Push 토큰 생성</a><a href="chapter13-unit04.html#c13-4-3">STEP 03. GHCR 인증 정보 등록</a><a href="chapter13-unit04.html#c13-4-4">STEP 04. Kubernetes ServiceAccount 및 RBAC</a><a href="chapter13-unit04.html#c13-4-5">STEP 05. Jenkins 네트워크 및 UFW 방화벽</a><a href="chapter13-unit04.html#c13-4-6">STEP 06. 단기 토큰 및 Kubernetes 인증 검증</a><a href="chapter13-unit04.html#c13-4-7">STEP 07. Jenkins 데이터 백업</a><a href="chapter13-unit04.html#c13-4-8">STEP 08. Jenkins 사용자 정의 이미지</a><a href="chapter13-unit04.html#c13-4-9">STEP 09. Kubernetes 배포용 Credentials 등록</a></details><details><summary>13-5. GitHub 연동 및 사용자 권한 분리</summary><a href="chapter13-unit05.html#c13-5-1">STEP 01. GitHub·Jenkins 계정 및 권한 구조</a><a href="chapter13-unit05.html#c13-5-2">STEP 02. Role-Based Authorization Strategy 설치</a><a href="chapter13-unit05.html#c13-5-3">STEP 03. 팀장·팀원 계정 생성</a><a href="chapter13-unit05.html#c13-5-4">STEP 04. Jenkins 보안 및 역할 기반 접근 제어</a><a href="chapter13-unit05.html#c13-5-5">STEP 05. Global Roles 생성</a><a href="chapter13-unit05.html#c13-5-6">STEP 06. Assign Roles 역할 할당</a><a href="chapter13-unit05.html#c13-5-7">STEP 07. GitHub 연동 및 Pipeline 생성</a></details><details><summary>13-6. Jenkinsfile 작성 및 Pipeline 구성</summary><a href="chapter13-unit06.html#c13-6-1">STEP 01. 기존 GitHub 저장소 및 개발 환경 확인</a><a href="chapter13-unit06.html#c13-6-2">STEP 02. Docker Socket 연결 및 그룹 권한 설정</a><a href="chapter13-unit06.html#c13-6-3">STEP 03. Declarative Pipeline 문법 및 동작 원리</a><a href="chapter13-unit06.html#c13-6-4">STEP 04. Jenkinsfile 전체 작성 및 설정 분석</a><a href="chapter13-unit06.html#c13-6-5">STEP 05. Git Commit 및 Push</a><a href="chapter13-unit06.html#c13-6-6">STEP 06. Pull Request 검토 및 병합</a><a href="chapter13-unit06.html#c13-6-7">STEP 07. Jenkins Executor 설정 및 최초 빌드</a></details><details><summary>13-7. Docker Build 및 GHCR Push</summary><a href="chapter13-unit07.html#c13-7-1">STEP 01. Checkout 및 이미지 태그 생성</a><a href="chapter13-unit07.html#c13-7-2">STEP 02. Backend Validation</a><a href="chapter13-unit07.html#c13-7-3">STEP 03. Frontend Validation</a><a href="chapter13-unit07.html#c13-7-4">STEP 04. Backend Docker Build</a><a href="chapter13-unit07.html#c13-7-5">STEP 05. Frontend Docker Build</a><a href="chapter13-unit07.html#c13-7-6">STEP 06. GHCR 인증 및 이미지 Push</a><a href="chapter13-unit07.html#c13-7-7">STEP 07. 이미지 Tag 및 Digest 확인</a></details><details><summary>13-8. Kubernetes 배포 및 서비스 검증</summary><a href="chapter13-unit08.html#c13-8-1">STEP 01. 팀장 배포 승인</a><a href="chapter13-unit08.html#c13-8-2">STEP 02. Kubernetes 인증 정보 연결</a><a href="chapter13-unit08.html#c13-8-3">STEP 03. Backend Rolling Update</a><a href="chapter13-unit08.html#c13-8-4">STEP 04. Frontend Rolling Update</a><a href="chapter13-unit08.html#c13-8-5">STEP 05. Deployment 및 Pod 상태 검증</a><a href="chapter13-unit08.html#c13-8-6">STEP 06. 웹 서비스 및 기존 데이터 유지 확인</a><a href="chapter13-unit08.html#c13-8-7">STEP 07. Pipeline 최종 실행 결과 분석</a></details><details><summary>13-9. GitHub Actions와 Jenkins 비교</summary><a href="chapter13-unit09.html#c13-9-1">STEP 01. 전체 CI/CD 아키텍처 비교</a><a href="chapter13-unit09.html#c13-9-2">STEP 02. Workflow와 Jenkinsfile 비교</a><a href="chapter13-unit09.html#c13-9-3">STEP 03. Runner와 Executor 비교</a><a href="chapter13-unit09.html#c13-9-4">STEP 04. Secrets와 Credentials 비교</a><a href="chapter13-unit09.html#c13-9-5">STEP 05. 자동 실행과 수동 실행 비교</a><a href="chapter13-unit09.html#c13-9-6">STEP 06. 배포 승인 및 보안 구조 비교</a><a href="chapter13-unit09.html#c13-9-7">STEP 07. AI Vision 개발 프로젝트 적용 방안</a></details><details><summary>13-10. 팀장·팀원 CI/CD 통합 협업 실습</summary><a href="chapter13-unit10.html#c13-10-1">STEP 01. 최신 main 동기화</a><a href="chapter13-unit10.html#c13-10-2">STEP 02. Feature Branch 생성</a><a href="chapter13-unit10.html#c13-10-3">STEP 03. AI Vision 웹 화면 수정</a><a href="chapter13-unit10.html#c13-10-4">STEP 04. Commit 및 Push</a><a href="chapter13-unit10.html#c13-10-5">STEP 05. Pull Request 생성</a><a href="chapter13-unit10.html#c13-10-6">STEP 06. CI 결과 확인 및 Review·Merge</a><a href="chapter13-unit10.html#c13-10-7">STEP 07. Jenkins 접근 권한 확인</a><a href="chapter13-unit10.html#c13-10-8">STEP 08. Jenkins Build #4 실행</a><a href="chapter13-unit10.html#c13-10-9">STEP 09. GHCR Push 및 배포 승인</a><a href="chapter13-unit10.html#c13-10-10">STEP 10. Kubernetes 배포 및 웹 서비스 검증</a></details></details></aside><main><div class="crumb">Chapter 05 / 단원 5-3</div><h1>Chapter 05. Python Full Stack 프로젝트 개발</h1><h2>5-3. Flask 백엔드 개발 환경 구축</h2><p>학생별 계정과 경로 사용 · nano 전체 교체: Alt+T, 붙여넣기, Ctrl+O, Enter, Ctrl+X, cat 확인</p><article id="c5-3-1"><div class="eyebrow">STEP 01</div><h2>Python 가상환경 개념 및 개발 환경 확인</h2><section><h3>01 <b>OBJECTIVE — 교육 목적</b></h3><p>Python 버전과 venv 패키지 설치 상태, .env 파일 권한을 확인한다.</p></section><section><h3>02 <b>THEORY — 이론 및 동작 원리</b></h3><figure class="step-topology" data-step="5-3-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 245" role="img" aria-label="Python 실행 환경 확인" style="width:100%;height:auto;max-width:900px"><defs><marker id="topo-c5-3-1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/></marker></defs><rect x="8" y="8" width="744" height="229" rx="12" fill="#f8fafc" stroke="#cbd5e1"/><text x="380" y="36" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Python 실행 환경 확인</text><rect x="22" y="65" width="160" height="94" rx="8" fill="#eff6ff" stroke="#64748b" stroke-width="1.5"/><text x="102" y="100" text-anchor="middle" font-size="12" fill="#0f172a">Ubuntu</text><path d="M182 112 H203" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" /><rect x="207" y="65" width="160" height="94" rx="8" fill="#eff6ff" stroke="#64748b" stroke-width="1.5"/><text x="287" y="100" text-anchor="middle" font-size="12" fill="#0f172a">시스템 Python</text><path d="M367 112 H388" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" /><rect x="392" y="65" width="160" height="94" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="3"/><text x="472" y="100" text-anchor="middle" font-size="12" fill="#0f172a">python3-venv</text><text x="472" y="150" text-anchor="middle" font-size="11" fill="#b91c1c">현재 STEP 핵심</text><path d="M552 112 H573" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" /><rect x="577" y="65" width="160" height="94" rx="8" fill="#eff6ff" stroke="#64748b" stroke-width="1.5"/><text x="657" y="100" text-anchor="middle" font-size="12" fill="#0f172a">프로젝트 환경 준비</text><text x="380" y="199" text-anchor="middle" font-size="12" fill="#475569">점선: 구성 관계 (실행 순서 아님)</text></svg><figcaption>그림 3390. STEP 5-3-1 토폴로지 — Python 실행 환경 확인 (개념도)</figcaption><p>이 단계는 설치 상태를 확인합니다.</p></figure><h4>가상환경의 필요성과 시스템 Python 보호</h4><p>venv(가상환경)는 프로젝트별 패키지 설치 경로를 분리한다. 시스템 Python과 JupyterHub의 패키지를 변경하지 않고 백엔드 의존성을 관리한다.</p><h4>핵심 이론 및 실습과의 연결</h4><p>가상환경은 프로젝트별 Python 패키지 설치 경로를 분리한다. 시스템 Python을 직접 수정하지 않아 다른 프로젝트와 의존성 충돌을 줄인다. 컨테이너와 달리 커널이나 프로세스 격리를 제공하지 않는다.</p><h4>핵심 용어 설명</h4><table><thead><tr><th>핵심 용어</th><th>의미 및 역할</th></tr></thead><tbody><tr><td>venv(가상환경)</td><td>Python 패키지 환경 분리</td></tr><tr><td>Interpreter(인터프리터)</td><td>Python 실행기</td></tr><tr><td>pip(패키지 설치 도구)</td><td>의존성 설치</td></tr></tbody></table><h4>기능 및 확인 항목 비교</h4><table><thead><tr><th>항목</th><th>기능 및 특징</th></tr></thead><tbody><tr><td>시스템 Python</td><td>OS 공용 환경</td></tr><tr><td>venv</td><td>프로젝트 패키지 분리</td></tr><tr><td>컨테이너</td><td>프로세스 및 파일 시스템 격리</td></tr></tbody></table></section><section><h3>03 <b>ENVIRONMENT — 실습 환경</b></h3><p>Ubuntu 서버 · ~/docker-lab/python-fullstack/backend · 학생별 계정 사용</p><p>Python 버전과 venv 패키지 설치 상태, .env 파일 권한을 확인한다.</p></section><section class="inputs"><h3>04 <b>INPUT / OUTPUT — 실습 및 실행 결과 분석</b></h3><div class="controls"><button class="toggle">복사 버튼 숨기기</button></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/docker-lab/python-fullstack$  <button class="copy">복사</button></div><pre><code>cd ~/docker-lab/python-fullstack/backend</code></pre></div></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>pwd</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>/home/mbc320/docker-lab/python-fullstack/backend</pre></div><p class="analysis">결과 분석: Python 버전과 venv 패키지 설치 상태, .env 파일 권한을 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>ls -la</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>total 12
+drwxrwxr-x 2 mbc320 mbc320 4096 Nov 30 08:44 .
+drwxrwxr-x 6 mbc320 mbc320 4096 Nov 30 00:33 ..
+-rw------- 1 mbc320 mbc320  258 Nov 30 08:44 .env</pre></div><p class="analysis">결과 분석: Python 버전과 venv 패키지 설치 상태, .env 파일 권한을 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>python3 --version</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>Python 3.12.3</pre></div><p class="analysis">결과 분석: Python 버전과 venv 패키지 설치 상태, .env 파일 권한을 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>dpkg -l python3-venv python3.12-venv</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>Desired=Unknown/Install/Remove/Purge/Hold
+| Status=Not/Inst/Conf-files/Unpacked/halF-conf/Half-inst/trig-aWait/Trig-pend
+|/ Err?=(none)/Reinst-required (Status,Err: uppercase=bad)
+||/ Name            Version            Architecture Description
++++-===============-==================-============-=============================================================================
+ii  python3-venv    3.12.3-0ubuntu2.1  amd64        venv module for python3 (default python3 version)
+ii  python3.12-venv 3.12.3-1ubuntu0.17 amd64        Interactive high-level object-oriented language (pyvenv binary, version 3.12)</pre></div><p class="analysis">결과 분석: Python 버전과 venv 패키지 설치 상태, .env 파일 권한을 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>stat -c '%a %U %G %n' .env</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>600 mbc320 mbc320 .env</pre></div><p class="analysis">결과 분석: Python 버전과 venv 패키지 설치 상태, .env 파일 권한을 확인한다.</p></div></section><section><h3>06 <b>CHECK POINT — 핵심 확인 사항</b></h3><p><label><input type="checkbox"/> venv</label></p><p><label><input type="checkbox"/> Python</label></p><p><label><input type="checkbox"/> 시스템 환경 보호</label></p></section></article><article id="c5-3-2"><div class="eyebrow">STEP 02</div><h2>프로젝트 전용 venv 생성 및 활성화</h2><section><h3>01 <b>OBJECTIVE — 교육 목적</b></h3><p>command -v python의 경로가 backend/.venv/bin/python인지 확인한다.</p></section><section><h3>02 <b>THEORY — 이론 및 동작 원리</b></h3><figure class="step-topology" data-step="5-3-2"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 245" role="img" aria-label="가상환경 활성화" style="width:100%;height:auto;max-width:900px"><defs><marker id="topo-c5-3-2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/></marker></defs><rect x="8" y="8" width="744" height="229" rx="12" fill="#f8fafc" stroke="#cbd5e1"/><text x="380" y="36" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">가상환경 활성화</text><rect x="22" y="65" width="160" height="94" rx="8" fill="#eff6ff" stroke="#64748b" stroke-width="1.5"/><text x="102" y="100" text-anchor="middle" font-size="12" fill="#0f172a">python3 -m venv</text><path d="M182 112 H203" stroke="#64748b" stroke-width="2" marker-end="url(#topo-c5-3-2)" /><rect x="207" y="65" width="160" height="94" rx="8" fill="#eff6ff" stroke="#64748b" stroke-width="1.5"/><text x="287" y="100" text-anchor="middle" font-size="12" fill="#0f172a">backend/.venv</text><path d="M367 112 H388" stroke="#64748b" stroke-width="2" marker-end="url(#topo-c5-3-2)" /><rect x="392" y="65" width="160" height="94" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="3"/><text x="472" y="100" text-anchor="middle" font-size="12" fill="#0f172a">activate: PATH 변경</text><text x="472" y="150" text-anchor="middle" font-size="11" fill="#b91c1c">현재 STEP 핵심</text><path d="M552 112 H573" stroke="#64748b" stroke-width="2" marker-end="url(#topo-c5-3-2)" /><rect x="577" y="65" width="160" height="94" rx="8" fill="#eff6ff" stroke="#64748b" stroke-width="1.5"/><text x="657" y="100" text-anchor="middle" font-size="12" fill="#0f172a">.venv/bin/python</text><text x="380" y="199" text-anchor="middle" font-size="12" fill="#475569">화살표: 개념상 처리 방향 / 빨간 테두리: 현재 학습 대상</text></svg><figcaption>그림 3391. STEP 5-3-2 토폴로지 — 가상환경 활성화 (개념도)</figcaption><p>활성화는 현재 셸의 실행 경로를 변경합니다.</p></figure><h4>프로젝트 전용 가상환경</h4><p>python3 -m venv는 실행 파일과 패키지 디렉터리를 생성한다. activate는 현재 셸의 PATH를 변경하며 새 터미널에서는 다시 활성화해야 한다.</p><h4>핵심 이론 및 실습과의 연결</h4><p>venv 활성화는 현재 셸의 PATH 등을 바꿔 가상환경의 실행기를 우선 사용하게 한다. 새 터미널에서는 다시 활성화하거나 가상환경 실행기 경로를 직접 사용한다.</p><h4>핵심 용어 설명</h4><table><thead><tr><th>핵심 용어</th><th>의미 및 역할</th></tr></thead><tbody><tr><td>PATH(실행 경로)</td><td>명령 탐색 순서</td></tr><tr><td>Activation(활성화)</td><td>셸 환경 전환</td></tr><tr><td>deactivate(비활성화)</td><td>기존 환경 복원</td></tr></tbody></table><h4>기능 및 확인 항목 비교</h4><table><thead><tr><th>항목</th><th>기능 및 특징</th></tr></thead><tbody><tr><td>python -m venv</td><td>환경 생성</td></tr><tr><td>source</td><td>현재 셸에서 스크립트 실행</td></tr><tr><td>which python</td><td>실행기 경로 확인</td></tr><tr><td>python -m pip</td><td>해당 실행기의 pip 사용</td></tr></tbody></table></section><section><h3>03 <b>ENVIRONMENT — 실습 환경</b></h3><p>Ubuntu 서버 · ~/docker-lab/python-fullstack/backend · 학생별 계정 사용</p><p>command -v python의 경로가 backend/.venv/bin/python인지 확인한다.</p></section><section class="inputs"><h3>04 <b>INPUT / OUTPUT — 실습 및 실행 결과 분석</b></h3><div class="controls"><button class="toggle">복사 버튼 숨기기</button></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>python3 -m venv .venv</code></pre></div></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>source .venv/bin/activate</code></pre></div></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>ls -la .venv</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>total 24
+drwxrwxr-x 5 mbc320 mbc320 4096 Nov 30 09:15 .
+drwxrwxr-x 3 mbc320 mbc320 4096 Nov 30 09:15 ..
+drwxrwxr-x 2 mbc320 mbc320 4096 Nov 30 09:15 bin
+drwxrwxr-x 3 mbc320 mbc320 4096 Nov 30 09:15 include
+drwxrwxr-x 3 mbc320 mbc320 4096 Nov 30 09:15 lib
+lrwxrwxrwx 1 mbc320 mbc320    3 Nov 30 09:15 lib64 -&gt; lib
+-rw-rw-r-- 1 mbc320 mbc320  193 Nov 30 09:15 pyvenv.cfg</pre></div><p class="analysis">결과 분석: command -v python의 경로가 backend/.venv/bin/python인지 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>cat .venv/pyvenv.cfg</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>home = /usr/bin
+include-system-site-packages = false
+version = 3.12.3
+executable = /usr/bin/python3.12
+command = /usr/bin/python3 -m venv /home/mbc320/docker-lab/python-fullstack/backend/.venv</pre></div><p class="analysis">결과 분석: command -v python의 경로가 backend/.venv/bin/python인지 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>command -v python</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>/home/mbc320/docker-lab/python-fullstack/backend/.venv/bin/python</pre></div><p class="analysis">결과 분석: command -v python의 경로가 backend/.venv/bin/python인지 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>python -m pip --version</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>pip 24.0 from /home/mbc320/docker-lab/python-fullstack/backend/.venv/lib/python3.12/site-packages/pip (python 3.12)
+(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$</pre></div><p class="analysis">결과 분석: command -v python의 경로가 backend/.venv/bin/python인지 확인한다.</p></div></section><section><h3>06 <b>CHECK POINT — 핵심 확인 사항</b></h3><p><label><input type="checkbox"/> python3 -m venv</label></p><p><label><input type="checkbox"/> activate</label></p><p><label><input type="checkbox"/> deactivate</label></p></section></article><article id="c5-3-3"><div class="eyebrow">STEP 03</div><h2>Flask, PyMySQL, python-dotenv 설치</h2><section><h3>01 <b>OBJECTIVE — 교육 목적</b></h3><p>pip check로 의존성 충돌 여부를 확인한다.</p></section><section><h3>02 <b>THEORY — 이론 및 동작 원리</b></h3><figure class="step-topology" data-step="5-3-3"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 245" role="img" aria-label="Backend 패키지 설치" style="width:100%;height:auto;max-width:900px"><defs><marker id="topo-c5-3-3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/></marker></defs><rect x="8" y="8" width="744" height="229" rx="12" fill="#f8fafc" stroke="#cbd5e1"/><text x="380" y="36" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Backend 패키지 설치</text><rect x="22" y="65" width="160" height="94" rx="8" fill="#eff6ff" stroke="#64748b" stroke-width="1.5"/><text x="102" y="100" text-anchor="middle" font-size="12" fill="#0f172a">python -m pip</text><path d="M182 112 H203" stroke="#64748b" stroke-width="2" marker-end="url(#topo-c5-3-3)" /><rect x="207" y="65" width="160" height="94" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="3"/><text x="287" y="100" text-anchor="middle" font-size="12" fill="#0f172a">.venv site-packages</text><text x="287" y="150" text-anchor="middle" font-size="11" fill="#b91c1c">현재 STEP 핵심</text><path d="M367 112 H388" stroke="#64748b" stroke-width="2" marker-end="url(#topo-c5-3-3)" /><rect x="392" y="65" width="160" height="94" rx="8" fill="#eff6ff" stroke="#64748b" stroke-width="1.5"/><text x="472" y="100" text-anchor="middle" font-size="12" fill="#0f172a">Flask / PyMySQL /</text><text x="472" y="118" text-anchor="middle" font-size="12" fill="#0f172a">dotenv</text><path d="M552 112 H573" stroke="#64748b" stroke-width="2" marker-end="url(#topo-c5-3-3)" /><rect x="577" y="65" width="160" height="94" rx="8" fill="#eff6ff" stroke="#64748b" stroke-width="1.5"/><text x="657" y="100" text-anchor="middle" font-size="12" fill="#0f172a">import 검증</text><text x="380" y="199" text-anchor="middle" font-size="12" fill="#475569">화살표: 개념상 처리 방향 / 빨간 테두리: 현재 학습 대상</text></svg><figcaption>그림 3392. STEP 5-3-3 토폴로지 — Backend 패키지 설치 (개념도)</figcaption><p>패키지를 프로젝트 가상환경에 설치합니다.</p></figure><h4>패키지 역할</h4><p>Flask는 HTTP 요청과 응답을 처리하고 PyMySQL은 SQL을 실행한다. python-dotenv는 .env 설정을 읽는다. python -m pip는 현재 Python에 연결된 pip를 실행한다.</p><h4>핵심 이론 및 실습과의 연결</h4><p>Flask는 HTTP 요청 처리와 라우팅을 제공하고 PyMySQL은 MariaDB와 SQL 통신을 수행한다. python-dotenv는 로컬 설정 파일을 환경 변수로 읽는 데 사용한다. 각 라이브러리는 서로 다른 계층의 역할을 맡는다.</p><h4>핵심 용어 설명</h4><table><thead><tr><th>핵심 용어</th><th>의미 및 역할</th></tr></thead><tbody><tr><td>Framework(프레임워크)</td><td>앱 구조 및 실행 기능</td></tr><tr><td>Driver(드라이버)</td><td>DB 통신 구현</td></tr><tr><td>Library(라이브러리)</td><td>재사용 기능 묶음</td></tr></tbody></table><h4>기능 및 확인 항목 비교</h4><table><thead><tr><th>항목</th><th>기능 및 특징</th></tr></thead><tbody><tr><td>Flask</td><td>웹 API</td></tr><tr><td>PyMySQL</td><td>직접 SQL 연결</td></tr><tr><td>python-dotenv</td><td>설정 로딩</td></tr><tr><td>pip</td><td>패키지 설치</td></tr></tbody></table></section><section><h3>03 <b>ENVIRONMENT — 실습 환경</b></h3><p>Ubuntu 서버 · ~/docker-lab/python-fullstack/backend · 학생별 계정 사용</p><p>pip check로 의존성 충돌 여부를 확인한다.</p></section><section class="inputs"><h3>04 <b>INPUT / OUTPUT — 실습 및 실행 결과 분석</b></h3><div class="controls"><button class="toggle">복사 버튼 숨기기</button></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>python -m pip install Flask PyMySQL python-dotenv</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>Collecting Flask
+  Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+Collecting PyMySQL
+  Downloading pymysql-1.2.4-py3-none-any.whl.metadata (4.2 kB)
+Collecting python-dotenv
+  Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+Collecting blinker&gt;=1.9.0 (from Flask)
+  Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+Collecting click&gt;=8.1.3 (from Flask)
+  Using cached click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting itsdangerous&gt;=2.2.0 (from Flask)
+  Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+Collecting jinja2&gt;=3.1.2 (from Flask)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting markupsafe&gt;=2.1.1 (from Flask)
+  Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting werkzeug&gt;=3.1.0 (from Flask)
+  Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 103.4/103.4 kB 9.1 MB/s eta 0:00:00
+Downloading pymysql-1.2.4-py3-none-any.whl (46 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 46.9/46.9 kB 5.4 MB/s eta 0:00:00
+Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+Using cached click-8.5.1-py3-none-any.whl (126 kB)
+Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 15.2 MB/s eta 0:00:00
+Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 228.7/228.7 kB 16.7 MB/s eta 0:00:00
+Installing collected packages: python-dotenv, PyMySQL, markupsafe, itsdangerous, click, blinker, werkzeug, jinja2, Flask
+Successfully installed Flask-3.1.3 PyMySQL-1.2.4 blinker-1.9.0 click-8.5.1 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 python-dotenv-1.2.4 werkzeug-3.1.9</pre></div><p class="analysis">결과 분석: pip check로 의존성 충돌 여부를 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>python -m pip list</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>Package       Version
+------------- -------
+blinker       1.9.0
+click         8.5.1
+Flask         3.1.3
+itsdangerous  2.2.0
+Jinja2        3.1.6
+MarkupSafe    3.0.4
+pip           24.0
+PyMySQL       1.2.4
+python-dotenv 1.2.4
+Werkzeug      3.1.9</pre></div><p class="analysis">결과 분석: pip check로 의존성 충돌 여부를 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>python -m pip show Flask PyMySQL python-dotenv</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>Name: Flask
+Version: 3.1.3
+Summary: A simple framework for building complex web applications.
+Home-page: 
+Author: 
+Author-email: 
+License: 
+Location: /home/mbc320/docker-lab/python-fullstack/backend/.venv/lib/python3.12/site-packages
+Requires: blinker, click, itsdangerous, jinja2, markupsafe, werkzeug
+Required-by: 
+---
+Name: PyMySQL
+Version: 1.2.4
+Summary: Pure Python MySQL Driver
+Home-page: 
+Author: 
+Author-email: Inada Naoki &lt;songofacandy@gmail.com&gt;, Yutaka Matsubara &lt;yutaka.matsubara@gmail.com&gt;
+License: 
+Location: /home/mbc320/docker-lab/python-fullstack/backend/.venv/lib/python3.12/site-packages
+Requires: 
+Required-by: 
+---
+Name: python-dotenv
+Version: 1.2.4
+Summary: Read key-value pairs from a .env file and set them as environment variables
+Home-page: 
+Author: 
+Author-email: Saurabh Kumar &lt;me+github@saurabh-kumar.com&gt;
+License: BSD-3-Clause
+Location: /home/mbc320/docker-lab/python-fullstack/backend/.venv/lib/python3.12/site-packages
+Requires: 
+Required-by:</pre></div><p class="analysis">결과 분석: pip check로 의존성 충돌 여부를 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>python -m pip check</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>No broken requirements found.</pre></div><p class="analysis">결과 분석: pip check로 의존성 충돌 여부를 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>python -c 'import flask, pymysql, dotenv; print("Backend imports: OK")'</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>Backend imports: OK
+(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$</pre></div><p class="analysis">결과 분석: pip check로 의존성 충돌 여부를 확인한다.</p></div></section><section><h3>06 <b>CHECK POINT — 핵심 확인 사항</b></h3><p><label><input type="checkbox"/> pip</label></p><p><label><input type="checkbox"/> Flask</label></p><p><label><input type="checkbox"/> PyMySQL</label></p></section></article><article id="c5-3-4"><div class="eyebrow">STEP 04</div><h2>requirements.txt 작성 및 의존성 관리</h2><section><h3>01 <b>OBJECTIVE — 교육 목적</b></h3><p>diff 출력이 없고 종료 코드가 0이면 두 목록이 일치한다.</p></section><section><h3>02 <b>THEORY — 이론 및 동작 원리</b></h3><figure class="step-topology" data-step="5-3-4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 245" role="img" aria-label="의존성 기록" style="width:100%;height:auto;max-width:900px"><defs><marker id="topo-c5-3-4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/></marker></defs><rect x="8" y="8" width="744" height="229" rx="12" fill="#f8fafc" stroke="#cbd5e1"/><text x="380" y="36" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">의존성 기록</text><rect x="22" y="65" width="160" height="94" rx="8" fill="#eff6ff" stroke="#64748b" stroke-width="1.5"/><text x="102" y="100" text-anchor="middle" font-size="12" fill="#0f172a">설치된 패키지</text><path d="M182 112 H203" stroke="#64748b" stroke-width="2" marker-end="url(#topo-c5-3-4)" /><rect x="207" y="65" width="160" height="94" rx="8" fill="#eff6ff" stroke="#64748b" stroke-width="1.5"/><text x="287" y="100" text-anchor="middle" font-size="12" fill="#0f172a">pip freeze</text><path d="M367 112 H388" stroke="#64748b" stroke-width="2" marker-end="url(#topo-c5-3-4)" /><rect x="392" y="65" width="160" height="94" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="3"/><text x="472" y="100" text-anchor="middle" font-size="12" fill="#0f172a">requirements.txt</text><text x="472" y="150" text-anchor="middle" font-size="11" fill="#b91c1c">현재 STEP 핵심</text><path d="M552 112 H573" stroke="#64748b" stroke-width="2" marker-end="url(#topo-c5-3-4)" /><rect x="577" y="65" width="160" height="94" rx="8" fill="#eff6ff" stroke="#64748b" stroke-width="1.5"/><text x="657" y="100" text-anchor="middle" font-size="12" fill="#0f172a">재설치 기준</text><text x="380" y="199" text-anchor="middle" font-size="12" fill="#475569">화살표: 개념상 처리 방향 / 빨간 테두리: 현재 학습 대상</text></svg><figcaption>그림 3393. STEP 5-3-4 토폴로지 — 의존성 기록 (개념도)</figcaption><p>freeze는 현재 설치 버전을 기록합니다.</p></figure><h4>의존성 재현</h4><p>pip freeze는 설치된 패키지 버전을 기록한다. requirements.txt는 이후 이미지 빌드와 환경 재현에 사용한다.</p><h4>핵심 이론 및 실습과의 연결</h4><p>requirements.txt는 설치할 패키지 목록과 버전 조건을 기록한다. 버전을 고정하면 환경 재현성이 높아지지만 운영체제와 Python 버전 차이까지 없애지는 않는다.</p><h4>핵심 용어 설명</h4><table><thead><tr><th>핵심 용어</th><th>의미 및 역할</th></tr></thead><tbody><tr><td>Dependency(의존성)</td><td>필요 패키지</td></tr><tr><td>Version Pinning(버전 고정)</td><td>정확한 버전 지정</td></tr><tr><td>Transitive Dependency(간접 의존성)</td><td>의존 패키지가 요구하는 패키지</td></tr></tbody></table><h4>기능 및 확인 항목 비교</h4><table><thead><tr><th>항목</th><th>기능 및 특징</th></tr></thead><tbody><tr><td>pip install -r</td><td>목록 설치</td></tr><tr><td>pip freeze</td><td>설치 버전 기록</td></tr><tr><td>pip check</td><td>의존성 호환 검사</td></tr><tr><td>==</td><td>정확한 버전 조건</td></tr></tbody></table></section><section><h3>03 <b>ENVIRONMENT — 실습 환경</b></h3><p>Ubuntu 서버 · ~/docker-lab/python-fullstack/backend · 학생별 계정 사용</p><p>diff 출력이 없고 종료 코드가 0이면 두 목록이 일치한다.</p></section><section class="inputs"><h3>04 <b>INPUT / OUTPUT — 실습 및 실행 결과 분석</b></h3><div class="controls"><button class="toggle">복사 버튼 숨기기</button></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>python -m pip freeze</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>blinker==1.9.0
+click==8.5.1
+Flask==3.1.3
+itsdangerous==2.2.0
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+PyMySQL==1.2.4
+python-dotenv==1.2.4
+Werkzeug==3.1.9</pre></div><p class="analysis">결과 분석: diff 출력이 없고 종료 코드가 0이면 두 목록이 일치한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>python -m pip freeze &gt; requirements.txt</code></pre></div></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>cat requirements.txt</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>blinker==1.9.0
+click==8.5.1
+Flask==3.1.3
+itsdangerous==2.2.0
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+PyMySQL==1.2.4
+python-dotenv==1.2.4
+Werkzeug==3.1.9</pre></div><p class="analysis">결과 분석: diff 출력이 없고 종료 코드가 0이면 두 목록이 일치한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>python -m pip freeze | diff -u requirements.txt -</code></pre></div></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>echo $?</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>0</pre></div><p class="analysis">결과 분석: diff 출력이 없고 종료 코드가 0이면 두 목록이 일치한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>ls -la</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>total 20
+drwxrwxr-x 3 mbc320 mbc320 4096 Nov 30 09:21 .
+drwxrwxr-x 6 mbc320 mbc320 4096 Nov 30 00:33 ..
+-rw------- 1 mbc320 mbc320  258 Nov 30 08:44 .env
+-rw-rw-r-- 1 mbc320 mbc320  145 Nov 30 09:21 requirements.txt
+drwxrwxr-x 5 mbc320 mbc320 4096 Nov 30 09:15 .venv</pre></div><p class="analysis">결과 분석: diff 출력이 없고 종료 코드가 0이면 두 목록이 일치한다.</p></div></section><section><h3>06 <b>CHECK POINT — 핵심 확인 사항</b></h3><p><label><input type="checkbox"/> pip freeze</label></p><p><label><input type="checkbox"/> requirements.txt</label></p><p><label><input type="checkbox"/> pip check</label></p></section></article><article id="c5-3-5"><div class="eyebrow">STEP 05</div><h2>Flask 기본 애플리케이션 작성</h2><section><h3>01 <b>OBJECTIVE — 교육 목적</b></h3><p>서버 실행 터미널과 curl 검증 터미널을 구분한다. 검증 후 실행 터미널에서 Ctrl+C로 종료한다.</p></section><section><h3>02 <b>THEORY — 이론 및 동작 원리</b></h3><figure class="step-topology" data-step="5-3-5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 245" role="img" aria-label="기본 Flask 요청" style="width:100%;height:auto;max-width:900px"><defs><marker id="topo-c5-3-5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/></marker></defs><rect x="8" y="8" width="744" height="229" rx="12" fill="#f8fafc" stroke="#cbd5e1"/><text x="380" y="36" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">기본 Flask 요청</text><rect x="22" y="65" width="160" height="94" rx="8" fill="#eff6ff" stroke="#64748b" stroke-width="1.5"/><text x="102" y="100" text-anchor="middle" font-size="12" fill="#0f172a">HTTP Client</text><path d="M182 112 H203" stroke="#64748b" stroke-width="2" marker-end="url(#topo-c5-3-5)" /><rect x="207" y="65" width="160" height="94" rx="8" fill="#eff6ff" stroke="#64748b" stroke-width="1.5"/><text x="287" y="100" text-anchor="middle" font-size="12" fill="#0f172a">127.0.0.1:5000</text><path d="M367 112 H388" stroke="#64748b" stroke-width="2" marker-end="url(#topo-c5-3-5)" /><rect x="392" y="65" width="160" height="94" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="3"/><text x="472" y="100" text-anchor="middle" font-size="12" fill="#0f172a">Flask route</text><text x="472" y="150" text-anchor="middle" font-size="11" fill="#b91c1c">현재 STEP 핵심</text><path d="M552 112 H573" stroke="#64748b" stroke-width="2" marker-end="url(#topo-c5-3-5)" /><rect x="577" y="65" width="160" height="94" rx="8" fill="#eff6ff" stroke="#64748b" stroke-width="1.5"/><text x="657" y="100" text-anchor="middle" font-size="12" fill="#0f172a">JSON 응답</text><text x="380" y="199" text-anchor="middle" font-size="12" fill="#475569">화살표: 개념상 처리 방향 / 빨간 테두리: 현재 학습 대상</text></svg><figcaption>그림 3394. STEP 5-3-5 토폴로지 — 기본 Flask 요청 (개념도)</figcaption><p>기본 HTTP 서버를 확인합니다. 아직 전체 회원 API 구현 전입니다.</p></figure><h4>기본 HTTP 서버</h4><p>Flask의 Route(경로)는 URL과 처리 함수를 연결한다. 개발 서버는 운영 서버가 아니며 로컬 주소로 제한한다.</p><h4>핵심 이론 및 실습과의 연결</h4><p>Flask는 요청 경로와 HTTP 메서드를 등록된 함수에 연결하고 반환값을 HTTP 응답으로 변환한다. 개발 서버는 학습과 디버깅에 적합하지만 운영에서는 Gunicorn 같은 WSGI 서버를 사용한다.</p><h4>핵심 용어 설명</h4><table><thead><tr><th>핵심 용어</th><th>의미 및 역할</th></tr></thead><tbody><tr><td>Route(라우트)</td><td>URL과 처리 함수 연결</td></tr><tr><td>Request(요청)</td><td>클라이언트 전달 정보</td></tr><tr><td>Response(응답)</td><td>서버 반환 정보</td></tr><tr><td>WSGI(웹 서버 게이트웨이 인터페이스)</td><td>Python 웹 앱 연결 규약</td></tr></tbody></table><h4>기능 및 확인 항목 비교</h4><table><thead><tr><th>항목</th><th>기능 및 특징</th></tr></thead><tbody><tr><td>Flask</td><td>애플리케이션 로직</td></tr><tr><td>개발 서버</td><td>개발 실행</td></tr><tr><td>Gunicorn</td><td>운영 WSGI 서버</td></tr><tr><td>Nginx</td><td>웹 서버 및 역방향 프록시</td></tr></tbody></table></section><section><h3>03 <b>ENVIRONMENT — 실습 환경</b></h3><p>Ubuntu 서버 · ~/docker-lab/python-fullstack/backend · 학생별 계정 사용</p><p>서버 실행 터미널과 curl 검증 터미널을 구분한다. 검증 후 실행 터미널에서 Ctrl+C로 종료한다.</p></section><section class="inputs"><h3>04 <b>INPUT / OUTPUT — 실습 및 실행 결과 분석</b></h3><div class="controls"><button class="toggle">복사 버튼 숨기기</button></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>ss -ltn '( sport = :5000 )'</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>State                 Recv-Q                 Send-Q                                 Local Address:Port                                 Peer Address:Port                Process</pre></div><p class="analysis">결과 분석: 서버 실행 터미널과 curl 검증 터미널을 구분한다. 검증 후 실행 터미널에서 Ctrl+C로 종료한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>nano app.py</code></pre></div></div><div class="command"><div class="bar">app.py 전체 내용 — Python <button class="copy">복사</button></div><pre><code>from flask import Flask, jsonify
+
+
+<span class="code-mark core">app = Flask(__name__)</span>
+
+
+<span class="code-mark core">@app.get("/")</span>
+<span class="code-mark core">def index():</span>
+    return jsonify({
+        "service": "python-fullstack",
+        "message": "Flask backend is running"
+    })
+
+
+<span class="code-mark core">@app.get("/api/health")</span>
+<span class="code-mark core">def health():</span>
+    return jsonify({
+        "status": "ok",
+        "service": "python-fullstack"
+    })
+
+
+if __name__ == "__main__":
+    app.run(
+<span class="code-mark change">        host="127.0.0.1",</span>
+        port=5000,
+        debug=False
+    )</code></pre></div><section class="code-guide"><h4>설정 및 핵심 코드 분석</h4><p>색상은 이 실습의 학습 기준입니다. 필수는 해당 실행 구조에 필요한 항목이며 모든 파일에 공통으로 필수라는 뜻은 아닙니다. 변경 확인은 무조건 수정이 아니라 실제 환경과 대조하는 항목입니다. 줄 번호는 위 코드의 첫 줄부터 계산합니다.</p><div class="code-legend"><span class="code-label required">필수</span><span class="code-label core">핵심</span><span class="code-label change">변경 확인</span><span class="code-label keep">유지 권장</span></div><div class="code-table-wrap"><table><thead><tr><th>구분</th><th>줄 번호</th><th>실제 코드 예</th><th>역할 및 변경 기준</th></tr></thead><tbody><tr><td><span class="code-label core">핵심</span></td><td>4, 7, 8, 15, 16</td><td><code>app = Flask(__name__) / @app.get(&quot;/&quot;) / def index():</code></td><td>클래스·함수·라우트 또는 DB 처리의 핵심 연결 지점. 호출부와 반환값을 함께 검토한다.</td></tr><tr><td><span class="code-label change">변경 확인</span></td><td>25</td><td><code>host=&quot;127.0.0.1&quot;,</code></td><td>환경 변수 이름과 기본값을 실행 환경에 맞춰 확인한다.</td></tr></tbody></table></div></section><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>cat app.py</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>from flask import Flask, jsonify
+
+
+app = Flask(__name__)
+
+
+@app.get("/")
+def index():
+    return jsonify({
+        "service": "python-fullstack",
+        "message": "Flask backend is running"
+    })
+
+
+@app.get("/api/health")
+def health():
+    return jsonify({
+        "status": "ok",
+        "service": "python-fullstack"
+    })
+
+
+if __name__ == "__main__":
+    app.run(
+        host="127.0.0.1",
+        port=5000,
+        debug=False
+    )</pre></div><p class="analysis">결과 분석: 서버 실행 터미널과 curl 검증 터미널을 구분한다. 검증 후 실행 터미널에서 Ctrl+C로 종료한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>python -m py_compile app.py</code></pre></div></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>python -m flask --app app routes</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>Endpoint  Methods  Rule                   
+--------  -------  -----------------------
+health    GET      /api/health            
+index     GET      /                      
+static    GET      /static/&lt;path:filename&gt;</pre></div><p class="analysis">결과 분석: 서버 실행 터미널과 curl 검증 터미널을 구분한다. 검증 후 실행 터미널에서 Ctrl+C로 종료한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>python app.py</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>* Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+127.0.0.1 - - [30/Nov/2026 09:25:36] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 09:25:41] "GET /api/health HTTP/1.1" 200 -</pre></div><p class="analysis">결과 분석: 서버 실행 터미널과 curl 검증 터미널을 구분한다. 검증 후 실행 터미널에서 Ctrl+C로 종료한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~$  <button class="copy">복사</button></div><pre><code>curl -i http://127.0.0.1:5000/</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.3
+Date: Mon, 30 Nov 2026 09:25:36 GMT
+Content-Type: application/json
+Content-Length: 68
+Connection: close
+
+{"message":"Flask backend is running","service":"python-fullstack"}</pre></div><p class="analysis">결과 분석: 서버 실행 터미널과 curl 검증 터미널을 구분한다. 검증 후 실행 터미널에서 Ctrl+C로 종료한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~$  <button class="copy">복사</button></div><pre><code>curl -i http://127.0.0.1:5000/api/health</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.3
+Date: Mon, 30 Nov 2026 09:25:41 GMT
+Content-Type: application/json
+Content-Length: 45
+Connection: close
+
+{"service":"python-fullstack","status":"ok"}</pre></div><p class="analysis">결과 분석: 서버 실행 터미널과 curl 검증 터미널을 구분한다. 검증 후 실행 터미널에서 Ctrl+C로 종료한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~$  <button class="copy">복사</button></div><pre><code>ss -ltnp '( sport = :5000 )'</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>State                Recv-Q               Send-Q                             Local Address:Port                             Peer Address:Port              Process              
+LISTEN               0                    128                                    127.0.0.1:5000                                  0.0.0.0:*                  users:(("python",pid=1807760,fd=3))
+mbc320@ai1060-7:~$</pre></div><p class="analysis">결과 분석: 서버 실행 터미널과 curl 검증 터미널을 구분한다. 검증 후 실행 터미널에서 Ctrl+C로 종료한다.</p></div></section><section><h3>06 <b>CHECK POINT — 핵심 확인 사항</b></h3><p><label><input type="checkbox"/> Flask</label></p><p><label><input type="checkbox"/> HTTP 200</label></p><p><label><input type="checkbox"/> health</label></p></section></article><article id="c5-3-6"><div class="eyebrow">STEP 06</div><h2>객체지향 백엔드 개발 구조 설계</h2><section><h3>01 <b>OBJECTIVE — 교육 목적</b></h3><p>기본 Flask 서버를 종료한 상태에서 패키지 디렉터리를 준비한다.</p></section><section><h3>02 <b>THEORY — 이론 및 동작 원리</b></h3><figure class="step-topology" data-step="5-3-6"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 245" role="img" aria-label="객체지향 요청 계층" style="width:100%;height:auto;max-width:900px"><defs><marker id="topo-c5-3-6" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/></marker></defs><rect x="8" y="8" width="744" height="229" rx="12" fill="#f8fafc" stroke="#cbd5e1"/><text x="380" y="36" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">객체지향 요청 계층</text><rect x="22" y="65" width="160" height="94" rx="8" fill="#eff6ff" stroke="#64748b" stroke-width="1.5"/><text x="102" y="100" text-anchor="middle" font-size="12" fill="#0f172a">Route</text><path d="M182 112 H203" stroke="#64748b" stroke-width="2" marker-end="url(#topo-c5-3-6)" /><rect x="207" y="65" width="160" height="94" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="3"/><text x="287" y="100" text-anchor="middle" font-size="12" fill="#0f172a">Service</text><text x="287" y="150" text-anchor="middle" font-size="11" fill="#b91c1c">현재 STEP 핵심</text><path d="M367 112 H388" stroke="#64748b" stroke-width="2" marker-end="url(#topo-c5-3-6)" /><rect x="392" y="65" width="160" height="94" rx="8" fill="#eff6ff" stroke="#64748b" stroke-width="1.5"/><text x="472" y="100" text-anchor="middle" font-size="12" fill="#0f172a">Repository</text><path d="M552 112 H573" stroke="#64748b" stroke-width="2" marker-end="url(#topo-c5-3-6)" /><rect x="577" y="65" width="160" height="94" rx="8" fill="#eff6ff" stroke="#64748b" stroke-width="1.5"/><text x="657" y="100" text-anchor="middle" font-size="12" fill="#0f172a">MariaDB</text><text x="380" y="199" text-anchor="middle" font-size="12" fill="#475569">화살표: 개념상 처리 방향 / 빨간 테두리: 현재 학습 대상</text></svg><figcaption>그림 3395. STEP 5-3-6 토폴로지 — 객체지향 요청 계층 (개념도)</figcaption><p>Route는 요청을 받고 Service는 업무 로직, Repository는 SQL을 담당합니다.</p></figure><h4>객체지향 계층 구조</h4><p>Config는 설정, Database는 연결과 트랜잭션, Repository는 SQL, Service는 검증과 업무 로직, Blueprint는 HTTP 경로를 담당한다. 의존성 주입으로 각 객체의 역할을 분리한다.</p><h4>핵심 이론 및 실습과의 연결</h4><p>객체지향 구조는 데이터와 관련 동작을 객체로 묶고 책임을 분리한다. API 처리와 DB 접근을 분리하면 SQL 변경이 화면이나 라우트 전체로 퍼지는 것을 줄일 수 있다.</p><h4>핵심 용어 설명</h4><table><thead><tr><th>핵심 용어</th><th>의미 및 역할</th></tr></thead><tbody><tr><td>Class(클래스)</td><td>객체의 정의</td></tr><tr><td>Object(객체)</td><td>클래스 인스턴스</td></tr><tr><td>Encapsulation(캡슐화)</td><td>상태와 동작 묶기</td></tr><tr><td>Blueprint(블루프린트)</td><td>Flask 라우트 그룹</td></tr></tbody></table><h4>기능 및 확인 항목 비교</h4><table><thead><tr><th>항목</th><th>기능 및 특징</th></tr></thead><tbody><tr><td>라우트</td><td>HTTP 처리</td></tr><tr><td>업무 객체</td><td>업무 규칙</td></tr><tr><td>DB 접근 객체</td><td>SQL 실행</td></tr><tr><td>설정 객체</td><td>실행 환경 관리</td></tr></tbody></table></section><section><h3>03 <b>ENVIRONMENT — 실습 환경</b></h3><p>Ubuntu 서버 · ~/docker-lab/python-fullstack/backend · 학생별 계정 사용</p><p>기본 Flask 서버를 종료한 상태에서 패키지 디렉터리를 준비한다.</p></section><section class="inputs"><h3>04 <b>INPUT / OUTPUT — 실습 및 실행 결과 분석</b></h3><div class="controls"><button class="toggle">복사 버튼 숨기기</button></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>cd ~/docker-lab/python-fullstack/backend</code></pre></div></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>pwd</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>/home/mbc320/docker-lab/python-fullstack/backend</pre></div><p class="analysis">결과 분석: 기본 Flask 서버를 종료한 상태에서 패키지 디렉터리를 준비한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>ss -ltn '( sport = :5000 )'</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>State             Recv-Q             Send-Q                           Local Address:Port                           Peer Address:Port             Process</pre></div><p class="analysis">결과 분석: 기본 Flask 서버를 종료한 상태에서 패키지 디렉터리를 준비한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>mkdir -p models repositories services routes</code></pre></div></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>touch models/__init__.py repositories/__init__.py services/__init__.py routes/__init__.py</code></pre></div></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>find models repositories services routes -maxdepth 2 -print | sort</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>models
+models/__init__.py
+repositories
+repositories/__init__.py
+routes
+routes/__init__.py
+services
+services/__init__.py
+(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$</pre></div><p class="analysis">결과 분석: 기본 Flask 서버를 종료한 상태에서 패키지 디렉터리를 준비한다.</p></div></section><section><h3>06 <b>CHECK POINT — 핵심 확인 사항</b></h3><p><label><input type="checkbox"/> Member</label></p><p><label><input type="checkbox"/> Repository</label></p><p><label><input type="checkbox"/> Service</label></p></section></article><article id="c5-3-7"><div class="eyebrow">STEP 07</div><h2>객체지향 기반 백엔드 전체 소스 코드 구현</h2><section><h3>01 <b>OBJECTIVE — 교육 목적</b></h3><p>아래 순서대로 파일을 작성한다. 기존 파일은 nano에서 Alt+T로 전체 삭제 후 붙여넣고 Ctrl+O, Enter, Ctrl+X로 저장한다.</p></section><section><h3>02 <b>THEORY — 이론 및 동작 원리</b></h3><figure class="step-topology" data-step="5-3-7"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 245" role="img" aria-label="Backend 모듈 구현" style="width:100%;height:auto;max-width:900px"><defs><marker id="topo-c5-3-7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/></marker></defs><rect x="8" y="8" width="744" height="229" rx="12" fill="#f8fafc" stroke="#cbd5e1"/><text x="380" y="36" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Backend 모듈 구현</text><rect x="22" y="65" width="160" height="94" rx="8" fill="#eff6ff" stroke="#64748b" stroke-width="1.5"/><text x="102" y="100" text-anchor="middle" font-size="12" fill="#0f172a">app.py / routes</text><path d="M182 112 H203" stroke="#64748b" stroke-width="2" marker-end="url(#topo-c5-3-7)" /><rect x="207" y="65" width="160" height="94" rx="8" fill="#eff6ff" stroke="#64748b" stroke-width="1.5"/><text x="287" y="100" text-anchor="middle" font-size="12" fill="#0f172a">member_service.py</text><path d="M367 112 H388" stroke="#64748b" stroke-width="2" marker-end="url(#topo-c5-3-7)" /><rect x="392" y="65" width="160" height="94" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="3"/><text x="472" y="100" text-anchor="middle" font-size="12" fill="#0f172a">member_repository.py</text><text x="472" y="150" text-anchor="middle" font-size="11" fill="#b91c1c">현재 STEP 핵심</text><path d="M552 112 H573" stroke="#64748b" stroke-width="2" marker-end="url(#topo-c5-3-7)" /><rect x="577" y="65" width="160" height="94" rx="8" fill="#eff6ff" stroke="#64748b" stroke-width="1.5"/><text x="657" y="100" text-anchor="middle" font-size="12" fill="#0f172a">db.py / MariaDB</text><text x="380" y="199" text-anchor="middle" font-size="12" fill="#475569">화살표: 개념상 처리 방향 / 빨간 테두리: 현재 학습 대상</text></svg><figcaption>그림 3396. STEP 5-3-7 토폴로지 — Backend 모듈 구현 (개념도)</figcaption><p>Config, 예외 클래스, Member 모델은 각 계층을 지원합니다.</p></figure><h4>전체 모듈 구현</h4><p>Blueprint는 관련 API 경로를 묶어 등록한다. SQL은 매개변수 바인딩으로 값을 전달하며 트랜잭션 실패 시 롤백한다. 모델은 DB 행을 객체로 변환하고 JSON 응답용 딕셔너리를 생성한다.</p><h4>핵심 이론 및 실습과의 연결</h4><p>전체 백엔드 구현에서는 입력 검증, SQL 매개변수 전달, 연결 종료, 예외 처리가 중요하다. 직접 SQL 방식은 쿼리가 명시적으로 드러나며 ORM을 사용하지 않는다. 문자열 연결 대신 드라이버의 매개변수 바인딩을 사용한다.</p><h4>핵심 용어 설명</h4><table><thead><tr><th>핵심 용어</th><th>의미 및 역할</th></tr></thead><tbody><tr><td>Parameterized Query(매개변수화 쿼리)</td><td>SQL과 입력값 분리</td></tr><tr><td>Cursor(커서)</td><td>SQL 실행 및 결과 접근</td></tr><tr><td>Exception(예외)</td><td>실행 중 오류 표현</td></tr></tbody></table><h4>기능 및 확인 항목 비교</h4><table><thead><tr><th>항목</th><th>기능 및 특징</th></tr></thead><tbody><tr><td>Blueprint</td><td>API 경로 묶음</td></tr><tr><td>PyMySQL</td><td>SQL 직접 실행</td></tr><tr><td>ORM</td><td>객체와 관계형 데이터 매핑 방식(이 실습 미사용)</td></tr><tr><td>try/finally</td><td>자원 정리</td></tr></tbody></table></section><section><h3>03 <b>ENVIRONMENT — 실습 환경</b></h3><p>Ubuntu 서버 · ~/docker-lab/python-fullstack/backend · 학생별 계정 사용</p><p>아래 순서대로 파일을 작성한다. 기존 파일은 nano에서 Alt+T로 전체 삭제 후 붙여넣고 Ctrl+O, Enter, Ctrl+X로 저장한다.</p></section><section class="inputs"><h3>04 <b>INPUT / OUTPUT — 실습 및 실행 결과 분석</b></h3><div class="controls"><button class="toggle">복사 버튼 숨기기</button></div><div class="practice-item"><h4>config.py</h4><div class="command"><div class="bar">실행 명령어 <button class="copy">복사</button></div><pre><code>nano config.py</code></pre></div><div class="command"><div class="bar">파일 전체 내용 — Python <button class="copy">복사</button></div><pre><code>import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+
+<span class="code-mark core">class Config:</span>
+<span class="code-mark core">    def __init__(self):</span>
+        self.env_file = Path(__file__).resolve().with_name(".env")
+
+<span class="code-mark change">        load_dotenv(self.env_file, override=False)</span>
+
+        # Application
+<span class="code-mark change">        self.APP_NAME = os.getenv("APP_NAME", "python-fullstack")</span>
+<span class="code-mark change">        self.APP_ENV = os.getenv("APP_ENV", "development")</span>
+
+        # Flask
+<span class="code-mark change">        self.FLASK_HOST = os.getenv("FLASK_HOST", "127.0.0.1")</span>
+<span class="code-mark change">        self.FLASK_PORT = int(os.getenv("FLASK_PORT", "5000"))</span>
+<span class="code-mark change">        self.FLASK_DEBUG = os.getenv("FLASK_DEBUG", "0") == "1"</span>
+
+        # MariaDB
+<span class="code-mark change">        self.DB_HOST = os.getenv("DB_HOST", "127.0.0.1")</span>
+<span class="code-mark change">        self.DB_PORT = int(os.getenv("DB_PORT", "3306"))</span>
+<span class="code-mark change">        self.DB_NAME = os.getenv("DB_NAME", "member_db")</span>
+<span class="code-mark change">        self.DB_USER = os.getenv("DB_USER", "app_user")</span>
+<span class="code-mark change">        self.DB_PASSWORD = os.getenv("DB_PASSWORD", "")</span>
+
+        self.validate()
+
+<span class="code-mark core">    def validate(self):</span>
+        if not self.DB_PASSWORD:
+<span class="code-mark keep">            raise ValueError("DB_PASSWORD is required")</span>
+
+        if not 1 &lt;= self.FLASK_PORT &lt;= 65535:
+<span class="code-mark keep">            raise ValueError("Invalid FLASK_PORT")</span>
+
+        if not 1 &lt;= self.DB_PORT &lt;= 65535:
+<span class="code-mark keep">            raise ValueError("Invalid DB_PORT")</span>
+
+        if self.APP_ENV == "production" and self.FLASK_DEBUG:
+<span class="code-mark keep">            raise ValueError("Debug mode is not allowed in production")</span></code></pre></div><section class="code-guide"><h4>설정 및 핵심 코드 분석</h4><p>색상은 이 실습의 학습 기준입니다. 필수는 해당 실행 구조에 필요한 항목이며 모든 파일에 공통으로 필수라는 뜻은 아닙니다. 변경 확인은 무조건 수정이 아니라 실제 환경과 대조하는 항목입니다. 줄 번호는 위 코드의 첫 줄부터 계산합니다.</p><div class="code-legend"><span class="code-label required">필수</span><span class="code-label core">핵심</span><span class="code-label change">변경 확인</span><span class="code-label keep">유지 권장</span></div><div class="code-table-wrap"><table><thead><tr><th>구분</th><th>줄 번호</th><th>실제 코드 예</th><th>역할 및 변경 기준</th></tr></thead><tbody><tr><td><span class="code-label core">핵심</span></td><td>7, 8, 31</td><td><code>class Config: / def __init__(self): / def validate(self):</code></td><td>클래스·함수·라우트 또는 DB 처리의 핵심 연결 지점. 호출부와 반환값을 함께 검토한다.</td></tr><tr><td><span class="code-label change">변경 확인</span></td><td>11, 14, 15, 18, 19, 20, 23, 24, 25, 26, 27</td><td><code>load_dotenv(self.env_file, override=False) / self.APP_NAME = os.getenv(&quot;APP_NAME&quot;, &quot;python-fullstack&quot;) / self.APP_ENV = os.getenv(&quot;APP_ENV&quot;, &quot;development&quot;)</code></td><td>환경 변수 이름과 기본값을 실행 환경에 맞춰 확인한다.</td></tr><tr><td><span class="code-label keep">유지 권장</span></td><td>33, 36, 39, 42</td><td><code>raise ValueError(&quot;DB_PASSWORD is required&quot;) / raise ValueError(&quot;Invalid FLASK_PORT&quot;) / raise ValueError(&quot;Invalid DB_PORT&quot;)</code></td><td>예외 처리, 자원 반환 및 SQL 매개변수 처리. 문자열 결합 SQL로 대체하지 않는다.</td></tr></tbody></table></div></section><div class="command"><div class="bar">실행 명령어 <button class="copy">복사</button></div><pre><code>cat config.py</code></pre></div></div><div class="practice-item"><h4>exceptions.py</h4><div class="command"><div class="bar">실행 명령어 <button class="copy">복사</button></div><pre><code>nano exceptions.py</code></pre></div><div class="command"><div class="bar">파일 전체 내용 — Python <button class="copy">복사</button></div><pre><code><span class="code-mark core">class ValidationError(Exception):</span>
+    pass
+
+
+<span class="code-mark core">class MemberNotFoundError(Exception):</span>
+    pass
+
+
+<span class="code-mark core">class DuplicateEmailError(Exception):</span>
+    pass</code></pre></div><section class="code-guide"><h4>설정 및 핵심 코드 분석</h4><p>색상은 이 실습의 학습 기준입니다. 필수는 해당 실행 구조에 필요한 항목이며 모든 파일에 공통으로 필수라는 뜻은 아닙니다. 변경 확인은 무조건 수정이 아니라 실제 환경과 대조하는 항목입니다. 줄 번호는 위 코드의 첫 줄부터 계산합니다.</p><div class="code-legend"><span class="code-label required">필수</span><span class="code-label core">핵심</span><span class="code-label change">변경 확인</span><span class="code-label keep">유지 권장</span></div><div class="code-table-wrap"><table><thead><tr><th>구분</th><th>줄 번호</th><th>실제 코드 예</th><th>역할 및 변경 기준</th></tr></thead><tbody><tr><td><span class="code-label core">핵심</span></td><td>1, 5, 9</td><td><code>class ValidationError(Exception): / class MemberNotFoundError(Exception): / class DuplicateEmailError(Exception):</code></td><td>클래스·함수·라우트 또는 DB 처리의 핵심 연결 지점. 호출부와 반환값을 함께 검토한다.</td></tr></tbody></table></div></section><div class="command"><div class="bar">실행 명령어 <button class="copy">복사</button></div><pre><code>cat exceptions.py</code></pre></div></div><div class="practice-item"><h4>db.py</h4><div class="command"><div class="bar">실행 명령어 <button class="copy">복사</button></div><pre><code>nano db.py</code></pre></div><div class="command"><div class="bar">파일 전체 내용 — Python <button class="copy">복사</button></div><pre><code>from contextlib import contextmanager
+
+import pymysql
+from pymysql.cursors import DictCursor
+
+
+<span class="code-mark core">class Database:</span>
+<span class="code-mark core">    def __init__(self, config):</span>
+        self.config = config
+
+<span class="code-mark core">    def get_connection(self):</span>
+<span class="code-mark core">        return pymysql.connect(</span>
+            host=self.config.DB_HOST,
+            port=self.config.DB_PORT,
+            user=self.config.DB_USER,
+            password=self.config.DB_PASSWORD,
+            database=self.config.DB_NAME,
+            charset="utf8mb4",
+            cursorclass=DictCursor,
+            autocommit=False,
+            connect_timeout=5,
+            read_timeout=10,
+            write_timeout=10
+        )
+
+<span class="code-mark core">    @contextmanager</span>
+<span class="code-mark core">    def transaction(self):</span>
+        connection = self.get_connection()
+
+        try:
+            yield connection
+<span class="code-mark core">            connection.commit()</span>
+
+<span class="code-mark keep">        except Exception:</span>
+<span class="code-mark core">            connection.rollback()</span>
+<span class="code-mark keep">            raise</span>
+
+<span class="code-mark keep">        finally:</span>
+<span class="code-mark keep">            connection.close()</span></code></pre></div><section class="code-guide"><h4>설정 및 핵심 코드 분석</h4><p>색상은 이 실습의 학습 기준입니다. 필수는 해당 실행 구조에 필요한 항목이며 모든 파일에 공통으로 필수라는 뜻은 아닙니다. 변경 확인은 무조건 수정이 아니라 실제 환경과 대조하는 항목입니다. 줄 번호는 위 코드의 첫 줄부터 계산합니다.</p><div class="code-legend"><span class="code-label required">필수</span><span class="code-label core">핵심</span><span class="code-label change">변경 확인</span><span class="code-label keep">유지 권장</span></div><div class="code-table-wrap"><table><thead><tr><th>구분</th><th>줄 번호</th><th>실제 코드 예</th><th>역할 및 변경 기준</th></tr></thead><tbody><tr><td><span class="code-label core">핵심</span></td><td>7, 8, 11, 12, 26, 27, 32, 35</td><td><code>class Database: / def __init__(self, config): / def get_connection(self):</code></td><td>클래스·함수·라우트 또는 DB 처리의 핵심 연결 지점. 호출부와 반환값을 함께 검토한다.</td></tr><tr><td><span class="code-label keep">유지 권장</span></td><td>34, 36, 38, 39</td><td><code>except Exception: / raise / finally:</code></td><td>예외 처리, 자원 반환 및 SQL 매개변수 처리. 문자열 결합 SQL로 대체하지 않는다.</td></tr></tbody></table></div></section><div class="command"><div class="bar">실행 명령어 <button class="copy">복사</button></div><pre><code>cat db.py</code></pre></div></div><div class="practice-item"><h4>models/member.py</h4><div class="command"><div class="bar">실행 명령어 <button class="copy">복사</button></div><pre><code>nano models/member.py</code></pre></div><div class="command"><div class="bar">파일 전체 내용 — Python <button class="copy">복사</button></div><pre><code><span class="code-mark core">class Member:</span>
+<span class="code-mark core">    def __init__(</span>
+        self,
+        name,
+        email,
+        phone,
+        id=None,
+        created_at=None,
+        updated_at=None
+    ):
+        self.id = id
+        self.name = name
+        self.email = email
+        self.phone = phone
+        self.created_at = created_at
+        self.updated_at = updated_at
+
+<span class="code-mark core">    @classmethod</span>
+<span class="code-mark core">    def from_dict(cls, data):</span>
+        return cls(
+            id=data.get("id"),
+            name=data["name"],
+            email=data["email"],
+            phone=data["phone"],
+            created_at=data.get("created_at"),
+            updated_at=data.get("updated_at")
+        )
+
+<span class="code-mark core">    def to_dict(self):</span>
+        return {
+            "id": self.id,
+            "name": self.name,
+            "email": self.email,
+            "phone": self.phone,
+            "created_at": (
+                self.created_at.isoformat()
+                if self.created_at is not None
+                else None
+            ),
+            "updated_at": (
+                self.updated_at.isoformat()
+                if self.updated_at is not None
+                else None
+            )
+        }</code></pre></div><section class="code-guide"><h4>설정 및 핵심 코드 분석</h4><p>색상은 이 실습의 학습 기준입니다. 필수는 해당 실행 구조에 필요한 항목이며 모든 파일에 공통으로 필수라는 뜻은 아닙니다. 변경 확인은 무조건 수정이 아니라 실제 환경과 대조하는 항목입니다. 줄 번호는 위 코드의 첫 줄부터 계산합니다.</p><div class="code-legend"><span class="code-label required">필수</span><span class="code-label core">핵심</span><span class="code-label change">변경 확인</span><span class="code-label keep">유지 권장</span></div><div class="code-table-wrap"><table><thead><tr><th>구분</th><th>줄 번호</th><th>실제 코드 예</th><th>역할 및 변경 기준</th></tr></thead><tbody><tr><td><span class="code-label core">핵심</span></td><td>1, 2, 18, 19, 29</td><td><code>class Member: / def __init__( / @classmethod</code></td><td>클래스·함수·라우트 또는 DB 처리의 핵심 연결 지점. 호출부와 반환값을 함께 검토한다.</td></tr></tbody></table></div></section><div class="command"><div class="bar">실행 명령어 <button class="copy">복사</button></div><pre><code>cat models/member.py</code></pre></div></div><div class="practice-item"><h4>repositories/member_repository.py</h4><div class="command"><div class="bar">실행 명령어 <button class="copy">복사</button></div><pre><code>nano repositories/member_repository.py</code></pre></div><div class="command"><div class="bar">파일 전체 내용 — Python <button class="copy">복사</button></div><pre><code>from pymysql.err import IntegrityError
+
+from models.member import Member
+from exceptions import DuplicateEmailError
+
+
+<span class="code-mark core">class MemberRepository:</span>
+    SELECT_FIELDS = """
+        SELECT id, name, email, phone,
+               created_at, updated_at
+        FROM members
+    """
+
+<span class="code-mark core">    def __init__(self, database):</span>
+        self.database = database
+
+<span class="code-mark core">    def _find_by_id(self, cursor, member_id):</span>
+<span class="code-mark keep">        sql = self.SELECT_FIELDS + " WHERE id = %s"</span>
+
+<span class="code-mark core">        cursor.execute(sql, (member_id,))</span>
+        row = cursor.fetchone()
+
+        if row is None:
+            return None
+
+        return Member.from_dict(row)
+
+<span class="code-mark core">    def find_all(self):</span>
+        sql = self.SELECT_FIELDS + " ORDER BY id"
+
+<span class="code-mark keep">        with self.database.transaction() as connection:</span>
+<span class="code-mark keep">            with connection.cursor() as cursor:</span>
+<span class="code-mark core">                cursor.execute(sql)</span>
+                rows = cursor.fetchall()
+
+                return [
+                    Member.from_dict(row)
+                    for row in rows
+                ]
+
+<span class="code-mark core">    def find_by_id(self, member_id):</span>
+<span class="code-mark keep">        with self.database.transaction() as connection:</span>
+<span class="code-mark keep">            with connection.cursor() as cursor:</span>
+                return self._find_by_id(cursor, member_id)
+
+<span class="code-mark core">    def create(self, member):</span>
+        sql = """
+            INSERT INTO members (name, email, phone)
+<span class="code-mark keep">            VALUES (%s, %s, %s)</span>
+        """
+
+        try:
+<span class="code-mark keep">            with self.database.transaction() as connection:</span>
+<span class="code-mark keep">                with connection.cursor() as cursor:</span>
+<span class="code-mark core">                    cursor.execute(</span>
+                        sql,
+                        (
+                            member.name,
+                            member.email,
+                            member.phone
+                        )
+                    )
+
+                    member_id = cursor.lastrowid
+
+                    return self._find_by_id(cursor, member_id)
+
+<span class="code-mark keep">        except IntegrityError as error:</span>
+            if error.args[0] == 1062:
+<span class="code-mark keep">                raise DuplicateEmailError(</span>
+                    "Email already exists"
+                ) from error
+
+<span class="code-mark keep">            raise</span>
+
+<span class="code-mark core">    def update(self, member):</span>
+        sql = """
+            UPDATE members
+<span class="code-mark keep">            SET name = %s,</span>
+<span class="code-mark keep">                email = %s,</span>
+<span class="code-mark keep">                phone = %s</span>
+<span class="code-mark keep">            WHERE id = %s</span>
+        """
+
+        try:
+<span class="code-mark keep">            with self.database.transaction() as connection:</span>
+<span class="code-mark keep">                with connection.cursor() as cursor:</span>
+<span class="code-mark core">                    cursor.execute(</span>
+                        sql,
+                        (
+                            member.name,
+                            member.email,
+                            member.phone,
+                            member.id
+                        )
+                    )
+
+                    return self._find_by_id(
+                        cursor,
+                        member.id
+                    )
+
+<span class="code-mark keep">        except IntegrityError as error:</span>
+            if error.args[0] == 1062:
+<span class="code-mark keep">                raise DuplicateEmailError(</span>
+                    "Email already exists"
+                ) from error
+
+<span class="code-mark keep">            raise</span>
+
+<span class="code-mark core">    def delete(self, member_id):</span>
+<span class="code-mark keep">        sql = "DELETE FROM members WHERE id = %s"</span>
+
+<span class="code-mark keep">        with self.database.transaction() as connection:</span>
+<span class="code-mark keep">            with connection.cursor() as cursor:</span>
+<span class="code-mark core">                cursor.execute(sql, (member_id,))</span>
+
+                return cursor.rowcount &gt; 0</code></pre></div><section class="code-guide"><h4>설정 및 핵심 코드 분석</h4><p>색상은 이 실습의 학습 기준입니다. 필수는 해당 실행 구조에 필요한 항목이며 모든 파일에 공통으로 필수라는 뜻은 아닙니다. 변경 확인은 무조건 수정이 아니라 실제 환경과 대조하는 항목입니다. 줄 번호는 위 코드의 첫 줄부터 계산합니다.</p><div class="code-legend"><span class="code-label required">필수</span><span class="code-label core">핵심</span><span class="code-label change">변경 확인</span><span class="code-label keep">유지 권장</span></div><div class="code-table-wrap"><table><thead><tr><th>구분</th><th>줄 번호</th><th>실제 코드 예</th><th>역할 및 변경 기준</th></tr></thead><tbody><tr><td><span class="code-label core">핵심</span></td><td>7, 14, 17, 20, 28, 33, 41, 46, 55, 76, 88, 111, 116</td><td><code>class MemberRepository: / def __init__(self, database): / def _find_by_id(self, cursor, member_id):</code></td><td>클래스·함수·라우트 또는 DB 처리의 핵심 연결 지점. 호출부와 반환값을 함께 검토한다.</td></tr><tr><td><span class="code-label keep">유지 권장</span></td><td>18, 31, 32, 42, 43, 49, 53, 54, 68, 70, 74, 79, 80, 81, 82, 86, 87, 103, 105, 109, 112, 114, 115</td><td><code>sql = self.SELECT_FIELDS + &quot; WHERE id = %s&quot; / with self.database.transaction() as connection: / with connection.cursor() as cursor:</code></td><td>예외 처리, 자원 반환 및 SQL 매개변수 처리. 문자열 결합 SQL로 대체하지 않는다.</td></tr></tbody></table></div></section><div class="command"><div class="bar">실행 명령어 <button class="copy">복사</button></div><pre><code>cat repositories/member_repository.py</code></pre></div></div><div class="practice-item"><h4>services/member_service.py</h4><div class="command"><div class="bar">실행 명령어 <button class="copy">복사</button></div><pre><code>nano services/member_service.py</code></pre></div><div class="command"><div class="bar">파일 전체 내용 — Python <button class="copy">복사</button></div><pre><code>import re
+
+from models.member import Member
+from exceptions import (
+    ValidationError,
+    MemberNotFoundError
+)
+
+
+<span class="code-mark core">class MemberService:</span>
+    EMAIL_PATTERN = re.compile(
+        r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
+    )
+
+    PHONE_PATTERN = re.compile(
+        r"^[0-9+()\-\s]+$"
+    )
+
+<span class="code-mark core">    def __init__(self, repository):</span>
+        self.repository = repository
+
+<span class="code-mark core">    def _validate_member(self, data):</span>
+        if not isinstance(data, dict):
+<span class="code-mark keep">            raise ValidationError(</span>
+                "JSON object is required"
+            )
+
+        limits = {
+            "name": 50,
+            "email": 100,
+            "phone": 20
+        }
+
+        validated = {}
+
+        for field, max_length in limits.items():
+            value = data.get(field)
+
+            if not isinstance(value, str):
+<span class="code-mark keep">                raise ValidationError(</span>
+                    f"{field} must be a string"
+                )
+
+            value = value.strip()
+
+            if not value:
+<span class="code-mark keep">                raise ValidationError(</span>
+                    f"{field} is required"
+                )
+
+            if len(value) &gt; max_length:
+<span class="code-mark keep">                raise ValidationError(</span>
+                    f"{field} must not exceed "
+                    f"{max_length} characters"
+                )
+
+            validated[field] = value
+
+        if not self.EMAIL_PATTERN.fullmatch(
+            validated["email"]
+        ):
+<span class="code-mark keep">            raise ValidationError(</span>
+                "Invalid email format"
+            )
+
+        if (
+            not self.PHONE_PATTERN.fullmatch(
+                validated["phone"]
+            )
+            or not any(
+                char.isdigit()
+                for char in validated["phone"]
+            )
+        ):
+<span class="code-mark keep">            raise ValidationError(</span>
+                "Invalid phone format"
+            )
+
+        return validated
+
+<span class="code-mark core">    def get_members(self):</span>
+        return self.repository.find_all()
+
+<span class="code-mark core">    def get_member(self, member_id):</span>
+        member = self.repository.find_by_id(member_id)
+
+        if member is None:
+<span class="code-mark keep">            raise MemberNotFoundError(</span>
+                "Member not found"
+            )
+
+        return member
+
+<span class="code-mark core">    def create_member(self, data):</span>
+        validated = self._validate_member(data)
+
+        member = Member(
+            name=validated["name"],
+            email=validated["email"],
+            phone=validated["phone"]
+        )
+
+        return self.repository.create(member)
+
+<span class="code-mark core">    def update_member(self, member_id, data):</span>
+        validated = self._validate_member(data)
+
+        member = Member(
+            id=member_id,
+            name=validated["name"],
+            email=validated["email"],
+            phone=validated["phone"]
+        )
+
+        updated_member = self.repository.update(member)
+
+        if updated_member is None:
+<span class="code-mark keep">            raise MemberNotFoundError(</span>
+                "Member not found"
+            )
+
+        return updated_member
+
+<span class="code-mark core">    def delete_member(self, member_id):</span>
+        deleted = self.repository.delete(member_id)
+
+        if not deleted:
+<span class="code-mark keep">            raise MemberNotFoundError(</span>
+                "Member not found"
+            )</code></pre></div><section class="code-guide"><h4>설정 및 핵심 코드 분석</h4><p>색상은 이 실습의 학습 기준입니다. 필수는 해당 실행 구조에 필요한 항목이며 모든 파일에 공통으로 필수라는 뜻은 아닙니다. 변경 확인은 무조건 수정이 아니라 실제 환경과 대조하는 항목입니다. 줄 번호는 위 코드의 첫 줄부터 계산합니다.</p><div class="code-legend"><span class="code-label required">필수</span><span class="code-label core">핵심</span><span class="code-label change">변경 확인</span><span class="code-label keep">유지 권장</span></div><div class="code-table-wrap"><table><thead><tr><th>구분</th><th>줄 번호</th><th>실제 코드 예</th><th>역할 및 변경 기준</th></tr></thead><tbody><tr><td><span class="code-label core">핵심</span></td><td>10, 19, 22, 81, 84, 94, 105, 124</td><td><code>class MemberService: / def __init__(self, repository): / def _validate_member(self, data):</code></td><td>클래스·함수·라우트 또는 DB 처리의 핵심 연결 지점. 호출부와 반환값을 함께 검토한다.</td></tr><tr><td><span class="code-label keep">유지 권장</span></td><td>24, 40, 47, 52, 62, 75, 88, 118, 128</td><td><code>raise ValidationError(</code></td><td>예외 처리, 자원 반환 및 SQL 매개변수 처리. 문자열 결합 SQL로 대체하지 않는다.</td></tr></tbody></table></div></section><div class="command"><div class="bar">실행 명령어 <button class="copy">복사</button></div><pre><code>cat services/member_service.py</code></pre></div></div><div class="practice-item"><h4>routes/member_routes.py</h4><div class="command"><div class="bar">실행 명령어 <button class="copy">복사</button></div><pre><code>nano routes/member_routes.py</code></pre></div><div class="command"><div class="bar">파일 전체 내용 — Python <button class="copy">복사</button></div><pre><code>from flask import (
+    Blueprint,
+    jsonify,
+    request,
+    url_for
+)
+
+from exceptions import ValidationError
+
+
+<span class="code-mark core">def create_member_blueprint(service):</span>
+<span class="code-mark core">    blueprint = Blueprint(</span>
+        "members",
+        __name__,
+        url_prefix="/api/members"
+    )
+
+<span class="code-mark core">    def get_json_data():</span>
+        if not request.is_json:
+<span class="code-mark keep">            raise ValidationError(</span>
+                "Content-Type must be application/json"
+            )
+
+        data = request.get_json(silent=True)
+
+        if not isinstance(data, dict):
+<span class="code-mark keep">            raise ValidationError(</span>
+                "Valid JSON object is required"
+            )
+
+        return data
+
+<span class="code-mark core">    @blueprint.get("")</span>
+<span class="code-mark core">    def get_members():</span>
+        members = service.get_members()
+
+        return jsonify([
+            member.to_dict()
+            for member in members
+        ]), 200
+
+<span class="code-mark core">    @blueprint.get("/&lt;int:member_id&gt;")</span>
+<span class="code-mark core">    def get_member(member_id):</span>
+        member = service.get_member(member_id)
+
+        return jsonify(member.to_dict()), 200
+
+<span class="code-mark core">    @blueprint.post("")</span>
+<span class="code-mark core">    def create_member():</span>
+        data = get_json_data()
+
+        member = service.create_member(data)
+
+        response = jsonify(member.to_dict())
+        response.status_code = 201
+
+        response.headers["Location"] = url_for(
+            "members.get_member",
+            member_id=member.id
+        )
+
+        return response
+
+<span class="code-mark core">    @blueprint.put("/&lt;int:member_id&gt;")</span>
+<span class="code-mark core">    def update_member(member_id):</span>
+        data = get_json_data()
+
+        member = service.update_member(
+            member_id,
+            data
+        )
+
+        return jsonify(member.to_dict()), 200
+
+<span class="code-mark core">    @blueprint.delete("/&lt;int:member_id&gt;")</span>
+<span class="code-mark core">    def delete_member(member_id):</span>
+        service.delete_member(member_id)
+
+        return "", 204
+
+    return blueprint</code></pre></div><section class="code-guide"><h4>설정 및 핵심 코드 분석</h4><p>색상은 이 실습의 학습 기준입니다. 필수는 해당 실행 구조에 필요한 항목이며 모든 파일에 공통으로 필수라는 뜻은 아닙니다. 변경 확인은 무조건 수정이 아니라 실제 환경과 대조하는 항목입니다. 줄 번호는 위 코드의 첫 줄부터 계산합니다.</p><div class="code-legend"><span class="code-label required">필수</span><span class="code-label core">핵심</span><span class="code-label change">변경 확인</span><span class="code-label keep">유지 권장</span></div><div class="code-table-wrap"><table><thead><tr><th>구분</th><th>줄 번호</th><th>실제 코드 예</th><th>역할 및 변경 기준</th></tr></thead><tbody><tr><td><span class="code-label core">핵심</span></td><td>11, 12, 18, 33, 34, 42, 43, 48, 49, 64, 65, 75, 76</td><td><code>def create_member_blueprint(service): / blueprint = Blueprint( / def get_json_data():</code></td><td>클래스·함수·라우트 또는 DB 처리의 핵심 연결 지점. 호출부와 반환값을 함께 검토한다.</td></tr><tr><td><span class="code-label keep">유지 권장</span></td><td>20, 27</td><td><code>raise ValidationError(</code></td><td>예외 처리, 자원 반환 및 SQL 매개변수 처리. 문자열 결합 SQL로 대체하지 않는다.</td></tr></tbody></table></div></section><div class="command"><div class="bar">실행 명령어 <button class="copy">복사</button></div><pre><code>cat routes/member_routes.py</code></pre></div></div><div class="practice-item"><h4>app.py</h4><div class="command"><div class="bar">실행 명령어 <button class="copy">복사</button></div><pre><code>nano app.py</code></pre></div><div class="command"><div class="bar">파일 전체 내용 — Python <button class="copy">복사</button></div><pre><code>from flask import Flask, jsonify
+from werkzeug.exceptions import HTTPException
+
+from config import Config
+from db import Database
+
+from repositories.member_repository import (
+    MemberRepository
+)
+
+from services.member_service import (
+    MemberService
+)
+
+from routes.member_routes import (
+    create_member_blueprint
+)
+
+from exceptions import (
+    ValidationError,
+    MemberNotFoundError,
+    DuplicateEmailError
+)
+
+
+<span class="code-mark core">def create_app(config=None):</span>
+    if config is None:
+        config = Config()
+
+<span class="code-mark core">    app = Flask(__name__)</span>
+
+    # Application configuration
+    app.config["APP_NAME"] = config.APP_NAME
+    app.config["APP_ENV"] = config.APP_ENV
+    app.config["MAX_CONTENT_LENGTH"] = 64 * 1024
+
+    app.json.ensure_ascii = False
+
+    # Dependency injection
+    database = Database(config)
+
+    repository = MemberRepository(database)
+
+    service = MemberService(repository)
+
+    # Register Blueprint
+<span class="code-mark core">    app.register_blueprint(</span>
+        create_member_blueprint(service)
+    )
+
+    # Basic API
+<span class="code-mark core">    @app.get("/")</span>
+<span class="code-mark core">    def index():</span>
+        return jsonify({
+            "service": config.APP_NAME,
+            "environment": config.APP_ENV,
+            "message": "Flask backend is running"
+        })
+
+<span class="code-mark core">    @app.get("/api/health")</span>
+<span class="code-mark core">    def health():</span>
+        return jsonify({
+            "status": "ok",
+            "service": config.APP_NAME
+        })
+
+    # Custom exception handlers
+<span class="code-mark core">    @app.errorhandler(ValidationError)</span>
+<span class="code-mark core">    def handle_validation_error(error):</span>
+        return jsonify({
+            "error": "validation_error",
+            "message": str(error)
+        }), 400
+
+<span class="code-mark core">    @app.errorhandler(MemberNotFoundError)</span>
+<span class="code-mark core">    def handle_not_found(error):</span>
+        return jsonify({
+            "error": "member_not_found",
+            "message": str(error)
+        }), 404
+
+<span class="code-mark core">    @app.errorhandler(DuplicateEmailError)</span>
+<span class="code-mark core">    def handle_duplicate_email(error):</span>
+        return jsonify({
+            "error": "duplicate_email",
+            "message": str(error)
+        }), 409
+
+<span class="code-mark core">    @app.errorhandler(HTTPException)</span>
+<span class="code-mark core">    def handle_http_error(error):</span>
+        response = error.get_response()
+
+        response.set_data(
+            app.json.dumps({
+                "error": error.name,
+                "message": error.description
+            })
+        )
+
+        response.content_type = "application/json"
+
+        return response
+
+<span class="code-mark core">    @app.errorhandler(Exception)</span>
+<span class="code-mark core">    def handle_unexpected_error(error):</span>
+        app.logger.exception(
+            "Unexpected application error"
+        )
+
+        return jsonify({
+            "error": "internal_server_error",
+            "message": "An unexpected error occurred"
+        }), 500
+
+    return app
+
+
+config = Config()
+app = create_app(config)
+
+
+if __name__ == "__main__":
+    app.run(
+        host=config.FLASK_HOST,
+        port=config.FLASK_PORT,
+        debug=config.FLASK_DEBUG
+    )</code></pre></div><section class="code-guide"><h4>설정 및 핵심 코드 분석</h4><p>색상은 이 실습의 학습 기준입니다. 필수는 해당 실행 구조에 필요한 항목이며 모든 파일에 공통으로 필수라는 뜻은 아닙니다. 변경 확인은 무조건 수정이 아니라 실제 환경과 대조하는 항목입니다. 줄 번호는 위 코드의 첫 줄부터 계산합니다.</p><div class="code-legend"><span class="code-label required">필수</span><span class="code-label core">핵심</span><span class="code-label change">변경 확인</span><span class="code-label keep">유지 권장</span></div><div class="code-table-wrap"><table><thead><tr><th>구분</th><th>줄 번호</th><th>실제 코드 예</th><th>역할 및 변경 기준</th></tr></thead><tbody><tr><td><span class="code-label core">핵심</span></td><td>26, 30, 47, 52, 53, 60, 61, 68, 69, 75, 76, 82, 83, 89, 90, 104, 105</td><td><code>def create_app(config=None): / app = Flask(__name__) / app.register_blueprint(</code></td><td>클래스·함수·라우트 또는 DB 처리의 핵심 연결 지점. 호출부와 반환값을 함께 검토한다.</td></tr></tbody></table></div></section><div class="command"><div class="bar">실행 명령어 <button class="copy">복사</button></div><pre><code>cat app.py</code></pre></div></div><div class="command"><div class="bar">실행 명령어 <button class="copy">복사</button></div><pre><code>python -m compileall -q app.py config.py db.py exceptions.py models repositories services routes</code></pre></div><p>문법 오류가 없는지 확인한다. 실제 DB 연결은 다음 STEP에서 검증한다.</p></section><section><h3>06 <b>CHECK POINT — 핵심 확인 사항</b></h3><p><label><input type="checkbox"/> Blueprint</label></p><p><label><input type="checkbox"/> Parameter Binding</label></p><p><label><input type="checkbox"/> Transaction</label></p></section></article><article id="c5-3-8"><div class="eyebrow">STEP 08</div><h2>Python 객체 생성 및 MariaDB 연동 검증</h2><section><h3>01 <b>OBJECTIVE — 교육 목적</b></h3><p>가상환경에서 각 객체의 연결과 조회 결과를 확인한다.</p></section><section><h3>02 <b>THEORY — 이론 및 동작 원리</b></h3><figure class="step-topology" data-step="5-3-8"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 245" role="img" aria-label="Python 객체와 SQL 연결" style="width:100%;height:auto;max-width:900px"><defs><marker id="topo-c5-3-8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/></marker></defs><rect x="8" y="8" width="744" height="229" rx="12" fill="#f8fafc" stroke="#cbd5e1"/><text x="380" y="36" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Python 객체와 SQL 연결</text><rect x="22" y="65" width="160" height="94" rx="8" fill="#eff6ff" stroke="#64748b" stroke-width="1.5"/><text x="102" y="100" text-anchor="middle" font-size="12" fill="#0f172a">Member 객체</text><path d="M182 112 H203" stroke="#64748b" stroke-width="2" marker-end="url(#topo-c5-3-8)" /><rect x="207" y="65" width="160" height="94" rx="8" fill="#eff6ff" stroke="#64748b" stroke-width="1.5"/><text x="287" y="100" text-anchor="middle" font-size="12" fill="#0f172a">Repository</text><path d="M367 112 H388" stroke="#64748b" stroke-width="2" marker-end="url(#topo-c5-3-8)" /><rect x="392" y="65" width="160" height="94" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="3"/><text x="472" y="100" text-anchor="middle" font-size="12" fill="#0f172a">PyMySQL 연결</text><text x="472" y="150" text-anchor="middle" font-size="11" fill="#b91c1c">현재 STEP 핵심</text><path d="M552 112 H573" stroke="#64748b" stroke-width="2" marker-end="url(#topo-c5-3-8)" /><rect x="577" y="65" width="160" height="94" rx="8" fill="#eff6ff" stroke="#64748b" stroke-width="1.5"/><text x="657" y="100" text-anchor="middle" font-size="12" fill="#0f172a">MariaDB members</text><text x="380" y="199" text-anchor="middle" font-size="12" fill="#475569">화살표: 개념상 처리 방향 / 빨간 테두리: 현재 학습 대상</text></svg><figcaption>그림 3397. STEP 5-3-8 토폴로지 — Python 객체와 SQL 연결 (개념도)</figcaption><p>SQL 값은 파라미터 바인딩으로 전달합니다.</p></figure><h4>객체와 DB 연결 검증</h4><p>DictCursor는 조회 결과를 딕셔너리로 반환한다. Member 객체로 변환한 뒤 날짜를 문자열로 직렬화하여 JSON 응답을 만든다.</p><h4>핵심 이론 및 실습과의 연결</h4><p>클래스 정의만으로 DB 연결이 검증되지는 않는다. 객체 생성 후 실제 메서드를 호출하고 결과와 예외를 확인한다. 연결과 커서는 사용 후 닫아 자원 누수를 방지한다.</p><h4>핵심 용어 설명</h4><table><thead><tr><th>핵심 용어</th><th>의미 및 역할</th></tr></thead><tbody><tr><td>Instance(인스턴스)</td><td>생성된 객체</td></tr><tr><td>Constructor(생성자)</td><td>객체 초기화</td></tr><tr><td>Method(메서드)</td><td>객체의 동작</td></tr></tbody></table><h4>기능 및 확인 항목 비교</h4><table><thead><tr><th>항목</th><th>기능 및 특징</th></tr></thead><tbody><tr><td>객체 생성</td><td>초기 상태 준비</td></tr><tr><td>connect</td><td>DB 연결</td></tr><tr><td>execute</td><td>SQL 실행</td></tr><tr><td>fetch</td><td>결과 읽기</td></tr><tr><td>close</td><td>자원 해제</td></tr></tbody></table></section><section><h3>03 <b>ENVIRONMENT — 실습 환경</b></h3><p>Ubuntu 서버 · ~/docker-lab/python-fullstack/backend · 학생별 계정 사용</p><p>가상환경에서 각 객체의 연결과 조회 결과를 확인한다.</p></section><section class="inputs"><h3>04 <b>INPUT / OUTPUT — 실습 및 실행 결과 분석</b></h3><div class="controls"><button class="toggle">복사 버튼 숨기기</button></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>cd ~/docker-lab/python-fullstack/backend</code></pre></div></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>pwd</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>/home/mbc320/docker-lab/python-fullstack/backend</pre></div><p class="analysis">결과 분석: 가상환경에서 각 객체의 연결과 조회 결과를 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>command -v python</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>/home/mbc320/docker-lab/python-fullstack/backend/.venv/bin/python</pre></div><p class="analysis">결과 분석: 가상환경에서 각 객체의 연결과 조회 결과를 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>sudo docker exec python-fullstack-db healthcheck.sh --connect --innodb_initialized</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>[sudo] password for mbc320:</pre></div><p class="analysis">결과 분석: 가상환경에서 각 객체의 연결과 조회 결과를 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>echo $?</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>0</pre></div><p class="analysis">결과 분석: 가상환경에서 각 객체의 연결과 조회 결과를 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>python -c 'from config import Config; c = Config(); print("Class:", type(c).__name__); print("ENV_FILE:", c.env_file); print("APP_NAME:", c.APP_NAME); print("APP_ENV:", c.APP_ENV); print("FLASK_HOST:", c.FLASK_HOST); print("FLASK_PORT:", c.FLASK_PORT); print("FLASK_DEBUG:", c.FLASK_DEBUG); print("DB_HOST:", c.DB_HOST); print("DB_PORT:", c.DB_PORT); print("DB_NAME:", c.DB_NAME); print("DB_USER:", c.DB_USER); print("DB_PASSWORD:", "configured" if c.DB_PASSWORD else "missing")'</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>Class: Config
+ENV_FILE: /home/mbc320/docker-lab/python-fullstack/backend/.env
+APP_NAME: python-fullstack
+APP_ENV: development
+FLASK_HOST: 127.0.0.1
+FLASK_PORT: 5000
+FLASK_DEBUG: False
+DB_HOST: 127.0.0.1
+DB_PORT: 3306
+DB_NAME: member_db
+DB_USER: app_user
+DB_PASSWORD: configured</pre></div><p class="analysis">결과 분석: 가상환경에서 각 객체의 연결과 조회 결과를 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>python -c 'from config import Config; from db import Database; from repositories.member_repository import MemberRepository; from services.member_service import MemberService; c = Config(); d = Database(c); r = MemberRepository(d); s = MemberService(r); print("Config:", type(c).__name__); print("Database:", type(d).__name__); print("Repository:", type(r).__name__); print("Service:", type(s).__name__); print("Database -&gt; Config:", d.config is c); print("Repository -&gt; Database:", r.database is d); print("Service -&gt; Repository:", s.repository is r); print("Service -&gt; Config:", s.repository.database.config is c)'</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>Config: Config
+Database: Database
+Repository: MemberRepository
+Service: MemberService
+Database -&gt; Config: True
+Repository -&gt; Database: True
+Service -&gt; Repository: True
+Service -&gt; Config: True</pre></div><p class="analysis">결과 분석: 가상환경에서 각 객체의 연결과 조회 결과를 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>python -c 'from config import Config; from db import Database; d = Database(Config()); exec("with d.transaction() as connection:\n    print(\"Connection:\", type(connection).__name__)\n    print(\"Connected:\", connection.open)\n    with connection.cursor() as cursor:\n        print(\"Cursor:\", type(cursor).__name__)\n        cursor.execute(\"SELECT VERSION() AS version, USER() AS connection_user, CURRENT_USER() AS authenticated_account, DATABASE() AS database_name\")\n        print(cursor.fetchone())\nprint(\"Connection closed:\", not connection.open)")'</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>Connection: Connection
+Connected: True
+Cursor: DictCursor
+{'version': '11.4.13-MariaDB-ubu2404', 'connection_user': 'app_user@172.18.0.1', 'authenticated_account': 'app_user@%', 'database_name': 'member_db'}
+Connection closed: True</pre></div><p class="analysis">결과 분석: 가상환경에서 각 객체의 연결과 조회 결과를 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>python -c 'from models.member import Member; m = Member(name="김민수", email="minsu@example.com", phone="010-0000-0001"); print("Class:", type(m).__name__); print("ID:", m.id); print("Name:", m.name); print("Email:", m.email); print("Phone:", m.phone); print("Created at:", m.created_at); print("Updated at:", m.updated_at); print("Dictionary:", m.to_dict())'</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>Class: Member
+ID: None
+Name: 김민수
+Email: minsu@example.com
+Phone: 010-0000-0001
+Created at: None
+Updated at: None
+Dictionary: {'id': None, 'name': '김민수', 'email': 'minsu@example.com', 'phone': '010-0000-0001', 'created_at': None, 'updated_at': None}</pre></div><p class="analysis">결과 분석: 가상환경에서 각 객체의 연결과 조회 결과를 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>python -c 'from config import Config; from db import Database; from repositories.member_repository import MemberRepository; r = MemberRepository(Database(Config())); members = r.find_all(); print("Result type:", type(members).__name__); print("Member count:", len(members)); print("Object types:", [type(m).__name__ for m in members]); [print(m.to_dict()) for m in members]'</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>Result type: list
+Member count: 2
+Object types: ['Member', 'Member']
+{'id': 1, 'name': '김민수', 'email': 'minsu@example.com', 'phone': '010-0000-0001', 'created_at': '2026-11-26T07:06:12', 'updated_at': '2026-11-26T07:06:12'}
+{'id': 2, 'name': '이서연', 'email': 'seoyeon@example.com', 'phone': '010-0000-0099', 'created_at': '2026-11-26T07:06:16', 'updated_at': '2026-11-26T07:06:35'}</pre></div><p class="analysis">결과 분석: 가상환경에서 각 객체의 연결과 조회 결과를 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>python -c 'from config import Config; from db import Database; from repositories.member_repository import MemberRepository; from services.member_service import MemberService; s = MemberService(MemberRepository(Database(Config()))); m = s.get_member(1); print("Class:", type(m).__name__); print("ID:", m.id); print("Name:", m.name); print("Email:", m.email); print("Phone:", m.phone); print("Created at type:", type(m.created_at).__name__); print("Updated at type:", type(m.updated_at).__name__)'</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>Class: Member
+ID: 1
+Name: 김민수
+Email: minsu@example.com
+Phone: 010-0000-0001
+Created at type: datetime
+Updated at type: datetime</pre></div><p class="analysis">결과 분석: 가상환경에서 각 객체의 연결과 조회 결과를 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>python -c 'import json; from config import Config; from db import Database; from repositories.member_repository import MemberRepository; from services.member_service import MemberService; s = MemberService(MemberRepository(Database(Config()))); members = s.get_members(); data = [m.to_dict() for m in members]; result = json.dumps(data, ensure_ascii=False, indent=2); print(result); print("JSON type:", type(result).__name__); print("JSON round-trip:", json.loads(result) == data)'</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>[
+  {
+    "id": 1,
+    "name": "김민수",
+    "email": "minsu@example.com",
+    "phone": "010-0000-0001",
+    "created_at": "2026-11-26T07:06:12",
+    "updated_at": "2026-11-26T07:06:12"
+  },
+  {
+    "id": 2,
+    "name": "이서연",
+    "email": "seoyeon@example.com",
+    "phone": "010-0000-0099",
+    "created_at": "2026-11-26T07:06:16",
+    "updated_at": "2026-11-26T07:06:35"
+  }
+]
+JSON type: str
+JSON round-trip: True
+(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$</pre></div><p class="analysis">결과 분석: 가상환경에서 각 객체의 연결과 조회 결과를 확인한다.</p></div></section><section><h3>06 <b>CHECK POINT — 핵심 확인 사항</b></h3><p><label><input type="checkbox"/> Member 인스턴스</label></p><p><label><input type="checkbox"/> DB 연결</label></p><p><label><input type="checkbox"/> 직접 SQL</label></p></section></article><article id="c5-3-9"><div class="eyebrow">STEP 09</div><h2>백엔드 전체 모듈 통합 확인</h2><section><h3>01 <b>OBJECTIVE — 교육 목적</b></h3><p>서버는 첫 터미널에서 실행하고 curl과 ss는 두 번째 터미널에서 실행한다. 검증 후 첫 터미널에서 Ctrl+C로 종료한다.</p></section><section><h3>02 <b>THEORY — 이론 및 동작 원리</b></h3><figure class="step-topology" data-step="5-3-9"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 245" role="img" aria-label="Backend 통합 확인" style="width:100%;height:auto;max-width:900px"><defs><marker id="topo-c5-3-9" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/></marker></defs><rect x="8" y="8" width="744" height="229" rx="12" fill="#f8fafc" stroke="#cbd5e1"/><text x="380" y="36" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f172a">Backend 통합 확인</text><rect x="22" y="65" width="160" height="94" rx="8" fill="#eff6ff" stroke="#64748b" stroke-width="1.5"/><text x="102" y="100" text-anchor="middle" font-size="12" fill="#0f172a">curl</text><path d="M182 112 H203" stroke="#64748b" stroke-width="2" marker-end="url(#topo-c5-3-9)" /><rect x="207" y="65" width="160" height="94" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="3"/><text x="287" y="100" text-anchor="middle" font-size="12" fill="#0f172a">Flask API :5000</text><text x="287" y="150" text-anchor="middle" font-size="11" fill="#b91c1c">현재 STEP 핵심</text><path d="M367 112 H388" stroke="#64748b" stroke-width="2" marker-end="url(#topo-c5-3-9)" /><rect x="392" y="65" width="160" height="94" rx="8" fill="#eff6ff" stroke="#64748b" stroke-width="1.5"/><text x="472" y="100" text-anchor="middle" font-size="12" fill="#0f172a">Service / Repository</text><path d="M552 112 H573" stroke="#64748b" stroke-width="2" marker-end="url(#topo-c5-3-9)" /><rect x="577" y="65" width="160" height="94" rx="8" fill="#eff6ff" stroke="#64748b" stroke-width="1.5"/><text x="657" y="100" text-anchor="middle" font-size="12" fill="#0f172a">MariaDB</text><text x="380" y="199" text-anchor="middle" font-size="12" fill="#475569">화살표: 개념상 처리 방향 / 빨간 테두리: 현재 학습 대상</text></svg><figcaption>그림 3398. STEP 5-3-9 토폴로지 — Backend 통합 확인 (개념도)</figcaption><p>라우트 목록 및 API 응답을 확인합니다.</p></figure><h4>통합 API 검증</h4><p>Flask 앱은 설정부터 서비스까지 객체를 조립하고 Blueprint를 등록한다. HTTP 200은 요청 성공을 뜻하며 응답 본문도 확인해야 한다.</p><h4>핵심 이론 및 실습과의 연결</h4><p>모듈 통합에서는 import 경로, 설정 로딩, 라우트 등록, DB 연결을 함께 검증한다. 개별 모듈이 정상이어도 연결 관계가 틀리면 API가 실패할 수 있다.</p><h4>핵심 용어 설명</h4><table><thead><tr><th>핵심 용어</th><th>의미 및 역할</th></tr></thead><tbody><tr><td>Import(가져오기)</td><td>모듈 로딩</td></tr><tr><td>Integration(통합)</td><td>구성 요소 연결</td></tr><tr><td>Application Factory(앱 팩토리)</td><td>앱 생성 함수 패턴</td></tr></tbody></table><h4>기능 및 확인 항목 비교</h4><table><thead><tr><th>항목</th><th>기능 및 특징</th></tr></thead><tbody><tr><td>문법 검사</td><td>코드 구문 확인</td></tr><tr><td>import 검사</td><td>모듈 로딩</td></tr><tr><td>API 호출</td><td>요청 처리</td></tr><tr><td>DB 조회</td><td>데이터 연동</td></tr></tbody></table></section><section><h3>03 <b>ENVIRONMENT — 실습 환경</b></h3><p>Ubuntu 서버 · ~/docker-lab/python-fullstack/backend · 학생별 계정 사용</p><p>서버는 첫 터미널에서 실행하고 curl과 ss는 두 번째 터미널에서 실행한다. 검증 후 첫 터미널에서 Ctrl+C로 종료한다.</p></section><section class="inputs"><h3>04 <b>INPUT / OUTPUT — 실습 및 실행 결과 분석</b></h3><div class="controls"><button class="toggle">복사 버튼 숨기기</button></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>ss -ltn '( sport = :5000 )'</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>State             Recv-Q             Send-Q                           Local Address:Port                           Peer Address:Port             Process</pre></div><p class="analysis">결과 분석: 서버는 첫 터미널에서 실행하고 curl과 ss는 두 번째 터미널에서 실행한다. 검증 후 첫 터미널에서 Ctrl+C로 종료한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>python -m flask --app app routes</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>Endpoint               Methods  Rule                        
+---------------------  -------  ----------------------------
+health                 GET      /api/health                 
+index                  GET      /                           
+members.create_member  POST     /api/members                
+members.delete_member  DELETE   /api/members/&lt;int:member_id&gt;
+members.get_member     GET      /api/members/&lt;int:member_id&gt;
+members.get_members    GET      /api/members                
+members.update_member  PUT      /api/members/&lt;int:member_id&gt;
+static                 GET      /static/&lt;path:filename&gt;</pre></div><p class="analysis">결과 분석: 서버는 첫 터미널에서 실행하고 curl과 ss는 두 번째 터미널에서 실행한다. 검증 후 첫 터미널에서 Ctrl+C로 종료한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>python app.py</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>* Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+^C(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$ python app.py &amp;
+[1] 1813104</pre></div><p class="analysis">결과 분석: 서버는 첫 터미널에서 실행하고 curl과 ss는 두 번째 터미널에서 실행한다. 검증 후 첫 터미널에서 Ctrl+C로 종료한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>curl -i http://127.0.0.1:5000/</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>127.0.0.1 - - [30/Nov/2026 09:58:27] "GET / HTTP/1.1" 200 -
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.3
+Date: Mon, 30 Nov 2026 09:58:27 GMT
+Content-Type: application/json
+Content-Length: 96
+Connection: close
+
+{"environment":"development","message":"Flask backend is running","service":"python-fullstack"}</pre></div><p class="analysis">결과 분석: 서버는 첫 터미널에서 실행하고 curl과 ss는 두 번째 터미널에서 실행한다. 검증 후 첫 터미널에서 Ctrl+C로 종료한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>curl -i http://127.0.0.1:5000/api/health</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>127.0.0.1 - - [30/Nov/2026 09:58:30] "GET /api/health HTTP/1.1" 200 -
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.3
+Date: Mon, 30 Nov 2026 09:58:30 GMT
+Content-Type: application/json
+Content-Length: 45
+Connection: close
+
+{"service":"python-fullstack","status":"ok"}</pre></div><p class="analysis">결과 분석: 서버는 첫 터미널에서 실행하고 curl과 ss는 두 번째 터미널에서 실행한다. 검증 후 첫 터미널에서 Ctrl+C로 종료한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>curl -i http://127.0.0.1:5000/api/members</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>127.0.0.1 - - [30/Nov/2026 09:58:32] "GET /api/members HTTP/1.1" 200 -
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.3
+Date: Mon, 30 Nov 2026 09:58:32 GMT
+Content-Type: application/json
+Content-Length: 304
+Connection: close
+
+[{"created_at":"2026-11-26T07:06:12","email":"minsu@example.com","id":1,"name":"김민수","phone":"010-0000-0001","updated_at":"2026-11-26T07:06:12"},{"created_at":"2026-11-26T07:06:16","email":"seoyeon@example.com","id":2,"name":"이서연","phone":"010-0000-0099","updated_at":"2026-11-26T07:06:35"}]</pre></div><p class="analysis">결과 분석: 서버는 첫 터미널에서 실행하고 curl과 ss는 두 번째 터미널에서 실행한다. 검증 후 첫 터미널에서 Ctrl+C로 종료한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>curl -i http://127.0.0.1:5000/api/members/1</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>127.0.0.1 - - [30/Nov/2026 09:58:35] "GET /api/members/1 HTTP/1.1" 200 -
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.3
+Date: Mon, 30 Nov 2026 09:58:35 GMT
+Content-Type: application/json
+Content-Length: 150
+Connection: close
+
+{"created_at":"2026-11-26T07:06:12","email":"minsu@example.com","id":1,"name":"김민수","phone":"010-0000-0001","updated_at":"2026-11-26T07:06:12"}</pre></div><p class="analysis">결과 분석: 서버는 첫 터미널에서 실행하고 curl과 ss는 두 번째 터미널에서 실행한다. 검증 후 첫 터미널에서 Ctrl+C로 종료한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>curl -i http://127.0.0.1:5000/api/members/2</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>127.0.0.1 - - [30/Nov/2026 09:58:39] "GET /api/members/2 HTTP/1.1" 200 -
+HTTP/1.1 200 OK
+Server: Werkzeug/3.1.9 Python/3.12.3
+Date: Mon, 30 Nov 2026 09:58:39 GMT
+Content-Type: application/json
+Content-Length: 152
+Connection: close
+
+{"created_at":"2026-11-26T07:06:16","email":"seoyeon@example.com","id":2,"name":"이서연","phone":"010-0000-0099","updated_at":"2026-11-26T07:06:35"}</pre></div><p class="analysis">결과 분석: 서버는 첫 터미널에서 실행하고 curl과 ss는 두 번째 터미널에서 실행한다. 검증 후 첫 터미널에서 Ctrl+C로 종료한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>curl -fsS http://127.0.0.1:5000/api/members | python3 -m json.tool --no-ensure-ascii</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>127.0.0.1 - - [30/Nov/2026 09:58:43] "GET /api/members HTTP/1.1" 200 -
+[
+    {
+        "created_at": "2026-11-26T07:06:12",
+        "email": "minsu@example.com",
+        "id": 1,
+        "name": "김민수",
+        "phone": "010-0000-0001",
+        "updated_at": "2026-11-26T07:06:12"
+    },
+    {
+        "created_at": "2026-11-26T07:06:16",
+        "email": "seoyeon@example.com",
+        "id": 2,
+        "name": "이서연",
+        "phone": "010-0000-0099",
+        "updated_at": "2026-11-26T07:06:35"
+    }
+]</pre></div><p class="analysis">결과 분석: 서버는 첫 터미널에서 실행하고 curl과 ss는 두 번째 터미널에서 실행한다. 검증 후 첫 터미널에서 Ctrl+C로 종료한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>ss -ltnp '( sport = :5000 )'</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>State              Recv-Q             Send-Q                          Local Address:Port                           Peer Address:Port             Process             
+LISTEN             0                  128                                 127.0.0.1:5000                                0.0.0.0:*                 users:(("python",pid=1813104,fd=3))</pre></div><p class="analysis">결과 분석: 서버는 첫 터미널에서 실행하고 curl과 ss는 두 번째 터미널에서 실행한다. 검증 후 첫 터미널에서 Ctrl+C로 종료한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>ss -ltn '( sport = :5000 )'</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>State              Recv-Q             Send-Q                          Local Address:Port                           Peer Address:Port             Process             
+LISTEN             0                  128                                 127.0.0.1:5000                                0.0.0.0:*                                    
+(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$</pre></div><p class="analysis">결과 분석: 서버는 첫 터미널에서 실행하고 curl과 ss는 두 번째 터미널에서 실행한다. 검증 후 첫 터미널에서 Ctrl+C로 종료한다.</p></div><div class="practice-item"><div class="command"><div class="bar">(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$  <button class="copy">복사</button></div><pre><code>ss -ltn '( sport = :5000 )'</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>State             Recv-Q             Send-Q                           Local Address:Port                           Peer Address:Port             Process             
+(.venv) mbc320@ai1060-7:~/docker-lab/python-fullstack/backend$</pre></div><p class="analysis">결과 분석: 서버는 첫 터미널에서 실행하고 curl과 ss는 두 번째 터미널에서 실행한다. 검증 후 첫 터미널에서 Ctrl+C로 종료한다.</p></div></section><section><h3>06 <b>CHECK POINT — 핵심 확인 사항</b></h3><p><label><input type="checkbox"/> REST API</label></p><p><label><input type="checkbox"/> 라우팅</label></p><p><label><input type="checkbox"/> 프로세스 종료</label></p></section></article><nav aria-label="단원 이동"><a href="chapter05-unit02.html">← 이전 단원</a> <a href="chapter05-unit04.html">다음 단원 →</a></nav></main><dialog id="viewer"><button id="close">닫기</button><img alt="확대 그림"/></dialog><div id="status"></div><script src="app.js"></script></html>

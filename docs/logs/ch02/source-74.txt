@@ -1,0 +1,44 @@
+mbc320@ai1060-7:~$ sudo ufw status numbered
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    Anywhere                  
+[ 2] 8000/tcp                   ALLOW IN    Anywhere                  
+[ 3] 9090/tcp                   ALLOW IN    Anywhere                  
+[ 4] 9100/tcp                   ALLOW IN    Anywhere                  
+[ 5] 9835/tcp                   ALLOW IN    Anywhere                  
+[ 6] 22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+[ 7] 8000/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[ 8] 9090/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[ 9] 9100/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[10] 9835/tcp (v6)              ALLOW IN    Anywhere (v6)             
+
+mbc320@ai1060-7:~$ sudo tee /usr/local/sbin/docker-lab-firewall.sh > /dev/null <<'EOF'
+#!/bin/bash
+set -e
+
+RULE=(
+    -p tcp
+    ! -s 192.168.0.0/24
+    -m conntrack
+    --ctdir ORIGINAL
+    --ctorigdst 192.168.0.147
+    --ctorigdstport 8080
+    -j DROP
+)
+
+if ! /usr/sbin/iptables -C DOCKER-USER "${RULE[@]}"; then
+    /usr/sbin/iptables -I DOCKER-USER 1 "${RULE[@]}"
+fi
+EOF
+mbc320@ai1060-7:~$ sudo chmod 750 /usr/local/sbin/docker-lab-firewall.sh
+mbc320@ai1060-7:~$ ls -l /usr/local/sbin/docker-lab-firewall.sh
+-rwxr-x--- 1 root root 284 Nov 25 04:14 /usr/local/sbin/docker-lab-firewall.sh
+mbc320@ai1060-7:~$ sudo bash -n /usr/local/sbin/docker-lab-firewall.sh
+mbc320@ai1060-7:~$ sudo /usr/local/sbin/docker-lab-firewall.sh
+mbc320@ai1060-7:~$ sudo /usr/local/sbin/docker-lab-firewall.sh
+mbc320@ai1060-7:~$ sudo iptables -L DOCKER-USER -n -v --line-numbers
+Chain DOCKER-USER (1 references)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        0     0 DROP       6    --  *      *      !192.168.0.0/24       0.0.0.0/0            ctorigdst 192.168.0.147 ctorigdstport 8080 ctdir ORIGINAL

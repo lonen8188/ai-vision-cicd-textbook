@@ -1,0 +1,116 @@
+
+# ==================================================
+# python-fullstack-member
+# 조원 kim8188 전용 Docker Compose 개발 환경
+#
+# 기존 compose.yaml과 함께 사용한다.
+# 기존 조장 운영 환경의 설정은 변경하지 않는다.
+# ==================================================
+
+# Compose 프로젝트 이름을 분리한다.
+# 컨테이너, 네트워크, 볼륨 이름의 접두사로 사용된다.
+name: python-fullstack-member
+
+services:
+
+  # ------------------------------------------------
+  # Nginx Proxy (리버스 프록시)
+  # ------------------------------------------------
+  proxy:
+
+    # 기존 3000 포트 설정을 완전히 교체한다.
+    # !override가 없으면 기존 포트가 함께 남을 수 있다.
+    # 호스트의 3001 포트를 컨테이너 80 포트에 연결한다.
+    # 127.0.0.1은 서버 내부에서만 접속하도록 제한한다.
+    ports: !override
+      - "127.0.0.1:3001:80"
+
+    # 개발용 컨테이너는 서버 재부팅 시
+    # 자동으로 시작하지 않도록 설정한다.
+    restart: "no"
+
+    # 조장 운영 환경과 구분하기 위한 라벨
+    labels:
+      lab.project: python-fullstack-member
+      lab.environment: development
+      lab.owner: kim8188
+
+  # ------------------------------------------------
+  # Frontend (React / Next.js)
+  # ------------------------------------------------
+  frontend:
+
+    # 기존 조장용 이미지 태그를 덮어쓰지 않도록
+    # 조원 전용 이미지 이름과 개발 태그를 사용한다.
+    image: python-fullstack-member-frontend:dev
+
+    restart: "no"
+
+    labels:
+      lab.project: python-fullstack-member
+      lab.environment: development
+      lab.owner: kim8188
+
+    # 기존 Dockerfile 및 build 설정은 상속한다.
+    # 컨테이너 내부 포트 3000도 그대로 유지한다.
+
+  # ------------------------------------------------
+  # Backend (Flask / Gunicorn)
+  # ------------------------------------------------
+  backend:
+
+    # 조원 전용 Backend 이미지를 사용한다.
+    image: python-fullstack-member-backend:dev
+
+    restart: "no"
+
+    environment:
+
+      # 로컬 HTTP 개발 환경에서 인증 쿠키 사용
+      AUTH_COOKIE_SECURE: "false"
+
+      # CSRF 방어를 위한 허용 요청 출처
+      AUTH_ALLOWED_ORIGIN: "http://127.0.0.1:3001"
+
+    labels:
+      lab.project: python-fullstack-member
+      lab.environment: development
+      lab.owner: kim8188
+
+    # 기존 Flask 환경변수와 DB 접속 설정을 상속한다.
+    # 내부 포트 5000은 변경하지 않는다.
+    # DB 비밀번호는 조원 프로젝트의 Secret을 사용한다.
+
+  # ------------------------------------------------
+  # Database (MariaDB)
+  # ------------------------------------------------
+  db:
+
+    # MariaDB 공식 이미지는 기존 환경과 공유한다.
+    # 실제 데이터는 별도의 Docker Volume에 저장된다.
+
+    restart: "no"
+
+    labels:
+      lab.project: python-fullstack-member
+      lab.environment: development
+      lab.owner: kim8188
+
+    # 기존 DB 초기화 SQL을 그대로 사용한다.
+    # 운영 DB의 데이터를 복사하지 않는다.
+
+# ==================================================
+# networks, volumes, secrets는 compose.yaml에서 상속한다.
+#
+# 프로젝트 이름이 다르므로 생성되는 리소스도 분리된다.
+#
+# Network:
+#   python-fullstack-member_app-network
+#   python-fullstack-member_db-network
+#
+# Volume:
+#   python-fullstack-member_db-data
+#
+# Secret:
+#   현재 조원 프로젝트 폴더의 secrets/compose 사용
+# ==================================================

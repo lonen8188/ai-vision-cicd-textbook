@@ -1,0 +1,16 @@
+mbc320@ai1060-7:~$ swapon --show
+NAME      TYPE SIZE USED PRIO
+/swap.img file   4G   0B   -2
+mbc320@ai1060-7:~$ cat /etc/fstab
+# /etc/fstab: static file system information.
+#
+# Use 'blkid' to print the universally unique identifier for a
+# device; this may be used with UUID= as a more robust way to name devices
+# that works even if disks are added and removed. See fstab(5).
+#
+# <file system> <mount point>   <type>  <options>       <dump>  <pass>
+# / was on /dev/sda2 during curtin installation
+/dev/disk/by-uuid/33c6d0e1-831f-4f00-b144-5d8ffc2fbedb / ext4 defaults 0 1
+# /boot/efi was on /dev/sda1 during curtin installation
+/dev/disk/by-uuid/75C5-234B /boot/efi vfat defaults 0 1
+/swap.img       none    swap    sw      0       0

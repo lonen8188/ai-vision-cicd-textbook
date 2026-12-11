@@ -1,0 +1,105 @@
+
+# ============================================================
+# 프로젝트: python-fullstack
+# 파일명: 01-configmap.yaml
+# 목적: Backend 애플리케이션 환경변수 관리
+# ============================================================
+
+# ConfigMap은 Kubernetes Core API에 포함된 리소스이다.
+apiVersion: v1
+
+# 일반 설정값을 저장하는 ConfigMap 리소스를 생성한다.
+# 비밀번호 및 인증 토큰은 Secret으로 별도 관리한다.
+kind: ConfigMap
+
+metadata:
+
+  # Backend Deployment에서 참조할 ConfigMap 이름이다.
+  name: backend-config
+
+  # python-fullstack 프로젝트 전용 Namespace에 생성한다.
+  namespace: python-fullstack
+
+  # 프로젝트 및 서비스 역할을 식별하는 Label이다.
+  labels:
+    app: python-fullstack
+    component: backend
+
+# data에는 애플리케이션에 전달할 일반 설정값을 작성한다.
+# ConfigMap의 data 값은 문자열 형식이어야 한다.
+data:
+
+  # ----------------------------------------------------------
+  # 1. Application(애플리케이션) 설정
+  # ----------------------------------------------------------
+
+  # 애플리케이션 이름이다.
+  # Flask의 Health API 응답에도 사용된다.
+  APP_NAME: "python-fullstack"
+
+  # 운영 환경으로 실행한다.
+  APP_ENV: "production"
+
+  # 컨테이너 내부 모든 네트워크 인터페이스에서
+  # HTTP 요청을 받을 수 있도록 설정한다.
+  FLASK_HOST: "0.0.0.0"
+
+  # Flask 애플리케이션의 내부 서비스 포트이다.
+  # 실제 Gunicorn 수신 포트는 이미지의 CMD에서 지정한다.
+  FLASK_PORT: "5000"
+
+  # 운영 환경에서는 Debug(디버그) 모드를 비활성화한다.
+  FLASK_DEBUG: "0"
+
+  # ----------------------------------------------------------
+  # 2. Database(데이터베이스) 연결 설정
+  # ----------------------------------------------------------
+
+  # MariaDB에 연결할 Kubernetes Service 이름이다.
+  # CoreDNS가 db 이름을 Service의 ClusterIP로 변환한다.
+  # Backend와 db Service는 동일한 Namespace에 위치한다.
+  DB_HOST: "db"
+
+  # MariaDB 내부 TCP 서비스 포트이다.
+  # 호스트의 기존 Docker MariaDB 포트와는 별개이다.
+  DB_PORT: "3306"
+
+  # 기존 프로젝트에서 사용하던 데이터베이스 이름이다.
+  DB_NAME: "member_db"
+
+  # 회원관리 애플리케이션 전용 데이터베이스 사용자이다.
+  # 관리자 root 계정은 Backend에 제공하지 않는다.
+  DB_USER: "app_user"
+
+  # ----------------------------------------------------------
+  # 3. Secret(인증 정보) 파일 연결 설정
+  # ----------------------------------------------------------
+
+  # 실제 비밀번호가 아닌 Secret 파일의 경로이다.
+  # Backend의 config.py가 이 파일을 읽어 비밀번호를 얻는다.
+  #
+  # 이후 Backend Deployment에서 Secret Volume을 연결한다.
+  # UID/GID 10001 사용자가 읽을 수 있도록 권한을 설정한다.
+  #
+  # DB_PASSWORD 환경변수는 함께 사용하지 않는다.
+  DB_PASSWORD_FILE: "/run/secrets/mariadb_app_password"
+
+
+
+  # ----------------------------------------------------------
+  # 4. Authentication(회원 인증) 및 보안 설정
+  # ----------------------------------------------------------
+
+  # 로그인, 회원가입, 개인정보 수정 요청을 허용할 출처이다.
+  #
+  # 브라우저의 Origin 헤더와 정확하게 일치해야 한다.
+  # 허용되지 않은 출처의 요청은 Flask에서 차단한다.
+  #
+  # Traefik HTTPS NodePort인 30443번을 사용한다.
+  AUTH_ALLOWED_ORIGIN: "https://192.168.0.147:30443"
+
+  # Secure Cookie(보안 쿠키)를 활성화한다.
+  #
+  # 로그인 세션 쿠키가 HTTPS 연결에서만 전송되도록 한다.
+  # HTTP 연결에서는 인증 쿠키가 전송되지 않는다.
+  AUTH_COOKIE_SECURE: "true"

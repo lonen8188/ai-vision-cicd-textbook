@@ -1,0 +1,69 @@
+mbc320@ai1060-7:~$ systemctl is-active docker containerd
+active
+active
+mbc320@ai1060-7:~$ systemctl is-enabled docker containerd
+enabled
+enabled
+mbc320@ai1060-7:~$ sudo docker version
+[sudo] password for mbc320: 
+Client: Docker Engine - Community
+ Version:           29.10.1
+ API version:       1.57
+ Go version:        go1.27.4
+ Git commit:        c48360f
+ Built:             Tue Nov 24 19:44:17 2026
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          29.10.1
+  API version:      1.57 (minimum version 1.40)
+  Go version:       go1.27.4
+  Git commit:       54cd494
+  Built:            Tue Nov 24 19:44:40 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.2
+  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc:
+  Version:          1.5.3
+  GitCommit:        v1.5.3-0-g46365c62
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+mbc320@ai1060-7:~$ sudo ss -lntup
+Netid          State           Recv-Q          Send-Q                     Local Address:Port                      Peer Address:Port          Process                                                           
+udp            UNCONN          0               0                             127.0.0.54:53                             0.0.0.0:*              users:(("systemd-resolve",pid=619,fd=16))                        
+udp            UNCONN          0               0                          127.0.0.53%lo:53                             0.0.0.0:*              users:(("systemd-resolve",pid=619,fd=14))                        
+tcp            LISTEN          0               5                                0.0.0.0:9835                           0.0.0.0:*              users:(("python3",pid=1221,fd=3))                                
+tcp            LISTEN          0               128                            127.0.0.1:39463                          0.0.0.0:*              users:(("code-7debcd0e2a",pid=907876,fd=9))                      
+tcp            LISTEN          0               4096                             0.0.0.0:22                             0.0.0.0:*              users:(("sshd",pid=1354,fd=3),("systemd",pid=1,fd=102))          
+tcp            LISTEN          0               511                            127.0.0.1:8001                           0.0.0.0:*              users:(("node",pid=1318,fd=24))                                  
+tcp            LISTEN          0               4096                       127.0.0.53%lo:53                             0.0.0.0:*              users:(("systemd-resolve",pid=619,fd=15))                        
+tcp            LISTEN          0               128                            127.0.0.1:8081                           0.0.0.0:*              users:(("jupyterhub",pid=1255,fd=12))                            
+tcp            LISTEN          0               128                            127.0.0.1:41033                          0.0.0.0:*              users:(("code-7debcd0e2a",pid=907525,fd=11))                     
+tcp            LISTEN          0               511                              0.0.0.0:8000                           0.0.0.0:*              users:(("node",pid=1318,fd=23))                                  
+tcp            LISTEN          0               4096                          127.0.0.54:53                             0.0.0.0:*              users:(("systemd-resolve",pid=619,fd=17))                        
+tcp            LISTEN          0               4096                                [::]:22                                [::]:*              users:(("sshd",pid=1354,fd=4),("systemd",pid=1,fd=103))          
+tcp            LISTEN          0               4096                                   *:9100                                 *:*              users:(("prometheus-node",pid=718,fd=3))                         
+tcp            LISTEN          0               4096                                   *:9090                                 *:*              users:(("systemd",pid=1,fd=105))                                 
+mbc320@ai1060-7:~$ sudo ufw status numbered
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    Anywhere                  
+[ 2] 8000/tcp                   ALLOW IN    Anywhere                  
+[ 3] 9090/tcp                   ALLOW IN    Anywhere                  
+[ 4] 9100/tcp                   ALLOW IN    Anywhere                  
+[ 5] 9835/tcp                   ALLOW IN    Anywhere                  
+[ 6] 22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+[ 7] 8000/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[ 8] 9090/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[ 9] 9100/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[10] 9835/tcp (v6)              ALLOW IN    Anywhere (v6)             
+
+mbc320@ai1060-7:~$ sysctl net.ipv4.ip_forward
+net.ipv4.ip_forward = 1

@@ -1,0 +1,96 @@
+apiVersion: v1
+kind: Pod
+
+metadata:
+  name: backend-image-study
+  namespace: python-fullstack
+  labels:
+    app: python-fullstack
+    component: backend
+    lab: registry-study
+
+spec:
+  restartPolicy: Always
+  automountServiceAccountToken: false
+
+  imagePullSecrets:
+    - name: ghcr-secret
+
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+
+  containers:
+    - name: backend
+      image: ghcr.io/lonen8188/python-fullstack-backend:ci-7-1
+      imagePullPolicy: Always
+
+      command:
+        - /bin/sh
+        - -c
+        - sleep infinity
+
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop:
+            - ALL
+
+      resources:
+        requests:
+          cpu: "10m"
+          memory: "32Mi"
+        limits:
+          cpu: "200m"
+          memory: "128Mi"
+
+---
+apiVersion: v1
+kind: Pod
+
+metadata:
+  name: frontend-image-study
+  namespace: python-fullstack
+  labels:
+    app: python-fullstack
+    component: frontend
+    lab: registry-study
+
+spec:
+  restartPolicy: Always
+  automountServiceAccountToken: false
+
+  imagePullSecrets:
+    - name: ghcr-secret
+
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+
+  containers:
+    - name: frontend
+      image: ghcr.io/lonen8188/python-fullstack-frontend:ci-7-1
+      imagePullPolicy: Always
+
+      command:
+        - /bin/sh
+        - -c
+        - sleep infinity
+
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop:
+            - ALL
+
+      resources:
+        requests:
+          cpu: "10m"
+          memory: "32Mi"
+        limits:
+          cpu: "200m"
+          memory: "128Mi"

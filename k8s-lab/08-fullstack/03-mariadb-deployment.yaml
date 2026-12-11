@@ -1,0 +1,208 @@
+# Deployment(배포) 리소스에서 사용하는 API 버전
+apiVersion: apps/v1
+
+# Pod의 생성, 유지 및 교체를 관리하는 리소스
+kind: Deployment
+
+metadata:
+  # MariaDB Deployment 이름
+  name: mariadb
+
+  # python-fullstack 전용 네임스페이스
+  namespace: python-fullstack
+
+  # 프로젝트 및 구성 요소를 구분하는 레이블
+  labels:
+    app: python-fullstack
+    component: database
+
+spec:
+  # MariaDB는 단일 인스턴스로 운영
+  # 동일한 데이터 디렉터리에 여러 DB가
+  # 동시에 접근하지 않도록 복제본을 1개로 설정
+  replicas: 1
+
+  # 기존 Pod를 종료한 후 새로운 Pod를 생성
+  # Deployment 업데이트 시 DB 동시 실행 방지
+  strategy:
+    type: Recreate
+
+  # Deployment가 관리할 Pod를 선택하는 조건
+  selector:
+    matchLabels:
+      app: python-fullstack
+      component: database
+
+  # 실제 생성할 Pod의 설계 정보
+  template:
+    metadata:
+      labels:
+        app: python-fullstack
+        component: database
+
+    spec:
+      # Kubernetes API에 접근할 필요가 없으므로
+      # ServiceAccount 인증 토큰 자동 연결 비활성화
+      automountServiceAccountToken: false
+
+      # MariaDB가 정상적으로 종료되고
+      # 데이터를 디스크에 기록할 수 있도록 시간 부여
+      terminationGracePeriodSeconds: 60
+
+      containers:
+        - name: mariadb
+
+          # 기존 Docker Compose와 동일한 이미지 계열
+          image: mariadb:11.4
+
+          # 노드에 이미지가 없을 경우 다운로드
+          imagePullPolicy: IfNotPresent
+
+          # MariaDB 컨테이너 내부 통신 포트
+          # 이 설정만으로 외부에 포트가 공개되지는 않음
+          ports:
+            - name: mysql
+              containerPort: 3306
+              protocol: TCP
+
+          # MariaDB 초기화에 필요한 환경변수
+          env:
+            # 최초 생성할 데이터베이스 이름
+            - name: MARIADB_DATABASE
+              value: "member_db"
+
+            # 애플리케이션 전용 DB 계정
+            - name: MARIADB_USER
+              value: "app_user"
+
+            # root 비밀번호를 Secret 파일에서 읽음
+            - name: MARIADB_ROOT_PASSWORD_FILE
+              value: "/run/secrets/mariadb_root_password"
+
+            # app_user 비밀번호를 Secret 파일에서 읽음
+            - name: MARIADB_PASSWORD_FILE
+              value: "/run/secrets/mariadb_app_password"
+
+            # root 계정의 원격 접속 제한
+            - name: MARIADB_ROOT_HOST
+              value: "localhost"
+
+          # 컨테이너 내부에 연결할 볼륨
+          volumeMounts:
+            # 실제 데이터베이스 파일 저장 위치
+            # Pod가 삭제되어도 PVC에 데이터 유지
+            - name: database-data
+              mountPath: /var/lib/mysql
+
+            # 신규 DB 초기화 시 실행할 SQL 파일
+            # 01-schema.sql
+            # 02-seed.sql
+            # 03-privileges.sql
+            - name: database-init
+              mountPath: /docker-entrypoint-initdb.d
+              readOnly: true
+
+            # Root 및 App Secret 파일 연결
+            # 컨테이너에서 비밀번호 파일 수정 방지
+            - name: database-secrets
+              mountPath: /run/secrets
+              readOnly: true
+
+          # Startup Probe(시작 검사)
+          # MariaDB 접속 및 InnoDB 초기화 상태 검사
+          # 시작 검사가 성공하기 전에는
+          # Readiness와 Liveness 검사를 수행하지 않음
+          startupProbe:
+            exec:
+              command:
+                - healthcheck.sh
+                - --connect
+                - --innodb_initialized
+
+            # 5초마다 시작 상태 확인
+            periodSeconds: 5
+
+            # 검사 명령의 최대 대기 시간
+            timeoutSeconds: 5
+
+            # 초기화에 약 300초의 검사 시간 허용
+            failureThreshold: 60
+
+          # Readiness Probe(준비 상태 검사)
+          # DB가 준비된 경우에만 Service의
+          # 정상적인 요청 전달 대상으로 사용
+          readinessProbe:
+            exec:
+              command:
+                - healthcheck.sh
+                - --connect
+                - --innodb_initialized
+
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+
+          # Liveness Probe(생존 상태 검사)
+          # MariaDB가 지속적으로 응답하지 않으면
+          # Kubernetes가 컨테이너를 재시작
+          livenessProbe:
+            exec:
+              command:
+                - healthcheck.sh
+                - --connect
+                - --innodb_initialized
+
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 5
+
+          # Resource(자원) 사용량 설정
+          resources:
+            # 스케줄링 시 확보할 기준 자원
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+
+            # 컨테이너의 최대 자원 사용 제한
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"
+
+      # Pod에서 사용할 볼륨의 실제 공급원 정의
+      volumes:
+        # 10-7에서 생성한 기존 PVC 재사용
+        # StorageClass: local-path-retain
+        # 요청 용량: 5Gi
+        - name: database-data
+          persistentVolumeClaim:
+            claimName: mariadb-data
+
+        # Step 2에서 생성한 SQL ConfigMap 연결
+        # ConfigMap의 각 데이터 키가 파일로 생성됨
+        - name: database-init
+          configMap:
+            name: mariadb-init-sql
+
+        # Projected Volume(통합 볼륨)
+        # 서로 다른 Secret 2개를 하나의
+        # /run/secrets 디렉터리에 연결
+        - name: database-secrets
+          projected:
+            # 읽기 전용 파일 권한
+            # MariaDB 실행 계정도 읽을 수 있도록 설정
+            defaultMode: 0444
+
+            sources:
+              # 관리자 전용 비밀번호
+              - secret:
+                  name: mariadb-root-secret
+                  items:
+                    - key: mariadb_root_password
+                      path: mariadb_root_password
+
+              # 애플리케이션 전용 비밀번호
+              - secret:
+                  name: mariadb-app-secret
+                  items:
+                    - key: mariadb_app_password
+                      path: mariadb_app_password

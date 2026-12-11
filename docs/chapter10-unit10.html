@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+
+<html lang="ko"><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Chapter 10 - 10-1</title><link href="style.css" rel="stylesheet"/><header><button id="menu">☰</button><strong>Docker · Kubernetes · CI/CD</strong><span>Chapter 10 · 단원 10-1</span></header><aside class="sidebar"><div class="controls"><button id="expand">전체 펼치기</button><button id="collapse">전체 접기</button></div><details><summary>Chapter 01. Ubuntu 서버 환경 구축 및 점검</summary><details><summary>1-1. 실습 환경 구성 및 원격 접속</summary><a href="chapter01-unit01.html#s1-1">STEP 01. 전체 CI/CD 프로젝트 및 실습 환경 이해</a><a href="chapter01-unit01.html#s1-2">STEP 02. VS Code 원격 접속 및 서버·사용자 확인</a></details><details><summary>1-2. Ubuntu 시스템 및 하드웨어 확인</summary><a href="chapter01-unit02.html#s2-1">STEP 01. Ubuntu 운영체제 및 Kernel 확인</a><a href="chapter01-unit02.html#s2-2">STEP 02. CPU, Memory 및 Swap 확인</a><a href="chapter01-unit02.html#s2-3">STEP 03. 디스크 및 파일 시스템 확인</a><a href="chapter01-unit02.html#s2-4">STEP 04. GPU 및 NVIDIA Driver 확인</a></details><details><summary>1-3. 네트워크 및 기존 서비스 보호</summary><a href="chapter01-unit03.html#s3-1">STEP 01. 네트워크 인터페이스, IP 및 Routing 확인</a><a href="chapter01-unit03.html#s3-2">STEP 02. 기존 서비스 및 사용 중인 포트 확인</a><a href="chapter01-unit03.html#s3-3">STEP 03. UFW 방화벽 및 기존 서비스 HTTP 응답 검증</a><a href="chapter01-unit03.html#s3-4">STEP 04. Docker 및 Kubernetes 설치 여부 확인</a></details><details><summary>1-4. 컨테이너 실행 환경 사전 점검</summary><a href="chapter01-unit04.html#s4-1">STEP 01. Cgroup v2 및 Controller 확인</a><a href="chapter01-unit04.html#s4-2">STEP 02. Kernel Module, IP Forwarding 및 Bridge 설정 확인</a><a href="chapter01-unit04.html#s4-3">STEP 03. Swap 및 영구 마운트 설정 확인</a></details><details><summary>1-5. 외부 네트워크 연결 및 설치 준비 완료</summary><a href="chapter01-unit05.html#s5-1">STEP 01. GitHub, GHCR 및 Docker 저장소 연결 확인</a><a href="chapter01-unit05.html#s5-2">STEP 02. 최초 서버 환경 종합 분석 및 Chapter 02 연결</a></details></details><details><summary>Chapter 02. Docker 기초 구축 및 활용</summary><details><summary>2-1. Docker 기본 이론 및 설치 준비</summary><a href="chapter02-unit01.html#c2-1-1">STEP 01. 가상 머신과 컨테이너의 구조 및 비교</a><a href="chapter02-unit01.html#c2-1-2">STEP 02. Docker Engine 내부 구조 및 동작 원리</a><a href="chapter02-unit01.html#c2-1-3">STEP 03. APT 패키지 갱신 및 설치 준비</a></details><details><summary>2-2. GPG Key 및 Docker 공식 저장소 등록</summary><a href="chapter02-unit02.html#c2-2-1">STEP 01. GPG Key 및 전자서명 검증 원리</a><a href="chapter02-unit02.html#c2-2-2">STEP 02. Keyring 디렉터리 및 GPG Key 등록</a><a href="chapter02-unit02.html#c2-2-3">STEP 03. Docker 공식 저장소 등록 및 검증</a></details><details><summary>2-3. Docker Engine 설치</summary><a href="chapter02-unit03.html#c2-3-1">STEP 01. Docker 구성 패키지 이해 및 설치</a><a href="chapter02-unit03.html#c2-3-2">STEP 02. Docker Engine 및 구성 요소 버전 확인</a></details><details><summary>2-4. Docker 서비스 및 포트 검증</summary><a href="chapter02-unit04.html#c2-4-1">STEP 01. Docker 및 Containerd 서비스 상태 확인</a><a href="chapter02-unit04.html#c2-4-2">STEP 02. 자동 실행 설정 및 설치 전후 환경 비교</a></details><details><summary>2-5. Docker 사용자 권한 관리</summary><a href="chapter02-unit05.html#c2-5-1">STEP 01. Linux 사용자·그룹 및 Docker Socket 권한</a><a href="chapter02-unit05.html#c2-5-2">STEP 02. sudo 실행 및 Docker 접근 권한 검증</a></details><details><summary>2-6. Hello World 컨테이너 실행</summary><a href="chapter02-unit06.html#c2-6-1">STEP 01. Image, Container, Tag 및 Digest 이해</a><a href="chapter02-unit06.html#c2-6-2">STEP 02. Hello World 이미지 다운로드 및 실행</a><a href="chapter02-unit06.html#c2-6-3">STEP 03. 컨테이너 상태 확인 및 삭제</a></details><details><summary>2-7. Nginx 웹 서버 컨테이너 배포</summary><a href="chapter02-unit07.html#c2-7-1">STEP 01. Nginx 웹 서버 이론 및 포트 사전 점검</a><a href="chapter02-unit07.html#c2-7-2">STEP 02. Nginx 이미지 다운로드 및 컨테이너 실행</a><a href="chapter02-unit07.html#c2-7-3">STEP 03. HTTP 응답 및 브라우저 접속 확인</a><a href="chapter02-unit07.html#c2-7-4">STEP 04. 컨테이너 상태 및 자원 사용량 확인</a></details><details><summary>2-8. Docker Port Mapping 및 방화벽 관리</summary><a href="chapter02-unit08.html#c2-8-1">STEP 01. Port Mapping, NAT 및 패킷 전달 원리</a><a href="chapter02-unit08.html#c2-8-2">STEP 02. Docker 네트워크 및 방화벽 규칙 분석</a><a href="chapter02-unit08.html#c2-8-3">STEP 03. 외부 접속 및 DOCKER-USER 접근 제어</a><a href="chapter02-unit08.html#c2-8-4">STEP 04. 방화벽 자동 적용 스크립트 작성</a><a href="chapter02-unit08.html#c2-8-5">STEP 05. systemd 자동 적용 서비스 등록 및 검증</a></details><details><summary>2-9. Docker Network 이론 및 실습</summary><a href="chapter02-unit09.html#c2-9-1">STEP 01. 기본 Bridge 및 사용자 정의 Bridge Network</a><a href="chapter02-unit09.html#c2-9-2">STEP 02. IP 주소 및 Embedded DNS 기반 통신</a><a href="chapter02-unit09.html#c2-9-3">STEP 03. 네트워크 연결 및 해제</a><a href="chapter02-unit09.html#c2-9-4">STEP 04. Network Isolation 및 Internal Network</a><a href="chapter02-unit09.html#c2-9-5">STEP 05. Host·None Network 및 Kubernetes 네트워크 비교</a><a href="chapter02-unit09.html#c2-9-6">STEP 06. 실습 환경 최종 정리</a></details></details><details><summary>Chapter 03. Docker 심화 활용 및 관리</summary><details><summary>3-1. Docker Volume 개념 및 동작 원리</summary><a href="chapter03-unit01.html#c3-1-1">STEP 01. Docker Image 계층 및 저장 구조</a><a href="chapter03-unit01.html#c3-1-2">STEP 02. OverlayFS 및 Snapshotter 내부 구조</a><a href="chapter03-unit01.html#c3-1-3">STEP 03. Copy-on-Write 및 Copy-up 동작 원리</a><a href="chapter03-unit01.html#c3-1-4">STEP 04. Whiteout 파일 및 삭제 처리 원리</a><a href="chapter03-unit01.html#c3-1-5">STEP 05. 컨테이너 생명주기와 데이터 유지</a><a href="chapter03-unit01.html#c3-1-6">STEP 06. Docker Volume 필요성 및 데이터 영속성</a></details><details><summary>3-2. Bind Mount vs Volume</summary><a href="chapter03-unit02.html#c3-2-1">STEP 01. Docker 저장 방식 비교 및 실습 준비</a><a href="chapter03-unit02.html#c3-2-2">STEP 02. Bind Mount 생성 및 연결</a><a href="chapter03-unit02.html#c3-2-3">STEP 03. 호스트와 컨테이너 간 양방향 파일 공유</a><a href="chapter03-unit02.html#c3-2-4">STEP 04. Named Volume 생성 및 연결</a><a href="chapter03-unit02.html#c3-2-5">STEP 05. 컨테이너 삭제 및 재생성 후 데이터 검증</a><a href="chapter03-unit02.html#c3-2-6">STEP 06. 저장 방식별 특징 및 실습 환경 정리</a></details><details><summary>3-3. Volume 생성 및 관리</summary><a href="chapter03-unit03.html#c3-3-1">STEP 01. Volume 종류 및 생명주기</a><a href="chapter03-unit03.html#c3-3-2">STEP 02. Volume 생성 및 상세 정보 확인</a><a href="chapter03-unit03.html#c3-3-3">STEP 03. Filter 및 Format 옵션 활용</a><a href="chapter03-unit03.html#c3-3-4">STEP 04. 여러 컨테이너 간 Volume 공유</a><a href="chapter03-unit03.html#c3-3-5">STEP 05. Volume 연결 상태 및 사용 여부 확인</a><a href="chapter03-unit03.html#c3-3-6">STEP 06. Volume 삭제 및 미사용 Volume 관리</a><a href="chapter03-unit03.html#c3-3-7">STEP 07. 실습 환경 정리</a></details><details><summary>3-4. MariaDB 데이터 영속성</summary><a href="chapter03-unit04.html#c3-4-1">STEP 01. 기존 환경 및 포트 확인</a><a href="chapter03-unit04.html#c3-4-2">STEP 02. MariaDB Image 다운로드</a><a href="chapter03-unit04.html#c3-4-3">STEP 03. Named Volume 생성</a><a href="chapter03-unit04.html#c3-4-4">STEP 04. MariaDB Container 생성 및 관리자 설정</a><a href="chapter03-unit04.html#c3-4-5">STEP 05. MariaDB 접속 및 Database 생성</a><a href="chapter03-unit04.html#c3-4-6">STEP 06. 사용자 계정 생성 및 권한 설정</a><a href="chapter03-unit04.html#c3-4-7">STEP 07. 회원 테이블 생성 및 CRUD</a><a href="chapter03-unit04.html#c3-4-8">STEP 08. Container 중지 및 재시작</a><a href="chapter03-unit04.html#c3-4-9">STEP 09. Container 삭제 및 재생성</a><a href="chapter03-unit04.html#c3-4-10">STEP 10. 데이터 영속성 최종 검증</a><a href="chapter03-unit04.html#c3-4-11">STEP 11. 최종 환경 정리 및 백업 준비</a></details><details><summary>3-5. MariaDB 백업 및 복구</summary><a class="unit-link" href="chapter03-unit05.html#c3-5-1">STEP 01. 기존 MariaDB 환경 확인</a><a class="unit-link" href="chapter03-unit05.html#c3-5-2">STEP 02. 백업 디렉터리 생성</a><a class="unit-link" href="chapter03-unit05.html#c3-5-3">STEP 03. mariadb-dump 논리 백업</a><a class="unit-link" href="chapter03-unit05.html#c3-5-4">STEP 04. SQL 백업 파일 구조 분석</a><a class="unit-link" href="chapter03-unit05.html#c3-5-5">STEP 05. SHA-256 백업 파일 무결성 검증</a><a class="unit-link" href="chapter03-unit05.html#c3-5-6">STEP 06. 복구용 Named Volume 생성</a><a class="unit-link" href="chapter03-unit05.html#c3-5-7">STEP 07. 복구용 MariaDB Container 생성</a><a class="unit-link" href="chapter03-unit05.html#c3-5-8">STEP 08. SQL 백업 파일 복원</a><a class="unit-link" href="chapter03-unit05.html#c3-5-9">STEP 09. 원본 및 복구 데이터 비교 검증</a><a class="unit-link" href="chapter03-unit05.html#c3-5-10">STEP 10. 사용자 계정 및 권한 백업·복구</a><a class="unit-link" href="chapter03-unit05.html#c3-5-11">STEP 11. 복구용 실습 환경 정리</a></details></details><details><summary>Chapter 04. Docker Compose</summary><details><summary>4-1. Docker Compose 개념 및 동작 원리</summary><a href="chapter04-unit01.html#c4-1-1">STEP 01. 기존 서버 환경 및 Docker Compose 설치 상태 확인</a><a href="chapter04-unit01.html#c4-1-2">STEP 02. Docker CLI와 Docker Compose 비교</a><a href="chapter04-unit01.html#c4-1-3">STEP 03. Docker Compose 내부 동작 원리 및 설정 파일 생성</a><a href="chapter04-unit01.html#c4-1-4">STEP 04. Compose Project, Service, Container 관계 이해</a><a href="chapter04-unit01.html#c4-1-5">STEP 05. Docker Compose 리소스 이름 규칙</a><a href="chapter04-unit01.html#c4-1-6">STEP 06. 실습 디렉터리 및 리소스 구성 계획</a></details><details><summary>4-2. YAML 및 Docker Compose 설정 파일 작성</summary><a href="chapter04-unit02.html#c4-2-1">STEP 01. YAML 기본 개념 및 Compose 설정 구조</a><a href="chapter04-unit02.html#c4-2-2">STEP 02. Key, Value, Mapping, Sequence</a><a href="chapter04-unit02.html#c4-2-3">STEP 03. Indentation, Comment, Data Type</a><a href="chapter04-unit02.html#c4-2-4">STEP 04. Quotation 및 Port Mapping</a><a href="chapter04-unit02.html#c4-2-5">STEP 05. Docker Compose 설정 파일 전체 구조</a><a href="chapter04-unit02.html#c4-2-6">STEP 06. 단일 Nginx 서비스 설정 파일 작성</a><a href="chapter04-unit02.html#c4-2-7">STEP 07. Docker Compose 설정 검증</a></details></details><details><summary>Chapter 05. Python Full Stack 프로젝트 개발</summary><details><summary>5-1. 프로젝트 개요 및 시스템 설계</summary><a href="chapter05-unit01.html#c5-1-1">STEP 01. 개발 환경 및 프로젝트 준비</a><a href="chapter05-unit01.html#c5-1-2">STEP 02. 데이터베이스 스키마 분석</a><a href="chapter05-unit01.html#c5-1-3">STEP 03. REST API 및 데이터 전달 구조 설계</a><a href="chapter05-unit01.html#c5-1-4">STEP 04. 프로젝트 디렉터리 구성</a><a href="chapter05-unit01.html#c5-1-5">STEP 05. 환경변수 및 보안 설정 설계</a></details><details><summary>5-2. MariaDB 개발용 데이터베이스 구축</summary><a href="chapter05-unit02.html#c5-2-1">STEP 01. 개발용 MariaDB 구축 환경 및 기존 리소스 확인</a><a href="chapter05-unit02.html#c5-2-2">STEP 02. 신규 MariaDB 컨테이너 및 데이터 볼륨 구성</a><a href="chapter05-unit02.html#c5-2-3">STEP 03. MariaDB 실행 및 접속 확인</a><a href="chapter05-unit02.html#c5-2-4">STEP 04. 기존 SQL 덤프 복원</a><a href="chapter05-unit02.html#c5-2-5">STEP 05. 회원정보 테이블 및 데이터 검증</a><a href="chapter05-unit02.html#c5-2-6">STEP 06. 애플리케이션 전용 DB 계정 및 권한 설정</a><a href="chapter05-unit02.html#c5-2-7">STEP 07. Flask 연동용 환경변수 설정</a><a href="chapter05-unit02.html#c5-2-8">STEP 08. 데이터베이스 접속 및 CRUD 검증</a></details><details><summary>5-3. Flask 백엔드 개발 환경 구축</summary><a href="chapter05-unit03.html#c5-3-1">STEP 01. Python 가상환경 개념 및 개발 환경 확인</a><a href="chapter05-unit03.html#c5-3-2">STEP 02. 프로젝트 전용 venv 생성 및 활성화</a><a href="chapter05-unit03.html#c5-3-3">STEP 03. Flask, PyMySQL, python-dotenv 설치</a><a href="chapter05-unit03.html#c5-3-4">STEP 04. requirements.txt 작성 및 의존성 관리</a><a href="chapter05-unit03.html#c5-3-5">STEP 05. Flask 기본 애플리케이션 작성</a><a href="chapter05-unit03.html#c5-3-6">STEP 06. 객체지향 백엔드 개발 구조 설계</a><a href="chapter05-unit03.html#c5-3-7">STEP 07. 객체지향 기반 백엔드 전체 소스 코드 구현</a><a href="chapter05-unit03.html#c5-3-8">STEP 08. Python 객체 생성 및 MariaDB 연동 검증</a><a href="chapter05-unit03.html#c5-3-9">STEP 09. 백엔드 전체 모듈 통합 확인</a></details><details><summary>5-4. React + Next.js 프론트엔드 개발</summary><a href="chapter05-unit04.html#c5-4-1">STEP 01. Node.js 및 Next.js 프로젝트 구축</a><a href="chapter05-unit04.html#c5-4-2">STEP 02. Next.js 내부 구조 및 컴포넌트 설계</a><a href="chapter05-unit04.html#c5-4-3">STEP 03. Next.js 회원관리 프론트엔드 구현</a><a href="chapter05-unit04.html#c5-4-4">STEP 04. Flask API 연동 및 Next.js 실행</a><a href="chapter05-unit04.html#c5-4-5">STEP 05. 브라우저 CRUD 통합 실습</a></details><details><summary>5-5. 풀스택 운영 설정 및 배포 준비</summary><a href="chapter05-unit05.html#c5-5-1">STEP 01. 개발 서버 종료 및 프로젝트 정리</a><a href="chapter05-unit05.html#c5-5-2">STEP 02. .gitignore 및 민감정보 보호 설정</a><a href="chapter05-unit05.html#c5-5-3">STEP 03. README.md 및 프로젝트 구조 정리</a></details></details><details open=""><summary>Chapter 06. Git 및 GitHub 협업</summary><details open=""><summary>6-1. Git 기본 개념 및 환경 확인</summary><a href="chapter06-unit01.html#c6-1-1">STEP 01. Git과 GitHub의 역할 및 차이점</a><a href="chapter06-unit01.html#c6-1-2">STEP 02. Git 버전 관리 내부 구조</a><a href="chapter06-unit01.html#c6-1-3">STEP 03. 팀장과 팀원의 협업 구조</a><a href="chapter06-unit01.html#c6-1-4">STEP 04. Git 설치 상태 및 도움말 확인</a></details><details><summary>6-2. 로컬 Git 저장소 구축</summary><a href="chapter06-unit02.html#c6-2-1">STEP 01. 프로젝트 상태 확인 및 Git 저장소 초기화</a><a href="chapter06-unit02.html#c6-2-2">STEP 02. .git 내부 저장소 구조 분석</a><a href="chapter06-unit02.html#c6-2-3">STEP 03. Git 사용자 이름 및 이메일 설정</a><a href="chapter06-unit02.html#c6-2-4">STEP 04. .gitignore 및 민감정보 확인</a><a href="chapter06-unit02.html#c6-2-5">STEP 05. Staging Area(스테이징 영역) 등록</a><a href="chapter06-unit02.html#c6-2-6">STEP 06. 최초 Commit(커밋) 생성</a><a href="chapter06-unit02.html#c6-2-7">STEP 07. 커밋 이력 및 저장소 상태 확인</a></details><details><summary>6-3. GitHub 원격 저장소 생성</summary><a href="chapter06-unit03.html#c6-3-1">STEP 01. GitHub 공개 저장소 생성</a><a href="chapter06-unit03.html#c6-3-2">STEP 02. python-fullstack 저장소 설정 확인</a></details><details><summary>6-4. SSH 인증 환경 구성</summary><a href="chapter06-unit04.html#c6-4-1">STEP 01. SSH 인증 원리 및 기존 환경 확인</a><a href="chapter06-unit04.html#c6-4-2">STEP 02. 팀장 SSH 키 생성</a><a href="chapter06-unit04.html#c6-4-3">STEP 03. GitHub 공개키 등록</a><a href="chapter06-unit04.html#c6-4-4">STEP 04. SSH Config(설정 파일) 작성</a><a href="chapter06-unit04.html#c6-4-5">STEP 05. GitHub SSH 인증 검증</a></details><details><summary>6-5. 원격 저장소 연결 및 팀원 초대</summary><a href="chapter06-unit05.html#c6-5-1">STEP 01. Remote(원격 저장소) 연결</a><a href="chapter06-unit05.html#c6-5-2">STEP 02. 최초 Push(업로드)</a><a href="chapter06-unit05.html#c6-5-3">STEP 03. 공개 저장소 접근 확인</a><a href="chapter06-unit05.html#c6-5-4">STEP 04. 로컬 및 원격 저장소 동기화 확인</a><a href="chapter06-unit05.html#c6-5-5">STEP 05. Collaborator(협업자) 초대</a><a href="chapter06-unit05.html#c6-5-6">STEP 06. 팀원 초대 수락 및 권한 확인</a></details><details><summary>6-6. 팀원 개발 환경 구축</summary><a href="chapter06-unit06.html#c6-6-1">STEP 01. Clone(복제) 및 프로젝트 분리</a><a href="chapter06-unit06.html#c6-6-2">STEP 02. 팀원 Git 사용자 정보 설정</a><a href="chapter06-unit06.html#c6-6-3">STEP 03. 팀원 저장소 및 원격 연결 확인</a><a href="chapter06-unit06.html#c6-6-4">STEP 04. HTTPS 및 PAT(개인 액세스 토큰) 인증 준비</a></details><details><summary>6-7. 기능 브랜치 개발 및 Push</summary><a href="chapter06-unit07.html#c6-7-1">STEP 01. Branch(브랜치) 개념 및 현재 상태 확인</a><a href="chapter06-unit07.html#c6-7-2">STEP 02. feature/member-search 브랜치 생성</a><a href="chapter06-unit07.html#c6-7-3">STEP 03. 회원 검색 기능 설계</a><a href="chapter06-unit07.html#c6-7-4">STEP 04. MemberDashboard.js 수정</a><a href="chapter06-unit07.html#c6-7-5">STEP 05. 변경 코드 및 문법 검증</a><a href="chapter06-unit07.html#c6-7-6">STEP 06. 팀원 백엔드 개발 환경 구성</a><a href="chapter06-unit07.html#c6-7-7">STEP 07. 팀원 프론트엔드 개발 환경 구성</a><a href="chapter06-unit07.html#c6-7-8">STEP 08. 브라우저 회원 검색 기능 검증</a><a href="chapter06-unit07.html#c6-7-9">STEP 09. 변경 사항 Commit</a><a href="chapter06-unit07.html#c6-7-10">STEP 10. HTTPS 인증 및 기능 브랜치 Push</a></details><details><summary>6-8. Pull Request 및 코드 리뷰</summary><a href="chapter06-unit08.html#c6-8-1">STEP 01. Pull Request(병합 요청) 개념</a><a href="chapter06-unit08.html#c6-8-2">STEP 02. 팀원 Pull Request 생성</a><a href="chapter06-unit08.html#c6-8-3">STEP 03. 팀장 Pull Request 확인</a><a href="chapter06-unit08.html#c6-8-4">STEP 04. Commits(커밋 이력) 확인</a><a href="chapter06-unit08.html#c6-8-5">STEP 05. Files changed(변경 파일) 분석</a><a href="chapter06-unit08.html#c6-8-6">STEP 06. Review Comment(검토 의견) 작성</a><a href="chapter06-unit08.html#c6-8-7">STEP 07. Request changes(변경 요청)</a></details><details><summary>6-9. 코드 수정, 승인 및 병합</summary><a href="chapter06-unit09.html#c6-9-1">STEP 01. 팀원 검토 의견 확인</a><a href="chapter06-unit09.html#c6-9-2">STEP 02. 회원 검색 코드 개선</a><a href="chapter06-unit09.html#c6-9-3">STEP 03. 수정 코드 검증 및 추가 Commit</a><a href="chapter06-unit09.html#c6-9-4">STEP 04. 추가 Push 및 Pull Request 갱신</a><a href="chapter06-unit09.html#c6-9-5">STEP 05. 팀장 재검토 및 Approve(승인)</a><a href="chapter06-unit09.html#c6-9-6">STEP 06. Merge(병합) 및 원격 브랜치 정리</a><a href="chapter06-unit09.html#c6-9-7">STEP 07. 팀장 로컬 저장소 동기화</a><a href="chapter06-unit09.html#c6-9-8">STEP 08. 팀원 로컬 저장소 동기화</a><a href="chapter06-unit09.html#c6-9-9">STEP 09. 불필요한 브랜치 정리 및 최종 검증</a></details><details><summary>6-10. 브랜치 보호 정책</summary><a href="chapter06-unit10.html#c6-10-1">STEP 01. Branch Protection(브랜치 보호) 필요성</a><a href="chapter06-unit10.html#c6-10-2">STEP 02. GitHub 브랜치 보호 설정 화면</a><a href="chapter06-unit10.html#c6-10-3">STEP 03. main 브랜치 보호 규칙 구성</a><a href="chapter06-unit10.html#c6-10-4">STEP 04. Pull Request 및 승인 필수 정책</a><a href="chapter06-unit10.html#c6-10-5">STEP 05. 보호 규칙 저장 및 적용 상태 확인</a></details><details><summary>6-11. GitHub 협업과 CI/CD 연결</summary><a href="chapter06-unit11.html#c6-11-1">STEP 01. GitHub 저장소 및 프로젝트 상태 확인</a><a href="chapter06-unit11.html#c6-11-2">STEP 02. 백엔드·프론트엔드 의존성 확인</a><a href="chapter06-unit11.html#c6-11-3">STEP 03. Docker 및 Docker Compose 환경 확인</a><a href="chapter06-unit11.html#c6-11-4">STEP 04. 기존 컨테이너 및 이미지 확인</a><a href="chapter06-unit11.html#c6-11-5">STEP 05. GitHub Actions Runner 환경 확인</a><a href="chapter06-unit11.html#c6-11-6">STEP 06. GitHub Actions 설정 화면 확인</a><a href="chapter06-unit11.html#c6-11-7">STEP 07. 컨테이너 배포 준비 상태 확인</a></details><details><summary>6-12. 협업 종합 정리</summary><a href="chapter06-unit12.html#c6-12-1">STEP 01. 팀장 및 팀원 전체 협업 흐름 정리</a><a href="chapter06-unit12.html#c6-12-2">STEP 02. GitHub 협업에서 Docker 배포로 연결</a></details></details><details><summary>Chapter 07. Docker 기반 Full Stack 애플리케이션 배포</summary><details><summary>7-1. Full Stack 컨테이너 배포 설계</summary><a href="chapter07-unit01.html#c7-1-1">STEP 01. 기존 개발 환경과 배포 환경 비교 및 포트 확인</a><a href="chapter07-unit01.html#c7-1-2">STEP 02. 컨테이너 네트워크 및 포트 설계</a><a href="chapter07-unit01.html#c7-1-3">STEP 03. 프로젝트 배포 파일 구조 설계</a></details><details><summary>7-2. Flask + Gunicorn 백엔드 이미지 구축</summary><a href="chapter07-unit02.html#c7-2-1">STEP 01. requirements-prod.txt 작성</a><a href="chapter07-unit02.html#c7-2-2">STEP 02. Dockerfile 및 .dockerignore 작성</a><a href="chapter07-unit02.html#c7-2-3">STEP 03. 백엔드 Docker 이미지 빌드</a><a href="chapter07-unit02.html#c7-2-4">STEP 04. 백엔드 컨테이너 실행 및 MariaDB 연동</a></details><details><summary>7-3. Next.js 프론트엔드 이미지 구축</summary><a href="chapter07-unit03.html#c7-3-1">STEP 01. 기존 프론트엔드 설정 확인</a><a href="chapter07-unit03.html#c7-3-2">STEP 02. Multi-stage Build(다단계 빌드) Dockerfile 작성</a><a href="chapter07-unit03.html#c7-3-3">STEP 03. 프론트엔드 Docker 이미지 빌드</a><a href="chapter07-unit03.html#c7-3-4">STEP 04. 프론트엔드 컨테이너 실행 및 백엔드 연동</a></details><details><summary>7-4. Nginx Reverse Proxy 구축</summary><a href="chapter07-unit04.html#c7-4-1">STEP 01. 포트 확인 및 설정 환경 준비</a><a href="chapter07-unit04.html#c7-4-2">STEP 02. nginx/default.conf 작성</a><a href="chapter07-unit04.html#c7-4-3">STEP 03. Nginx 컨테이너 실행 및 통합 통신 검증</a></details><details><summary>7-5. Docker Compose 통합 배포 환경 구성</summary><a href="chapter07-unit05.html#c7-5-1">STEP 01. MariaDB 초기화 SQL 작성</a><a href="chapter07-unit05.html#c7-5-2">STEP 02. 운영 환경변수 및 Secret 구성</a><a href="chapter07-unit05.html#c7-5-3">STEP 03. compose.yaml 전체 작성</a><a href="chapter07-unit05.html#c7-5-4">STEP 04. Docker Compose 설정 검증</a></details><details><summary>7-6. Docker Compose 통합 서비스 배포</summary><a href="chapter07-unit06.html#c7-6-1">STEP 01. 기존 개별 실습 컨테이너 정리</a><a href="chapter07-unit06.html#c7-6-2">STEP 02. Docker Compose 통합 이미지 빌드</a><a href="chapter07-unit06.html#c7-6-3">STEP 03. 전체 서비스 실행</a><a href="chapter07-unit06.html#c7-6-4">STEP 04. Health Check(상태 검사) 및 데이터베이스 검증</a><a href="chapter07-unit06.html#c7-6-5">STEP 05. 회원관리 CRUD 통합 실습</a><a href="chapter07-unit06.html#c7-6-6">STEP 06. 재배포 및 데이터 영속성 검증</a></details><details><summary>7-7. 배포 설정 GitHub 등록 및 협업</summary><a href="chapter07-unit07.html#c7-7-1">STEP 01. 변경 파일 및 민감정보 보안 검토</a><a href="chapter07-unit07.html#c7-7-2">STEP 02. README.md 운영 배포 문서 작성</a><a href="chapter07-unit07.html#c7-7-3">STEP 03. 배포 설정 Commit 및 Push</a><a href="chapter07-unit07.html#c7-7-4">STEP 04. Pull Request 생성</a><a href="chapter07-unit07.html#c7-7-5">STEP 05. 팀원 코드 검토 및 승인</a><a href="chapter07-unit07.html#c7-7-6">STEP 06. Pull Request 병합</a><a href="chapter07-unit07.html#c7-7-7">STEP 07. 팀장 및 팀원 저장소 동기화</a></details></details><details><summary>Chapter 08. Portainer(컨테이너 통합 관리)</summary><details><summary>8-1. Portainer 설치 전 환경 검증</summary><a href="chapter08-unit01.html#c8-1-1">STEP 01. 기존 Docker 환경 및 서비스 상태 확인</a></details><details><summary>8-2. Portainer 설치 및 초기 설정</summary><a href="chapter08-unit02.html#c8-2-1">STEP 01. Portainer CE 설치 및 실행</a><a href="chapter08-unit02.html#c8-2-2">STEP 02. HTTPS 접속 및 관리자 계정 생성</a><a href="chapter08-unit02.html#c8-2-3">STEP 03. Docker 관리 환경 연결</a></details><details><summary>8-3. Portainer 기능별 관리 실습</summary><a href="chapter08-unit03.html#c8-3-1">STEP 01. Dashboard(대시보드) 분석</a><a href="chapter08-unit03.html#c8-3-2">STEP 02. Containers(컨테이너) 관리</a><a href="chapter08-unit03.html#c8-3-3">STEP 03. Images(이미지) 관리</a><a href="chapter08-unit03.html#c8-3-4">STEP 04. Networks(네트워크) 관리</a><a href="chapter08-unit03.html#c8-3-5">STEP 05. Volumes(볼륨) 관리</a><a href="chapter08-unit03.html#c8-3-6">STEP 06. Stacks(스택) 관리</a><a href="chapter08-unit03.html#c8-3-7">STEP 07. Events(이벤트) 관리</a><a href="chapter08-unit03.html#c8-3-8">STEP 08. Host(호스트) 정보 관리</a></details></details><details><summary>Chapter 09. GitHub Actions 및 GHCR</summary><details><summary>9-1. GitHub Actions 기본 개념 및 첫 번째 Workflow 실행</summary><a href="chapter09-unit01.html#c9-1-1">STEP 01. GitHub 저장소 상태 검증</a><a href="chapter09-unit01.html#c9-1-2">STEP 02. GitHub Actions 실행 환경 설정 검증</a><a href="chapter09-unit01.html#c9-1-3">STEP 03. 첫 번째 Workflow 작성 및 실행</a></details><details><summary>9-2. CI Workflow 구축</summary><a href="chapter09-unit02.html#c9-2-1">STEP 01. CI 설정 및 YAML 작성</a></details><details><summary>9-3. 실제 CI 실행 결과 분석 및 소스 코드 수정</summary><a href="chapter09-unit03.html#c9-3-1">STEP 01. 실패한 CI 분석</a><a href="chapter09-unit03.html#c9-3-2">STEP 02. CI 재실행 검증</a></details><details><summary>9-4. Pull Request와 CI 자동 검증 연동</summary><a href="chapter09-unit04.html#c9-4-1">STEP 01. PR #3 작성 및 승인</a></details><details><summary>9-5. Ruleset 및 필수 검사 설정</summary><a href="chapter09-unit05.html#c9-5-1">STEP 01. main 브랜치 보호</a></details><details><summary>9-6. GHCR 개념 및 활용</summary><a href="chapter09-unit06.html#c9-6-1">STEP 01. Registry 환경 및 인증</a><a href="chapter09-unit06.html#c9-6-2">STEP 02. 수동 이미지 등록 및 검증</a></details><details><summary>9-7. Docker 이미지 자동 빌드 및 GHCR 등록</summary><a href="chapter09-unit07.html#c9-7-1">STEP 01. 패키지 권한 및 Workflow 수정</a><a href="chapter09-unit07.html#c9-7-2">STEP 02. PR #4 및 자동 등록</a><a href="chapter09-unit07.html#c9-7-3">STEP 03. GHCR 이미지 기반 배포</a></details></details><details><summary>Chapter 10. Kubernetes(K3s)</summary><details><summary>10-1. Kubernetes 개념 및 전체 아키텍처</summary><a href="chapter10-unit01.html#c10-1-1">STEP 01. Docker Compose와 Kubernetes의 차이</a><a href="chapter10-unit01.html#c10-1-2">STEP 02. Kubernetes와 K3s의 관계</a><a href="chapter10-unit01.html#c10-1-3">STEP 03. K3s 설치 전 서버 환경 확인</a></details><details><summary>10-2. K3s 설치 및 클러스터 구축</summary><a href="chapter10-unit02.html#c10-2-1">STEP 01. 설치 환경 최종 점검</a><a href="chapter10-unit02.html#c10-2-2">STEP 02. K3s 설정 파일 작성 및 설치</a><a href="chapter10-unit02.html#c10-2-3">STEP 03. 클러스터 내부 구성 요소 검증</a></details><details><summary>10-3. Pod 생성 및 내부 구조</summary><a href="chapter10-unit03.html#c10-3-1">STEP 01. Pod 선언과 생성</a><a href="chapter10-unit03.html#c10-3-2">STEP 02. Pod 내부 및 포트 전달</a><a href="chapter10-unit03.html#c10-3-3">STEP 03. Pod 생명주기</a></details><details><summary>10-4. Deployment 및 ReplicaSet</summary><a href="chapter10-unit04.html#c10-4-1">STEP 01. Deployment 생성과 복제본 관리</a><a href="chapter10-unit04.html#c10-4-2">STEP 02. Rolling Update 및 Rollback</a></details><details><summary>10-5. Service 및 Ingress</summary><a href="chapter10-unit05.html#c10-5-1">STEP 01. ClusterIP와 EndpointSlice</a><a href="chapter10-unit05.html#c10-5-2">STEP 02. NodePort 외부 접속</a><a href="chapter10-unit05.html#c10-5-3">STEP 03. Helm 및 Traefik 설치</a><a href="chapter10-unit05.html#c10-5-4">STEP 04. Ingress 라우팅 검증</a></details><details><summary>10-6. ConfigMap 및 Secret</summary><a href="chapter10-unit06.html#c10-6-1">STEP 01. ConfigMap 환경변수와 파일</a><a href="chapter10-unit06.html#c10-6-2">STEP 02. Secret 구성 및 사용</a></details><details><summary>10-7. StorageClass · PV · PVC</summary><a href="chapter10-unit07.html#c10-7-1">STEP 01. StorageClass 및 PVC 생성</a><a href="chapter10-unit07.html#c10-7-2">STEP 02. PV 연결 및 Retain 정책</a><a href="chapter10-unit07.html#c10-7-3">STEP 03. 데이터 영속성 최종 검증</a></details><details><summary>10-8. GHCR Private Registry 인증</summary><a href="chapter10-unit08.html#c10-8-1">STEP 01. 임시 인증 디렉터리 준비</a><a href="chapter10-unit08.html#c10-8-2">STEP 02. Secret 생성 및 이미지 Pull</a><a href="chapter10-unit08.html#c10-8-3">STEP 03. 비루트 실행 및 보안 검증</a></details><details><summary>10-9. python-fullstack Kubernetes 배포</summary><a href="chapter10-unit09.html#c10-9-1">STEP 01. 기존 프로젝트 및 환경 분석</a><a href="chapter10-unit09.html#c10-9-2">STEP 02. ConfigMap과 DB Secret</a><a href="chapter10-unit09.html#c10-9-3">STEP 03. MariaDB Deployment 및 Service</a><a href="chapter10-unit09.html#c10-9-4">STEP 04. Backend 배포 및 연결 검증</a><a href="chapter10-unit09.html#c10-9-5">STEP 05. Frontend 배포 및 내부 API</a><a href="chapter10-unit09.html#c10-9-6">STEP 06. Ingress와 NodePort 외부 접속</a><a href="chapter10-unit09.html#c10-9-7">STEP 07. CRUD 및 DB 영속성</a><a href="chapter10-unit09.html#c10-9-8">STEP 08. NetworkPolicy 및 최종 검증</a></details><details><summary>10-10. Scale · Rolling Update · HPA</summary><a href="chapter10-unit10.html#c10-10-1">STEP 01. Backend 수동 확장 및 부하 분산</a><a href="chapter10-unit10.html#c10-10-2">STEP 02. Frontend 확장 및 축소</a><a href="chapter10-unit10.html#c10-10-3">STEP 03. Rolling Update 및 이미지 검증</a><a href="chapter10-unit10.html#c10-10-4">STEP 04. Rollback 및 선언 파일 비교</a><a href="chapter10-unit10.html#c10-10-5">STEP 05. HPA 구성과 Metrics Server</a><a href="chapter10-unit10.html#c10-10-6">STEP 06. 자동 확장·축소 및 운영 상태 복구</a></details></details><details><summary>Chapter 11. Full Stack 기능 확장</summary><details><summary>11-1. GitHub 협업 환경 재구성</summary><a href="chapter11-unit01.html#c11-1-1">STEP 01. 조장·조원 작업 환경 확인</a><a href="chapter11-unit01.html#c11-1-2">STEP 02. SSH 인증 별칭 설정</a><a href="chapter11-unit01.html#c11-1-3">STEP 03. 원격 저장소 및 main 동기화</a></details><details><summary>11-2. 조원 전용 Docker Compose 개발 환경</summary><a href="chapter11-unit02.html#c11-2-1">STEP 01. 환경 점검 및 Override</a><a href="chapter11-unit02.html#c11-2-2">STEP 02. Secret 권한 및 병합 검증</a><a href="chapter11-unit02.html#c11-2-3">STEP 03. 이미지 빌드 및 개발 환경 실행</a></details><details><summary>11-3. Issue 등록 및 인증 기능 설계</summary><a href="chapter11-unit03.html#c11-3-1">STEP 01. Issue 및 feature/auth</a></details><details><summary>11-4. MariaDB 인증 테이블 및 Migration</summary><a href="chapter11-unit04.html#c11-4-1">STEP 01. 인증 스키마 확장</a></details><details><summary>11-5. Backend 회원가입 및 로그인 개발</summary><a href="chapter11-unit05.html#c11-5-1">STEP 01. Repository 및 Service</a><a href="chapter11-unit05.html#c11-5-2">STEP 02. Route 및 애플리케이션 연결</a><a href="chapter11-unit05.html#c11-5-3">STEP 03. 인증 API 검증</a></details><details><summary>11-6. Frontend 인증 화면 개발</summary><a href="chapter11-unit06.html#c11-6-1">STEP 01. API 모듈과 인증 Hook 및 폼</a><a href="chapter11-unit06.html#c11-6-2">STEP 02. 대시보드 및 스타일 연결</a><a href="chapter11-unit06.html#c11-6-3">STEP 03. 빌드 및 브라우저 통합 검증</a></details><details><summary>11-7. 관리자 권한 및 개인정보 수정</summary><a href="chapter11-unit07.html#c11-7-1">STEP 01. 관리자 권한 부여</a><a href="chapter11-unit07.html#c11-7-2">STEP 02. 개인정보 수정 API 및 Hook</a><a href="chapter11-unit07.html#c11-7-3">STEP 03. 개인정보 수정 화면 통합</a></details><details><summary>11-8. 통합 테스트 및 GitHub PR 협업</summary><a href="chapter11-unit08.html#c11-8-1">STEP 01. 초기화 SQL 및 공통 Compose 설정</a><a href="chapter11-unit08.html#c11-8-2">STEP 02. Commit 및 PR 생성</a><a href="chapter11-unit08.html#c11-8-3">STEP 03. 승인 및 main 병합</a></details></details><details><summary>Chapter 12. Kubernetes CI/CD 자동 배포</summary><details><summary>12-1. CI/CD 전체 아키텍처 및 배포 전략</summary><a href="chapter12-unit01.html#c12-1-1">STEP 01. CI와 CD의 개념 및 필요성</a><a href="chapter12-unit01.html#c12-1-2">STEP 02. GitHub Actions · GHCR · Runner · K3s 연결 구조</a></details><details><summary>12-2. GitHub Actions CI 및 GHCR 이미지 확인</summary><a href="chapter12-unit02.html#c12-2-1">STEP 01. PR #6 병합 및 CI #11 실행 결과</a><a href="chapter12-unit02.html#c12-2-2">STEP 02. GHCR 이미지 태그 확인 및 조장 소스 동기화</a></details><details><summary>12-3. Kubernetes MariaDB 백업 및 Migration</summary><a href="chapter12-unit03.html#c12-3-1">STEP 01. 기존 MariaDB 데이터 백업</a><a href="chapter12-unit03.html#c12-3-2">STEP 02. 인증 스키마 Migration 및 기존 회원 데이터 검증</a></details><details><summary>12-4. HTTPS 및 TLS 인증서 설정</summary><a href="chapter12-unit04.html#c12-4-1">STEP 01. 기존 ConfigMap 및 Ingress 확인</a><a href="chapter12-unit04.html#c12-4-2">STEP 02. 인증 환경변수 추가</a><a href="chapter12-unit04.html#c12-4-3">STEP 03. TLS 인증서 생성 및 Secret 등록</a><a href="chapter12-unit04.html#c12-4-4">STEP 04. HTTPS Ingress 적용</a></details><details><summary>12-5. 신규 이미지 수동 배포 및 서비스 검증</summary><a href="chapter12-unit05.html#c12-5-1">STEP 01. Backend·Frontend 이미지 변경</a><a href="chapter12-unit05.html#c12-5-2">STEP 02. Rolling Update 및 배포 상태 확인</a><a href="chapter12-unit05.html#c12-5-3">STEP 03. HTTPS 접속 및 Windows 인증서 등록</a><a href="chapter12-unit05.html#c12-5-4">STEP 04. Traefik 기본 인증서 문제 분석</a><a href="chapter12-unit05.html#c12-5-5">STEP 05. Helm File Provider 설정 및 적용</a><a href="chapter12-unit05.html#c12-5-6">STEP 06. HTTPS 인증서 최종 검증</a><a href="chapter12-unit05.html#c12-5-7">STEP 07. 회원가입·로그인·관리자 기능 검증</a></details><details><summary>12-6. Self-hosted Runner 및 RBAC 권한 설정</summary><a href="chapter12-unit06.html#c12-6-1">STEP 01. Runner 필요성 및 전용 Linux 계정 생성</a><a href="chapter12-unit06.html#c12-6-2">STEP 02. GitHub Runner 설치 및 무결성 검증</a><a href="chapter12-unit06.html#c12-6-3">STEP 03. Runner 등록 및 연결 확인</a><a href="chapter12-unit06.html#c12-6-4">STEP 04. ServiceAccount · Role · RoleBinding 작성</a><a href="chapter12-unit06.html#c12-6-5">STEP 05. Runner 전용 Kubeconfig 생성</a><a href="chapter12-unit06.html#c12-6-6">STEP 06. 최소 권한 및 Kubernetes 접근 검증</a></details><details><summary>12-7. GitHub Actions CD Workflow 작성</summary><a href="chapter12-unit07.html#c12-7-1">STEP 01. 기존 CI Workflow 분석</a><a href="chapter12-unit07.html#c12-7-2">STEP 02. Kubernetes 자동 배포 Job 추가</a><a href="chapter12-unit07.html#c12-7-3">STEP 03. Branch Protection 및 feature 브랜치 Push</a><a href="chapter12-unit07.html#c12-7-4">STEP 04. PR #7 생성·검토·병합</a></details><details><summary>12-8. Kubernetes 자동 배포 및 결과 검증</summary><a href="chapter12-unit08.html#c12-8-1">STEP 01. GitHub Actions 자동 배포 실행</a><a href="chapter12-unit08.html#c12-8-2">STEP 02. GHCR 이미지 및 Kubernetes 배포 결과 확인</a><a href="chapter12-unit08.html#c12-8-3">STEP 03. 브라우저 최종 서비스 검증</a></details><details><summary>12-9. Runner 등록 해제 및 Jenkins 실습 준비</summary><a href="chapter12-unit09.html#c12-9-1">STEP 01. Self-hosted Runner 등록 해제</a><a href="chapter12-unit09.html#c12-9-2">STEP 02. 로컬 인증정보 및 배포 권한 정리</a><a href="chapter12-unit09.html#c12-9-3">STEP 03. GitHub Actions CD 비활성화</a><a href="chapter12-unit09.html#c12-9-4">STEP 04. PR #8 병합 및 기존 CI 유지 확인</a></details></details><details><summary>Chapter 13. Jenkins CI/CD 구축</summary><details><summary>13-1. Jenkins 개념 및 아키텍처</summary><a href="chapter13-unit01.html#c13-1-1">STEP 01. GitHub Actions와 Jenkins 비교</a><a href="chapter13-unit01.html#c13-1-2">STEP 02. Jenkins 핵심 구성 요소</a><a href="chapter13-unit01.html#c13-1-3">STEP 03. 전체 학습 목차</a></details><details><summary>13-2. Docker 기반 Jenkins 설치</summary><a href="chapter13-unit02.html#c13-2-1">STEP 01. Jenkins 설치 환경 구성</a><a href="chapter13-unit02.html#c13-2-2">STEP 02. 설치 디렉터리 생성 및 포트 확인</a><a href="chapter13-unit02.html#c13-2-3">STEP 03. Compose 설정 작성 및 검증</a><a href="chapter13-unit02.html#c13-2-4">STEP 04. 이미지 다운로드 및 컨테이너 실행</a><a href="chapter13-unit02.html#c13-2-5">STEP 05. 실행 환경 및 저장소 검증</a><a href="chapter13-unit02.html#c13-2-6">STEP 06. SSH 터널 및 브라우저 접속</a></details><details><summary>13-3. Jenkins 초기 설정 및 플러그인 설치</summary><a href="chapter13-unit03.html#c13-3-1">STEP 01. 초기 관리자 인증</a><a href="chapter13-unit03.html#c13-3-2">STEP 02. 플러그인 이론 및 설치 방식</a><a href="chapter13-unit03.html#c13-3-3">STEP 03. 추천 플러그인 설치</a><a href="chapter13-unit03.html#c13-3-4">STEP 04. 관리자 계정 생성</a><a href="chapter13-unit03.html#c13-3-5">STEP 05. Jenkins URL 설정</a><a href="chapter13-unit03.html#c13-3-6">STEP 06. Dashboard 구조 분석</a><a href="chapter13-unit03.html#c13-3-7">STEP 07. AI Vision 필수 플러그인 확인</a><a href="chapter13-unit03.html#c13-3-8">STEP 08. 보안 및 시스템 설정</a><a href="chapter13-unit03.html#c13-3-9">STEP 09. 최종 초기 설정 검증</a></details><details><summary>13-4. Credentials 인증 설정</summary><a href="chapter13-unit04.html#c13-4-1">STEP 01. 인증 정보 분리 및 GitHub 소스 인증</a><a href="chapter13-unit04.html#c13-4-2">STEP 02. GHCR Push 토큰 생성</a><a href="chapter13-unit04.html#c13-4-3">STEP 03. GHCR 인증 정보 등록</a><a href="chapter13-unit04.html#c13-4-4">STEP 04. Kubernetes ServiceAccount 및 RBAC</a><a href="chapter13-unit04.html#c13-4-5">STEP 05. Jenkins 네트워크 및 UFW 방화벽</a><a href="chapter13-unit04.html#c13-4-6">STEP 06. 단기 토큰 및 Kubernetes 인증 검증</a><a href="chapter13-unit04.html#c13-4-7">STEP 07. Jenkins 데이터 백업</a><a href="chapter13-unit04.html#c13-4-8">STEP 08. Jenkins 사용자 정의 이미지</a><a href="chapter13-unit04.html#c13-4-9">STEP 09. Kubernetes 배포용 Credentials 등록</a></details><details><summary>13-5. GitHub 연동 및 사용자 권한 분리</summary><a href="chapter13-unit05.html#c13-5-1">STEP 01. GitHub·Jenkins 계정 및 권한 구조</a><a href="chapter13-unit05.html#c13-5-2">STEP 02. Role-Based Authorization Strategy 설치</a><a href="chapter13-unit05.html#c13-5-3">STEP 03. 팀장·팀원 계정 생성</a><a href="chapter13-unit05.html#c13-5-4">STEP 04. Jenkins 보안 및 역할 기반 접근 제어</a><a href="chapter13-unit05.html#c13-5-5">STEP 05. Global Roles 생성</a><a href="chapter13-unit05.html#c13-5-6">STEP 06. Assign Roles 역할 할당</a><a href="chapter13-unit05.html#c13-5-7">STEP 07. GitHub 연동 및 Pipeline 생성</a></details><details><summary>13-6. Jenkinsfile 작성 및 Pipeline 구성</summary><a href="chapter13-unit06.html#c13-6-1">STEP 01. 기존 GitHub 저장소 및 개발 환경 확인</a><a href="chapter13-unit06.html#c13-6-2">STEP 02. Docker Socket 연결 및 그룹 권한 설정</a><a href="chapter13-unit06.html#c13-6-3">STEP 03. Declarative Pipeline 문법 및 동작 원리</a><a href="chapter13-unit06.html#c13-6-4">STEP 04. Jenkinsfile 전체 작성 및 설정 분석</a><a href="chapter13-unit06.html#c13-6-5">STEP 05. Git Commit 및 Push</a><a href="chapter13-unit06.html#c13-6-6">STEP 06. Pull Request 검토 및 병합</a><a href="chapter13-unit06.html#c13-6-7">STEP 07. Jenkins Executor 설정 및 최초 빌드</a></details><details><summary>13-7. Docker Build 및 GHCR Push</summary><a href="chapter13-unit07.html#c13-7-1">STEP 01. Checkout 및 이미지 태그 생성</a><a href="chapter13-unit07.html#c13-7-2">STEP 02. Backend Validation</a><a href="chapter13-unit07.html#c13-7-3">STEP 03. Frontend Validation</a><a href="chapter13-unit07.html#c13-7-4">STEP 04. Backend Docker Build</a><a href="chapter13-unit07.html#c13-7-5">STEP 05. Frontend Docker Build</a><a href="chapter13-unit07.html#c13-7-6">STEP 06. GHCR 인증 및 이미지 Push</a><a href="chapter13-unit07.html#c13-7-7">STEP 07. 이미지 Tag 및 Digest 확인</a></details><details><summary>13-8. Kubernetes 배포 및 서비스 검증</summary><a href="chapter13-unit08.html#c13-8-1">STEP 01. 팀장 배포 승인</a><a href="chapter13-unit08.html#c13-8-2">STEP 02. Kubernetes 인증 정보 연결</a><a href="chapter13-unit08.html#c13-8-3">STEP 03. Backend Rolling Update</a><a href="chapter13-unit08.html#c13-8-4">STEP 04. Frontend Rolling Update</a><a href="chapter13-unit08.html#c13-8-5">STEP 05. Deployment 및 Pod 상태 검증</a><a href="chapter13-unit08.html#c13-8-6">STEP 06. 웹 서비스 및 기존 데이터 유지 확인</a><a href="chapter13-unit08.html#c13-8-7">STEP 07. Pipeline 최종 실행 결과 분석</a></details><details><summary>13-9. GitHub Actions와 Jenkins 비교</summary><a href="chapter13-unit09.html#c13-9-1">STEP 01. 전체 CI/CD 아키텍처 비교</a><a href="chapter13-unit09.html#c13-9-2">STEP 02. Workflow와 Jenkinsfile 비교</a><a href="chapter13-unit09.html#c13-9-3">STEP 03. Runner와 Executor 비교</a><a href="chapter13-unit09.html#c13-9-4">STEP 04. Secrets와 Credentials 비교</a><a href="chapter13-unit09.html#c13-9-5">STEP 05. 자동 실행과 수동 실행 비교</a><a href="chapter13-unit09.html#c13-9-6">STEP 06. 배포 승인 및 보안 구조 비교</a><a href="chapter13-unit09.html#c13-9-7">STEP 07. AI Vision 개발 프로젝트 적용 방안</a></details><details><summary>13-10. 팀장·팀원 CI/CD 통합 협업 실습</summary><a href="chapter13-unit10.html#c13-10-1">STEP 01. 최신 main 동기화</a><a href="chapter13-unit10.html#c13-10-2">STEP 02. Feature Branch 생성</a><a href="chapter13-unit10.html#c13-10-3">STEP 03. AI Vision 웹 화면 수정</a><a href="chapter13-unit10.html#c13-10-4">STEP 04. Commit 및 Push</a><a href="chapter13-unit10.html#c13-10-5">STEP 05. Pull Request 생성</a><a href="chapter13-unit10.html#c13-10-6">STEP 06. CI 결과 확인 및 Review·Merge</a><a href="chapter13-unit10.html#c13-10-7">STEP 07. Jenkins 접근 권한 확인</a><a href="chapter13-unit10.html#c13-10-8">STEP 08. Jenkins Build #4 실행</a><a href="chapter13-unit10.html#c13-10-9">STEP 09. GHCR Push 및 배포 승인</a><a href="chapter13-unit10.html#c13-10-10">STEP 10. Kubernetes 배포 및 웹 서비스 검증</a></details></details></aside><main><div class="crumb">Chapter 10 / 단원 10-10</div><h1>Chapter 10. Kubernetes(K3s)</h1><h2>10-10. Scale · Rolling Update(롤링 업데이트) · HPA</h2><article id="c10-10-1"><div class="eyebrow">STEP 01</div><h2>Backend(백엔드) 수동 확장 및 부하 분산</h2><section><h3>01 <b>OBJECTIVE — 교육 목적</b></h3><p>Backend 수동 확장 및 부하 분산의 구성과 검증 방법을 이해한다.</p></section><section><h3>02 <b>THEORY — 이론 및 동작 원리</b></h3><p>Scale은 replicas 목표값을 변경한다. Service는 준비된 EndpointSlice 대상에 연결을 분산한다. 요청별 완전 균등 분배를 보장하지 않는다.</p><h4>구성 요소별 역할 및 필요한 이유</h4><table><thead><tr><th>설정 / 개념</th><th>동작 및 운영상 의미</th></tr></thead><tbody><tr><th>replicas</th><td>수동 확장의 목표 수이다.</td></tr><tr><th>EndpointSlice</th><td>준비된 대상 주소를 반영한다.</td></tr><tr><th>연결 분산</th><td>연결 단위 분산이며 요청별 균등 분배를 보장하지 않는다.</td></tr></tbody></table><h4>실습 결과 판단 기준</h4><p>Pod 수와 Endpoint 수, API 응답을 비교한다.</p><figure><svg role="img" viewbox="0 0 760 405" width="100%" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arr10" markerheight="8" markerwidth="8" orient="auto" refx="7" refy="4"><path d="M0 0L8 4L0 8Z" fill="#475569"></path></marker></defs><rect fill="#f1f5f9" height="290" rx="10" stroke="#64748b" stroke-dasharray="6 3" width="720" x="20" y="100"></rect><text fill="#334155" font-size="13" x="32" y="119">Namespace · python-fullstack</text><rect fill="#f1f5f9" height="195" rx="10" stroke="#64748b" stroke-dasharray="6 3" width="350" x="360" y="175"></rect><text fill="#334155" font-size="13" x="372" y="194">Deployment · 복제본 관리 영역</text><path d="M340 45 L400 45" fill="none" marker-end="url(#arr10)" stroke="#475569" stroke-width="2"></path><path d="M560 70 L535 195" fill="none" marker-end="url(#arr10)" stroke="#475569" stroke-width="2"></path><path d="M535 240 L450 295" fill="none" marker-end="url(#arr10)" stroke="#475569" stroke-width="2"></path><path d="M535 240 L615 295" fill="none" marker-end="url(#arr10)" stroke="#475569" stroke-width="2"></path><path d="M325 230 L380 315" fill="none" marker-end="url(#arr10)" stroke="#475569" stroke-width="2"></path><path d="M325 230 L540 315" fill="none" marker-end="url(#arr10)" stroke="#475569" stroke-width="2"></path><rect fill="#dbeafe" height="50" rx="7" stroke="#475569" width="300" x="40" y="20"></rect><text fill="#0f172a" font-size="14" text-anchor="middle" x="190.0" y="50.0">Metrics Server · CPU 측정</text><rect fill="#dcfce7" height="50" rx="7" stroke="#475569" width="320" x="400" y="20"></rect><text fill="#0f172a" font-size="14" text-anchor="middle" x="560.0" y="50.0">HPA · 목표 CPU / min / max</text><rect fill="#fef3c7" height="55" rx="7" stroke="#475569" width="280" x="45" y="205"></rect><text fill="#0f172a" font-size="14" text-anchor="middle" x="185.0" y="237.5">Service · 안정적 주소</text><rect fill="#dbeafe" height="45" rx="7" stroke="#475569" width="310" x="380" y="195"></rect><text fill="#0f172a" font-size="14" text-anchor="middle" x="535.0" y="222.5">Deployment · replicas</text><rect fill="#dcfce7" height="45" rx="7" stroke="#475569" width="140" x="380" y="295"></rect><text fill="#0f172a" font-size="14" text-anchor="middle" x="450.0" y="322.5">Pod A</text><rect fill="#fef3c7" height="45" rx="7" stroke="#475569" width="150" x="540" y="295"></rect><text fill="#0f172a" font-size="14" text-anchor="middle" x="615.0" y="322.5">Pod B (확장 예시)</text></svg><figcaption>그림 3181. HPA 제어 경로와 트래픽 경로 — 교육용 구조도 (복제본 예시는 실측값이 아님)</figcaption></figure><div class="learning-model" data-model="rollout"><h4>인터랙티브 학습 — Rolling Update 준비 상태</h4><p>개념 모형: 조정 성공 및 충분한 자원 가정. Rolling Update는 복제본 3개, maxSurge 1, maxUnavailable 0 가정.</p><label><input type="checkbox" data-field="ready" checked> 신규 Pod Ready</label> <button type="button" data-op="next">다음 복제본 교체</button><div class="linked-title">Rolling Update 구성 관계</div><div class="learning-flow linked-topology" data-layout="rollout"><span class="linked-node" data-node="0"><b>Old ReplicaSet</b><small>기존 ReplicaSet</small></span><span class="linked-node" data-node="1"><b>New ReplicaSet</b><small>신규 ReplicaSet</small></span><span class="linked-node" data-node="2"><b>Service</b><small>Service 연결</small></span></div><p class="linked-note">Ready 상태의 Pod로 연결되는 개념 모형이며 실제 EndpointSlice 전환 시점은 다를 수 있습니다.</p><p class="learning-result" aria-live="polite"></p><button type="button" class="learning-reset">초기화</button></div><h4>핵심 이론 및 실습과의 연결</h4><p>수동 확장은 Deployment의 replicas를 변경한다. Service는 준비된 백엔드로 연결을 분산하지만 요청마다 반드시 순환하는 것은 아니다.</p><h4>핵심 용어 설명</h4><table><thead><tr><th>핵심 용어</th><th>의미 및 역할</th></tr></thead><tbody><tr><td>Scale(확장)</td><td> 복제본 수 변경</td></tr><tr><td>Load Balancing(부하 분산)</td><td> 연결 분배</td></tr></tbody></table><h4>기능 및 확인 항목 비교</h4><table><thead><tr><th>항목</th><th>기능 및 특징</th></tr></thead><tbody><tr><td>replicas</td><td> 목표 수</td></tr><tr><td>EndpointSlice</td><td> 대상 주소</td></tr><tr><td>Service</td><td> 접속 경로</td></tr></tbody></table></section><section><h3>03 <b>ENVIRONMENT — 실습 환경</b></h3><p>ai1060-7 / Ubuntu / K3s. 학생별 IP와 리소스 이름을 실제 조회값으로 변경한다.</p></section><section class="inputs"><h3>04 <b>INPUT / OUTPUT — 실습 및 실행 결과 분석</b></h3><button class="toggle">복사 버튼 숨기기</button><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/08-fullstack$ <button class="copy">복사</button></div><pre><code>mkdir -p ~/k8s-lab/09-scaling</code></pre></div><div class="terminal"><div class="bar">원본 기록 — 후속 명령 (출력 아님)</div><pre>cd ~/k8s-lab/09-scaling</pre></div><p class="analysis">앞 명령의 출력이 아니라 원본에 이어서 입력된 명령이다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl top nodes</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+ai1060-7   550m         13%      2909Mi          18%         </pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl top pods -n python-fullstack</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME                       CPU(cores)   MEMORY(bytes)   
+backend-5dbdf5d84b-2slxd   2m           58Mi            
+frontend-68848796b-5h6b5   2m           49Mi            
+mariadb-77b956d9fd-6ggbq   12m          83Mi</pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl scale deployment/backend \
+  -n python-fullstack --replicas=3</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>deployment.apps/backend scaled</pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl rollout status deployment/backend \
+  -n python-fullstack --timeout=180s</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>Waiting for deployment "backend" rollout to finish: 1 of 3 updated replicas are available...
+Waiting for deployment "backend" rollout to finish: 2 of 3 updated replicas are available...
+deployment "backend" successfully rolled out</pre></div><p class="analysis">롤아웃 완료 메시지가 확인된다. 새 이미지 및 서비스 응답을 추가 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl get pods -n python-fullstack \
+  -l component=backend -o wide</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME                       READY   STATUS    RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+backend-5dbdf5d84b-2slxd   1/1     Running   0          33m   10.42.0.35   ai1060-7   &lt;none&gt;           &lt;none&gt;
+backend-5dbdf5d84b-p8v2d   1/1     Running   0          12s   10.42.0.38   ai1060-7   &lt;none&gt;           &lt;none&gt;
+backend-5dbdf5d84b-sgvhm   1/1     Running   0          12s   10.42.0.39   ai1060-7   &lt;none&gt;           &lt;none&gt;</pre></div><p class="analysis">Running 상태가 출력되었다. READY 열과 재시작 횟수를 함께 확인해야 하며 HTTP 정상 응답은 별도 검증한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl get deployment,rs \
+  -n python-fullstack -l component=backend</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME                      READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/backend   3/3     3            3           33m
+
+NAME                                 DESIRED   CURRENT   READY   AGE
+replicaset.apps/backend-5dbdf5d84b   3         3         3       33m</pre></div><p class="analysis">NAME, READY, STATUS 및 대상 리소스의 연결 정보를 확인한다. 실제 출력의 상태를 기준으로 판단한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl get endpointslice \
+  -n python-fullstack \
+  -l kubernetes.io/service-name=backend -o wide</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME            ADDRESSTYPE   PORTS   ENDPOINTS                          AGE
+backend-gmxwp   IPv4          5000    10.42.0.35,10.42.0.39,10.42.0.38   29m</pre></div><p class="analysis">NAME, READY, STATUS 및 대상 리소스의 연결 정보를 확인한다. 실제 출력의 상태를 기준으로 판단한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>curl -fsS http://192.168.0.147:30082/api/members \
+  | python3 -m json.tool --sort-keys \
+  | sha256sum</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>556ac3698a4198f41afb0c3a480acadb1bae9313ec29ee48b9fa28f60312fe5b  -</pre></div><p class="analysis">64자리 SHA-256 해시가 출력되었다. 재생성 전후 동일 파일의 해시가 일치하는지 비교한다.</p></div><div class="terminal"><div class="bar">OUTPUT — 실제 복합 명령 및 실행 결과 (원본 기록)</div><pre>sudo kubectl exec -n python-fullstack \
+  deployment/frontend -- node -e '
+const http = require("http");
+async function run() {
+  for (let i = 0; i &lt; 100; i++) {
+    await new Promise((resolve, reject) =&gt; {
+      http.get(
+        "http://backend:5000/api/health?scale_test=1001",
+        {agent: false},
+        res =&gt; {
+          res.resume();
+          res.on("end", () =&gt; {
+            if (res.statusCode === 200) resolve();
+            else reject(new Error(res.statusCode));
+          });
+        }
+      ).on("error", reject);
+    });
+  }
+  console.log("HTTP 200: 100/100");
+}
+run().catch(e =&gt; {
+  console.error(e);
+  process.exit(1);
+});
+'
+HTTP 200: 100/100</pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 복합 명령 및 실행 결과 (원본 기록)</div><pre>for POD in $(sudo kubectl get pods \
+  -n python-fullstack \
+  -l component=backend -o name)
+do
+  printf '%s : ' "$POD"
+  sudo kubectl logs -n python-fullstack "$POD" \
+    | grep -c 'scale_test=1001'
+done
+pod/backend-5dbdf5d84b-2slxd : 39
+pod/backend-5dbdf5d84b-p8v2d : 22
+pod/backend-5dbdf5d84b-sgvhm : 39</pre></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl top pods -n python-fullstack</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME                       CPU(cores)   MEMORY(bytes)   
+backend-5dbdf5d84b-2slxd   6m           58Mi            
+backend-5dbdf5d84b-p8v2d   3m           57Mi            
+backend-5dbdf5d84b-sgvhm   6m           57Mi            
+frontend-68848796b-5h6b5   23m          53Mi            
+mariadb-77b956d9fd-6ggbq   9m           83Mi</pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl scale deployment/backend \
+  -n python-fullstack --replicas=1</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>deployment.apps/backend scaled</pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl get pods -n python-fullstack \
+  -l component=backend -o wide</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME                       READY   STATUS    RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+backend-5dbdf5d84b-2slxd   1/1     Running   0          36m   10.42.0.35   ai1060-7   &lt;none&gt;           &lt;none&gt;</pre></div><p class="analysis">Running 상태가 출력되었다. READY 열과 재시작 횟수를 함께 확인해야 하며 HTTP 정상 응답은 별도 검증한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl get endpointslice \
+  -n python-fullstack \
+  -l kubernetes.io/service-name=backend -o wide</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME            ADDRESSTYPE   PORTS   ENDPOINTS    AGE
+backend-gmxwp   IPv4          5000    10.42.0.35   32m</pre></div><p class="analysis">NAME, READY, STATUS 및 대상 리소스의 연결 정보를 확인한다. 실제 출력의 상태를 기준으로 판단한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>curl -fsS http://192.168.0.147:30082/api/members \
+  | python3 -m json.tool --sort-keys \
+  | sha256sum</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>556ac3698a4198f41afb0c3a480acadb1bae9313ec29ee48b9fa28f60312fe5b  -</pre></div><p class="analysis">64자리 SHA-256 해시가 출력되었다. 재생성 전후 동일 파일의 해시가 일치하는지 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl top pods -n python-fullstack</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME                       CPU(cores)   MEMORY(bytes)   
+backend-5dbdf5d84b-2slxd   2m           58Mi            
+frontend-68848796b-5h6b5   2m           53Mi            
+mariadb-77b956d9fd-6ggbq   9m           83Mi            </pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl get deployment,rs \
+  -n python-fullstack -l component=backend</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME                      READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/backend   1/1     1            1           37m
+
+NAME                                 DESIRED   CURRENT   READY   AGE
+replicaset.apps/backend-5dbdf5d84b   1         1         1       37m</pre></div><p class="analysis">NAME, READY, STATUS 및 대상 리소스의 연결 정보를 확인한다. 실제 출력의 상태를 기준으로 판단한다.</p></div></section><section><h3>05 <b>TROUBLESHOOTING — 문제 해결</b></h3><p>실제 오류가 발생하면 대상 네임스페이스와 리소스 이름을 확인하고 describe의 Events 및 logs를 확인한다. 기존 서비스와 저장소를 임의로 삭제하지 않는다.</p></section><section><h3>06 <b>CHECK POINT — 핵심 확인 사항</b></h3><label><input type="checkbox"/> Backend 수동 확장 및 부하 분산의 역할과 정상 판단 기준을 설명할 수 있다.</label><label><input type="checkbox"/> replicas의 역할과 설정 의미를 설명할 수 있다.</label><br/><label><input type="checkbox"/> EndpointSlice의 역할과 설정 의미를 설명할 수 있다.</label><br/><label><input type="checkbox"/> 연결 분산의 역할과 설정 의미를 설명할 수 있다.</label><br/></section></article><article id="c10-10-2"><div class="eyebrow">STEP 02</div><h2>Frontend(프론트엔드) 확장 및 축소</h2><section><h3>01 <b>OBJECTIVE — 교육 목적</b></h3><p>Frontend 확장 및 축소의 구성과 검증 방법을 이해한다.</p></section><section><h3>02 <b>THEORY — 이론 및 동작 원리</b></h3><p>Frontend 복제본 변경은 Service 주소를 유지한다. ClusterIP와 NodePort의 대상이 함께 바뀌는지 확인한다.</p><h4>구성 요소별 역할 및 필요한 이유</h4><table><thead><tr><th>설정 / 개념</th><th>동작 및 운영상 의미</th></tr></thead><tbody><tr><th>Frontend replicas</th><td>웹 처리 복제본 수를 변경한다.</td></tr><tr><th>Service</th><td>복제본 변경에도 주소를 유지한다.</td></tr><tr><th>축소</th><td>종료되는 Pod의 연결 처리를 고려한다.</td></tr></tbody></table><h4>실습 결과 판단 기준</h4><p>확장과 축소 후 READY 수와 외부 접속을 확인한다.</p><figure class="topology"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 355" width="100%" role="img" aria-label="STEP 10-10-2 구성 관계"><defs><linearGradient id="k163-10-2-g" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#e5effb"/></linearGradient></defs><rect x="2" y="2" width="896" height="351" rx="16" fill="#f4f8fd" stroke="#b6c9e0"/><text x="22" y="28" font-size="16" font-weight="bold" fill="#17365d">K3s · STEP 10-10-2</text><rect x="254" y="45" width="400" height="76" rx="12" fill="#dce5ef"/><rect x="250" y="40" width="400" height="76" rx="12" fill="url(#k163-10-2-g)" stroke="#2563a0" stroke-width="2"/><g aria-hidden="true" transform="translate(262 63)"><rect width="30" height="30" rx="7" fill="#ffffff" stroke="#9ab7d4"/><g transform="translate(5 5) scale(.83)" fill="none" stroke="#245b86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7zM12 7v10M7 10l10 5M17 10L7 15"/><circle cx="12" cy="12" r="3"/></g></g><text x="450.0" y="71" text-anchor="middle" font-size="20" font-weight="bold" fill="#17365d">Frontend Deployment</text><text x="450.0" y="95" text-anchor="middle" font-size="16" fill="#334155">입력 / 조건</text><rect x="254" y="150" width="400" height="76" rx="12" fill="#dce5ef"/><rect x="250" y="145" width="400" height="76" rx="12" fill="url(#k163-10-2-g)" stroke="#b91c1c" stroke-width="3"/><text x="450.0" y="176" text-anchor="middle" font-size="20" font-weight="bold" fill="#17365d">replicas 변경</text><text x="450.0" y="200" text-anchor="middle" font-size="16" fill="#334155">현재 학습 대상</text><path d="M450 116 V145 M450 221 V250 H220 V270 M450 250 H680 V270" fill="none" stroke="#2563a0" stroke-width="3"/><text x="465" y="135" font-size="15" fill="#334155">scale</text><rect x="24" y="275" width="400" height="76" rx="12" fill="#dce5ef"/><rect x="20" y="270" width="400" height="76" rx="12" fill="url(#k163-10-2-g)" stroke="#2563a0" stroke-width="2"/><g aria-hidden="true" transform="translate(32 293)"><rect width="30" height="30" rx="7" fill="#ffffff" stroke="#9ab7d4"/><g transform="translate(5 5) scale(.83)" fill="none" stroke="#245b86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="7" rx="1"/><rect x="1" y="16" width="8" height="7" rx="1"/><rect x="15" y="16" width="8" height="7" rx="1"/><path d="M12 9v4H5v3m7-3h7v3"/></g></g><text x="220.0" y="301" text-anchor="middle" font-size="20" font-weight="bold" fill="#17365d">Service 주소 유지</text><text x="220.0" y="325" text-anchor="middle" font-size="16" fill="#334155">접속점</text><rect x="484" y="275" width="400" height="76" rx="12" fill="#dce5ef"/><rect x="480" y="270" width="400" height="76" rx="12" fill="url(#k163-10-2-g)" stroke="#2563a0" stroke-width="2"/><g aria-hidden="true" transform="translate(492 293)"><rect width="30" height="30" rx="7" fill="#ffffff" stroke="#9ab7d4"/><g transform="translate(5 5) scale(.83)" fill="none" stroke="#245b86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7zM12 7v10M7 10l10 5M17 10L7 15"/><circle cx="12" cy="12" r="3"/></g></g><text x="680.0" y="301" text-anchor="middle" font-size="20" font-weight="bold" fill="#17365d">Ready Pod 대상 변경</text><text x="680.0" y="325" text-anchor="middle" font-size="16" fill="#334155">EndpointSlice 갱신</text></svg><figcaption>그림 3521. STEP 10-10-2 구성 관계 개념도 — 연결선은 설정·제어·통신 관계를 나타내며 모두 패킷 경로를 의미하지는 않습니다.</figcaption></figure><h4>핵심 이론 및 실습과의 연결</h4><p>Frontend 복제본을 늘리면 처리 가능한 동시 요청이 증가할 수 있지만 노드 자원과 앱 상태 공유 방식에 따라 효과가 달라진다.</p><h4>핵심 용어 설명</h4><table><thead><tr><th>핵심 용어</th><th>의미 및 역할</th></tr></thead><tbody><tr><td>Horizontal Scaling(수평 확장)</td><td> 인스턴스 수 변경</td></tr><tr><td>Stateless(무상태)</td><td> 로컬 세션 의존 최소화</td></tr></tbody></table><h4>기능 및 확인 항목 비교</h4><table><thead><tr><th>항목</th><th>기능 및 특징</th></tr></thead><tbody><tr><td>수평 확장</td><td> 복제본 추가</td></tr><tr><td>수직 확장</td><td> 자원 증가</td></tr><tr><td>축소</td><td> 복제본 감소</td></tr></tbody></table></section><section><h3>03 <b>ENVIRONMENT — 실습 환경</b></h3><p>ai1060-7 / Ubuntu / K3s. 학생별 IP와 리소스 이름을 실제 조회값으로 변경한다.</p></section><section class="inputs"><h3>04 <b>INPUT / OUTPUT — 실습 및 실행 결과 분석</b></h3><button class="toggle">복사 버튼 숨기기</button><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl scale deployment/frontend \
+  -n python-fullstack --replicas=3</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>deployment.apps/frontend scaled</pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl rollout status deployment/frontend \
+  -n python-fullstack --timeout=180s</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>Waiting for deployment "frontend" rollout to finish: 1 of 3 updated replicas are available...
+  -l component=frontend -o wideWaiting for deployment "frontend" rollout to finish: 2 of 3 updated replicas are available...
+deployment "frontend" successfully rolled out</pre></div><p class="analysis">롤아웃 완료 메시지가 확인된다. 새 이미지 및 서비스 응답을 추가 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl get pods -n python-fullstack \
+  -l component=frontend -o wide</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME                       READY   STATUS    RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+frontend-68848796b-5h6b5   1/1     Running   0          31m   10.42.0.36   ai1060-7   &lt;none&gt;           &lt;none&gt;
+frontend-68848796b-ghqzg   1/1     Running   0          7s    10.42.0.41   ai1060-7   &lt;none&gt;           &lt;none&gt;
+frontend-68848796b-j8mkz   1/1     Running   0          7s    10.42.0.40   ai1060-7   &lt;none&gt;           &lt;none&gt;</pre></div><p class="analysis">Running 상태가 출력되었다. READY 열과 재시작 횟수를 함께 확인해야 하며 HTTP 정상 응답은 별도 검증한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl get endpointslice -n python-fullstack \
+  -l 'kubernetes.io/service-name in (frontend,frontend-nodeport)' \
+  -o wide</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME                      ADDRESSTYPE   PORTS   ENDPOINTS                          AGE
+frontend-76jff            IPv4          3000    10.42.0.36,10.42.0.41,10.42.0.40   30m
+frontend-nodeport-xmrtw   IPv4          3000    10.42.0.36,10.42.0.41,10.42.0.40   21m</pre></div><p class="analysis">NAME, READY, STATUS 및 대상 리소스의 연결 정보를 확인한다. 실제 출력의 상태를 기준으로 판단한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>curl -fsS http://192.168.0.147:30082/api/members \
+  | python3 -m json.tool --sort-keys \
+  | sha256sum</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>556ac3698a4198f41afb0c3a480acadb1bae9313ec29ee48b9fa28f60312fe5b  -</pre></div><p class="analysis">64자리 SHA-256 해시가 출력되었다. 재생성 전후 동일 파일의 해시가 일치하는지 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl top pods -n python-fullstack</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME                       CPU(cores)   MEMORY(bytes)   
+backend-5dbdf5d84b-2slxd   1m           58Mi            
+frontend-68848796b-5h6b5   2m           53Mi            
+frontend-68848796b-ghqzg   3m           39Mi            
+frontend-68848796b-j8mkz   3m           39Mi            
+mariadb-77b956d9fd-6ggbq   12m          83Mi</pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl scale deployment/frontend \
+  -n python-fullstack --replicas=1</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>deployment.apps/frontend scaled</pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl get pods -n python-fullstack \
+  -l component=frontend -o wide</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME                       READY   STATUS    RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+frontend-68848796b-5h6b5   1/1     Running   0          34m   10.42.0.36   ai1060-7   &lt;none&gt;           &lt;none&gt;</pre></div><p class="analysis">Running 상태가 출력되었다. READY 열과 재시작 횟수를 함께 확인해야 하며 HTTP 정상 응답은 별도 검증한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl get endpointslice -n python-fullstack \
+  -l 'kubernetes.io/service-name in (frontend,frontend-nodeport)' \
+  -o wide</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME                      ADDRESSTYPE   PORTS   ENDPOINTS    AGE
+frontend-76jff            IPv4          3000    10.42.0.36   31m
+frontend-nodeport-xmrtw   IPv4          3000    10.42.0.36   22m</pre></div><p class="analysis">NAME, READY, STATUS 및 대상 리소스의 연결 정보를 확인한다. 실제 출력의 상태를 기준으로 판단한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>curl -fsS http://192.168.0.147:30082/api/members \
+  | python3 -m json.tool --sort-keys \
+  | sha256sum</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>556ac3698a4198f41afb0c3a480acadb1bae9313ec29ee48b9fa28f60312fe5b  -</pre></div><p class="analysis">64자리 SHA-256 해시가 출력되었다. 재생성 전후 동일 파일의 해시가 일치하는지 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl top pods -n python-fullstack</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME                       CPU(cores)   MEMORY(bytes)   
+backend-5dbdf5d84b-2slxd   2m           58Mi            
+frontend-68848796b-5h6b5   2m           53Mi            
+mariadb-77b956d9fd-6ggbq   9m           83Mi            </pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl top pods -n python-fullstack</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME                       CPU(cores)   MEMORY(bytes)   
+backend-5dbdf5d84b-2slxd   2m           58Mi            
+frontend-68848796b-5h6b5   2m           53Mi            
+mariadb-77b956d9fd-6ggbq   9m           83Mi            </pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl get deployment -n python-fullstack</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+backend    1/1     1            1           42m
+frontend   1/1     1            1           35m
+mariadb    1/1     1            1           49m</pre></div><p class="analysis">NAME, READY, STATUS 및 대상 리소스의 연결 정보를 확인한다. 실제 출력의 상태를 기준으로 판단한다.</p></div></section><section><h3>05 <b>TROUBLESHOOTING — 문제 해결</b></h3><p>실제 오류가 발생하면 대상 네임스페이스와 리소스 이름을 확인하고 describe의 Events 및 logs를 확인한다. 기존 서비스와 저장소를 임의로 삭제하지 않는다.</p></section><section><h3>06 <b>CHECK POINT — 핵심 확인 사항</b></h3><label><input type="checkbox"/> Frontend 확장 및 축소의 역할과 정상 판단 기준을 설명할 수 있다.</label><label><input type="checkbox"/> Frontend replicas의 역할과 설정 의미를 설명할 수 있다.</label><br/><label><input type="checkbox"/> Service의 역할과 설정 의미를 설명할 수 있다.</label><br/><label><input type="checkbox"/> 축소의 역할과 설정 의미를 설명할 수 있다.</label><br/></section></article><article id="c10-10-3"><div class="eyebrow">STEP 03</div><h2>Rolling Update(롤링 업데이트) 및 이미지 검증</h2><section><h3>01 <b>OBJECTIVE — 교육 목적</b></h3><p>Rolling Update 및 이미지 검증의 구성과 검증 방법을 이해한다.</p></section><section><h3>02 <b>THEORY — 이론 및 동작 원리</b></h3><p>새 이미지 태그의 호환성과 Pull 가능 여부를 먼저 확인한다. Deployment 템플릿 변경은 새 ReplicaSet을 생성한다. rollout 완료와 API 데이터 검증을 분리한다.</p><h4>구성 요소별 역할 및 필요한 이유</h4><table><thead><tr><th>설정 / 개념</th><th>동작 및 운영상 의미</th></tr></thead><tbody><tr><th>image tag</th><td>배포할 이미지 버전을 지정한다.</td></tr><tr><th>ReplicaSet</th><td>새 템플릿에 대응하는 복제본을 관리한다.</td></tr><tr><th>rollout status</th><td>업데이트 진행 결과를 확인한다.</td></tr></tbody></table><h4>실습 결과 판단 기준</h4><p>새 이미지와 API 정상 응답을 모두 확인한다.</p><figure class="topology"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 355" width="100%" role="img" aria-label="STEP 10-10-3 구성 관계"><defs><linearGradient id="k163-10-3-g" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#e5effb"/></linearGradient></defs><rect x="2" y="2" width="896" height="351" rx="16" fill="#f4f8fd" stroke="#b6c9e0"/><text x="22" y="28" font-size="16" font-weight="bold" fill="#17365d">K3s · STEP 10-10-3</text><rect x="254" y="45" width="400" height="76" rx="12" fill="#dce5ef"/><rect x="250" y="40" width="400" height="76" rx="12" fill="url(#k163-10-3-g)" stroke="#2563a0" stroke-width="2"/><g aria-hidden="true" transform="translate(262 63)"><rect width="30" height="30" rx="7" fill="#ffffff" stroke="#9ab7d4"/><g transform="translate(5 5) scale(.83)" fill="none" stroke="#245b86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8l10-6 10 6v10l-10 5-10-5zM2 8l10 6 10-6M12 14v9"/></g></g><text x="450.0" y="71" text-anchor="middle" font-size="20" font-weight="bold" fill="#17365d">새 GHCR 이미지 태그</text><text x="450.0" y="95" text-anchor="middle" font-size="16" fill="#334155">입력 / 조건</text><rect x="254" y="150" width="400" height="76" rx="12" fill="#dce5ef"/><rect x="250" y="145" width="400" height="76" rx="12" fill="url(#k163-10-3-g)" stroke="#b91c1c" stroke-width="3"/><g aria-hidden="true" transform="translate(262 168)"><rect width="30" height="30" rx="7" fill="#ffffff" stroke="#9ab7d4"/><g transform="translate(5 5) scale(.83)" fill="none" stroke="#245b86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7zM12 7v10M7 10l10 5M17 10L7 15"/><circle cx="12" cy="12" r="3"/></g></g><text x="450.0" y="176" text-anchor="middle" font-size="20" font-weight="bold" fill="#17365d">Deployment 템플릿</text><text x="450.0" y="200" text-anchor="middle" font-size="16" fill="#334155">현재 학습 대상</text><path d="M450 116 V145 M450 221 V250 H220 V270 M450 250 H680 V270" fill="none" stroke="#2563a0" stroke-width="3"/><text x="465" y="135" font-size="15" fill="#334155">set image</text><rect x="24" y="275" width="400" height="76" rx="12" fill="#dce5ef"/><rect x="20" y="270" width="400" height="76" rx="12" fill="url(#k163-10-3-g)" stroke="#2563a0" stroke-width="2"/><g aria-hidden="true" transform="translate(32 293)"><rect width="30" height="30" rx="7" fill="#ffffff" stroke="#9ab7d4"/><g transform="translate(5 5) scale(.83)" fill="none" stroke="#245b86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7zM12 7v10M7 10l10 5M17 10L7 15"/><circle cx="12" cy="12" r="3"/></g></g><text x="220.0" y="301" text-anchor="middle" font-size="20" font-weight="bold" fill="#17365d">신규 ReplicaSet / Pod</text><text x="220.0" y="325" text-anchor="middle" font-size="16" fill="#334155">rollout status</text><rect x="484" y="275" width="400" height="76" rx="12" fill="#dce5ef"/><rect x="480" y="270" width="400" height="76" rx="12" fill="url(#k163-10-3-g)" stroke="#2563a0" stroke-width="2"/><text x="680.0" y="301" text-anchor="middle" font-size="20" font-weight="bold" fill="#17365d">API 응답 별도 검증</text><text x="680.0" y="325" text-anchor="middle" font-size="16" fill="#334155">기능 확인</text></svg><figcaption>그림 3522. STEP 10-10-3 구성 관계 개념도 — 연결선은 설정·제어·통신 관계를 나타내며 모두 패킷 경로를 의미하지는 않습니다.</figcaption></figure><h4>핵심 이론 및 실습과의 연결</h4><p>이미지 변경은 Pod 템플릿 변경으로 새 ReplicaSet을 생성한다. 태그는 변경 가능하므로 실제 imageID와 Digest도 확인한다.</p><h4>핵심 용어 설명</h4><table><thead><tr><th>핵심 용어</th><th>의미 및 역할</th></tr></thead><tbody><tr><td>Image ID(이미지 식별자)</td><td> 실행 이미지 정보</td></tr><tr><td>Digest(다이제스트)</td><td> 콘텐츠 식별자</td></tr></tbody></table><h4>기능 및 확인 항목 비교</h4><table><thead><tr><th>항목</th><th>기능 및 특징</th></tr></thead><tbody><tr><td>Tag</td><td> 이름</td></tr><tr><td>Digest</td><td> 콘텐츠 참조</td></tr><tr><td>rollout status</td><td> 교체 진행</td></tr></tbody></table></section><section><h3>03 <b>ENVIRONMENT — 실습 환경</b></h3><p>ai1060-7 / Ubuntu / K3s. 학생별 IP와 리소스 이름을 실제 조회값으로 변경한다.</p></section><section class="inputs"><h3>04 <b>INPUT / OUTPUT — 실습 및 실행 결과 분석</b></h3><button class="toggle">복사 버튼 숨기기</button><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl describe deployment backend \
+  -n python-fullstack</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>Name:                   backend
+Namespace:              python-fullstack
+CreationTimestamp:      Mon, 07 Dec 2026 03:28:41 +0000
+Labels:                 app=python-fullstack
+                        component=backend
+Annotations:            deployment.kubernetes.io/revision: 1
+Selector:               app=python-fullstack,component=backend
+Replicas:               1 desired | 1 updated | 1 total | 1 available | 0 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  0 max unavailable, 1 max surge
+Pod Template:
+  Labels:  app=python-fullstack
+           component=backend
+  Containers:
+   backend:
+    Image:      ghcr.io/lonen8188/python-fullstack-backend:ci-7-1
+    Port:       5000/TCP (http)
+    Host Port:  0/TCP (http)
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:      100m
+      memory:   128Mi
+    Liveness:   http-get http://:http/api/health delay=0s timeout=3s period=10s successThreshold=1 failureThreshold=3
+    Readiness:  http-get http://:http/api/health delay=0s timeout=3s period=5s successThreshold=1 failureThreshold=3
+    Startup:    http-get http://:http/api/health delay=0s timeout=3s period=5s successThreshold=1 failureThreshold=30
+    Environment Variables from:
+      backend-config  ConfigMap  Optional: false
+    Environment:      &lt;none&gt;
+    Mounts:
+      /run/secrets from database-secret (ro)
+      /tmp from temporary-data (rw)
+  Volumes:
+   database-secret:
+    Type:        Secret (a volume populated by a Secret)
+    SecretName:  mariadb-app-secret
+    Optional:    false
+   temporary-data:
+    Type:          EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:        
+    SizeLimit:     128Mi
+  Node-Selectors:  &lt;none&gt;
+  Tolerations:     &lt;none&gt;
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Progressing    True    NewReplicaSetAvailable
+  Available      True    MinimumReplicasAvailable
+OldReplicaSets:  &lt;none&gt;
+NewReplicaSet:   backend-5dbdf5d84b (1/1 replicas created)
+Events:
+  Type    Reason             Age    From                   Message
+  ----    ------             ----   ----                   -------
+  Normal  ScalingReplicaSet  43m    deployment-controller  Scaled up replica set backend-5dbdf5d84b from 0 to 1
+  Normal  ScalingReplicaSet  10m    deployment-controller  Scaled up replica set backend-5dbdf5d84b from 1 to 3
+  Normal  ScalingReplicaSet  6m53s  deployment-controller  Scaled down replica set backend-5dbdf5d84b from 3 to 1</pre></div><p class="analysis">API 응답에 created 상태가 나타난다. 선언 적용 결과이며 Pod 준비 완료와는 구분한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl rollout history deployment/backend \
+  -n python-fullstack</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>deployment.apps/backend 
+REVISION  CHANGE-CAUSE
+1         &lt;none&gt;</pre></div><p class="analysis">리비전 및 rollout 완료 여부를 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>ls -lh ~/docker-lab/python-fullstack/.github/workflows/</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>total 12K
+-rw-rw-r-- 1 mbc320 mbc320 6.1K Dec  6 06:16 ci.yaml
+-rw-rw-r-- 1 mbc320 mbc320 1.4K Dec  6 02:45 first-workflow.yaml</pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>grep -nE 'push:|branches:|workflow_dispatch:|tags:|IMAGE_|REGISTRY|github\.|build-push|metadata-action' \
+  ~/docker-lab/python-fullstack/.github/workflows/ci.yaml</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>6:  push:
+7:    branches:
+12:    branches:
+15:  workflow_dispatch:
+23:  REGISTRY: ghcr.io
+24:  IMAGE_OWNER: lonen8188
+155:          github.event_name == 'push' &amp;&amp;
+156:          github.ref == 'refs/heads/main'
+168:          github.event_name == 'push' &amp;&amp;
+169:          github.ref == 'refs/heads/main'
+191:      github.event_name == 'push' &amp;&amp;
+192:      github.ref == 'refs/heads/main'
+220:            docker login "$REGISTRY" \
+230:          TARGET="$REGISTRY/$IMAGE_OWNER"
+247:          TARGET="$REGISTRY/$IMAGE_OWNER"
+256:        run: docker logout "$REGISTRY"</pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>git -C ~/docker-lab/python-fullstack status -sb</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>## main...origin/main
+?? compose.deploy.yaml</pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>git -C ~/docker-lab/python-fullstack log -5 --oneline</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>5383448 (HEAD -&gt; main, origin/main) Merge pull request #4 from lonen8188/feature/ghcr
+acbfefb (origin/feature/ghcr, feature/ghcr) Add GHCR image publishing
+14020ff Merge pull request #3 from lonen8188/feature/github-actions
+a2fb4ce (origin/feature/github-actions) Fix React effect lint error
+0e17876 Add CI workflow</pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sed -n '185,260p' \
+  ~/docker-lab/python-fullstack/.github/workflows/ci.yaml</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>    # Docker 이미지 빌드 성공 후 실행
+    needs:
+      - docker-build
+
+    # main 브랜치 Push에서만 실행
+    if: &gt;-
+      github.event_name == 'push' &amp;&amp;
+      github.ref == 'refs/heads/main'
+
+    # 이 작업에만 패키지 쓰기 권한 부여
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+
+      # 이전 Job에서 생성한 이미지 파일 다운로드
+      - name: Download Docker images
+        uses: actions/download-artifact@v4
+        with:
+          name: docker-images
+          path: .
+
+      # Docker 이미지 복원
+      - name: Load Docker images
+        run: |
+          docker load -i images.tar
+          docker image ls
+
+      # GITHUB_TOKEN을 이용한 GHCR 인증
+      - name: Login to GHCR
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" | \
+            docker login "$REGISTRY" \
+              -u "$GITHUB_ACTOR" \
+              --password-stdin
+
+      # GHCR 등록용 이미지 태그 생성
+      - name: Tag Docker images
+        run: |
+          BACKEND=python-fullstack-backend
+          FRONTEND=python-fullstack-frontend
+
+          TARGET="$REGISTRY/$IMAGE_OWNER"
+          VERSION="ci-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}"
+
+          docker tag "$BACKEND:1.0.1" \
+            "$TARGET/$BACKEND:$VERSION"
+
+          docker tag "$FRONTEND:1.0.0" \
+            "$TARGET/$FRONTEND:$VERSION"
+
+          docker image ls "$TARGET/*"
+
+      # GHCR에 이미지 등록
+      - name: Push Docker images
+        run: |
+          BACKEND=python-fullstack-backend
+          FRONTEND=python-fullstack-frontend
+
+          TARGET="$REGISTRY/$IMAGE_OWNER"
+          VERSION="ci-${GITHUB_RUN_NUMBER}-${GITHUB_RUN_ATTEMPT}"
+
+          docker push "$TARGET/$BACKEND:$VERSION"
+          docker push "$TARGET/$FRONTEND:$VERSION"
+
+      # 작업 성공 및 실패 여부와 관계없이 인증 정리
+      - name: Logout from GHCR
+        if: always()
+        run: docker logout "$REGISTRY"</pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo docker images | grep python-fullstack</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>ghcr.io/lonen8188/python-fullstack-backend:ci-7-1      c869a7a19694        188MB         45.6MB   U    
+ghcr.io/lonen8188/python-fullstack-backend:manual-1    7a828249965a        188MB         45.6MB        
+ghcr.io/lonen8188/python-fullstack-frontend:ci-7-1     4af1678c9ace        385MB         93.3MB   U    
+ghcr.io/lonen8188/python-fullstack-frontend:manual-1   a617dbd754ca        385MB         93.3MB        
+python-fullstack-backend:1.0.0                         6abaeb3088d6        188MB         45.6MB        
+python-fullstack-backend:1.0.1                         60b225d1c61f        188MB         45.6MB        
+python-fullstack-backend:manual-1                      7a828249965a        188MB         45.6MB        
+python-fullstack-frontend:1.0.0                        fef9e26cfa1a        385MB         93.3MB        
+python-fullstack-frontend:manual-1                     a617dbd754ca        385MB         93.3MB        </pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo k3s crictl images | grep python-fullstack</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>ghcr.io/lonen8188/python-fullstack-backend    ci-7-1                  a6c69e818c0df       45.6MB
+ghcr.io/lonen8188/python-fullstack-frontend   ci-7-1                  a26afc5630c3f       93.3MB</pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo docker image inspect \
+  ghcr.io/lonen8188/python-fullstack-backend:manual-1 \
+  --format 'ID={{.Id}} Created={{.Created}}'</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>ID=sha256:7a828249965a158f76929aca8935fae337bc7bd1f8f34c9ca5632135cc1a1ba8 Created=2026-12-05T05:07:11.613807118Z</pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo docker image inspect \
+  ghcr.io/lonen8188/python-fullstack-backend:ci-7-1 \
+  --format 'ID={{.Id}} Created={{.Created}}'</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>ID=sha256:c869a7a196941db1a92fc1b13469d2d294e7e13581776179d79648c8cc14b8d5 Created=2026-12-06T06:10:51.097753375Z</pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo docker image inspect \
+  ghcr.io/lonen8188/python-fullstack-backend:manual-1 \
+  --format '{{json .RepoDigests}}'</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>["python-fullstack-backend@sha256:7a828249965a158f76929aca8935fae337bc7bd1f8f34c9ca5632135cc1a1ba8","ghcr.io/lonen8188/python-fullstack-backend@sha256:7a828249965a158f76929aca8935fae337bc7bd1f8f34c9ca5632135cc1a1ba8"]</pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo docker run --rm --network none \
+  --entrypoint sh \
+  ghcr.io/lonen8188/python-fullstack-backend:manual-1 \
+  -c 'id; grep -n DB_PASSWORD_FILE /app/config.py'</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>uid=10001(appuser) gid=10001(appgroup) groups=10001(appgroup)
+82:        DB_PASSWORD_FILE:
+93:        password_file = os.getenv("DB_PASSWORD_FILE", "")
+99:                "DB_PASSWORD and DB_PASSWORD_FILE "
+119:                    "Unable to read DB_PASSWORD_FILE"
+135:                "DB_PASSWORD or DB_PASSWORD_FILE is required"</pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo docker image inspect \
+  ghcr.io/lonen8188/python-fullstack-backend:manual-1 \
+  --format '{{json .Config.Healthcheck}}'</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>{"Test":["CMD-SHELL","python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/health', timeout=3)\" || exit 1"],"Interval":30000000000,"Timeout":5000000000,"StartPeriod":10000000000,"Retries":3}</pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">bc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo docker image inspect \
+  ghcr.io/lonen8188/python-fullstack-backend:manual-1 \
+  --format '{{json .Config.Healthcheck}}'</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>{"Test":["CMD-SHELL","python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/health', timeout=3)\" || exit 1"],"Interval":30000000000,"Timeout":5000000000,"StartPeriod":10000000000,"Retries":3}</pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo docker image inspect \
+  ghcr.io/lonen8188/python-fullstack-backend:manual-1 \
+  --format 'User={{.Config.User}} CMD={{json .Config.Cmd}}'</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>User=appuser CMD=["gunicorn","--bind","0.0.0.0:5000","--workers","2","--timeout","30","--access-logfile","-","--error-logfile","-","app:app"]</pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>nano rolling-image-study.yaml</code></pre></div><p>전체 교체: Alt+T → 붙여넣기 → Ctrl+O → Enter → Ctrl+X.</p><div class="file-code"><div class="bar">INPUT — rolling-image-study.yaml <button class="copy">복사</button></div><pre><code><span class="code-mark required">apiVersion: v1</span>
+<span class="code-mark required">kind: Pod</span>
+
+<span class="code-mark required">metadata:</span>
+<span class="code-mark change">  name: rolling-image-study</span>
+<span class="code-mark change">  namespace: python-fullstack</span>
+
+  # 기존 Backend Service에 연결되지 않도록
+  # 별도의 실습용 레이블을 사용한다.
+<span class="code-mark core">  labels:</span>
+    lab: rolling-image-study
+
+<span class="code-mark core">spec:</span>
+  restartPolicy: Never
+
+  # Kubernetes API 인증 토큰 자동 마운트 차단
+<span class="code-mark keep">  automountServiceAccountToken: false</span>
+
+  # 기존 GHCR 인증 Secret 재사용
+<span class="code-mark core">  imagePullSecrets:</span>
+<span class="code-mark change">    - name: ghcr-secret</span>
+
+<span class="code-mark keep">  securityContext:</span>
+<span class="code-mark keep">    runAsNonRoot: true</span>
+<span class="code-mark keep">    runAsUser: 10001</span>
+<span class="code-mark keep">    runAsGroup: 10001</span>
+    seccompProfile:
+<span class="code-mark core">      type: RuntimeDefault</span>
+
+<span class="code-mark required">  containers:</span>
+<span class="code-mark change">    - name: backend</span>
+
+      # Rolling Update 대상 이미지
+<span class="code-mark change">      image: ghcr.io/lonen8188/python-fullstack-backend:manual-1</span>
+
+      # GHCR에 이미지가 존재하는지 확인
+      imagePullPolicy: Always
+
+      # Flask를 실행하지 않고 다운로드만 검증
+      command: ["/bin/sh", "-c", "sleep infinity"]
+
+<span class="code-mark keep">      securityContext:</span>
+<span class="code-mark keep">        allowPrivilegeEscalation: false</span>
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop:
+            - ALL
+
+<span class="code-mark core">      resources:</span>
+<span class="code-mark core">        requests:</span>
+          cpu: "10m"
+          memory: "32Mi"
+<span class="code-mark core">        limits:</span>
+          cpu: "200m"
+          memory: "128Mi"
+</code></pre></div><section class="code-guide"><h4>설정 및 핵심 코드 분석</h4><p>필수는 해당 리소스 구조 기준이며 변경 확인은 팀 환경과 대조하는 항목이다. 줄 번호는 코드 첫 줄 기준이다. 같은 키라도 상위 객체에 따라 의미가 다르다.</p><div class="code-legend"><span class="code-label required">필수</span><span class="code-label core">핵심</span><span class="code-label change">변경 확인</span><span class="code-label keep">유지 권장</span></div><div class="code-table-wrap"><table><thead><tr><th>구분</th><th>줄 번호</th><th>실제 코드</th><th>역할 및 변경 기준</th></tr></thead><tbody><tr><td>필수</td><td>1</td><td>apiVersion: v1</td><td>리소스 종류에 맞는 API 그룹과 버전. kind와 함께 확인.</td></tr><tr><td>필수</td><td>2</td><td>kind: Pod</td><td>생성할 API 객체 종류.</td></tr><tr><td>필수</td><td>4</td><td>metadata:</td><td>객체 식별 정보.</td></tr><tr><td>변경 확인</td><td>5</td><td>name: rolling-image-study</td><td>객체 또는 참조 이름. 참조하는 Service, Secret, PVC, 컨테이너 이름과 일치 확인.</td></tr><tr><td>변경 확인</td><td>6</td><td>namespace: python-fullstack</td><td>리소스의 범위. 참조 대상과 동일 Namespace인지 확인.</td></tr><tr><td>핵심</td><td>10</td><td>labels:</td><td>선택자가 사용하는 레이블. 객체 자체와 Pod 템플릿의 레이블을 구분한다.</td></tr><tr><td>핵심</td><td>13</td><td>spec:</td><td>리소스의 목표 상태. ConfigMap 및 StorageClass 등은 구조가 다르다.</td></tr><tr><td>유지 권장</td><td>17</td><td>automountServiceAccountToken: false</td><td>API 접근 불필요한 Pod의 토큰 자동 마운트 제한.</td></tr><tr><td>핵심</td><td>20</td><td>imagePullSecrets:</td><td>동일 Namespace의 레지스트리 인증 Secret 참조.</td></tr><tr><td>변경 확인</td><td>21</td><td>- name: ghcr-secret</td><td>객체 또는 참조 이름. 참조하는 Service, Secret, PVC, 컨테이너 이름과 일치 확인.</td></tr><tr><td>유지 권장</td><td>23</td><td>securityContext:</td><td>실행 사용자와 권한 제한 설정.</td></tr><tr><td>유지 권장</td><td>24</td><td>runAsNonRoot: true</td><td>root 실행 금지.</td></tr><tr><td>유지 권장</td><td>25</td><td>runAsUser: 10001</td><td>이미지 파일 권한과 UID 호환 확인.</td></tr><tr><td>유지 권장</td><td>26</td><td>runAsGroup: 10001</td><td>파일 접근 그룹 확인.</td></tr><tr><td>핵심</td><td>28</td><td>type: RuntimeDefault</td><td>Service 유형 또는 기타 객체별 유형 설정.</td></tr><tr><td>필수</td><td>30</td><td>containers:</td><td>Pod spec의 실행 컨테이너 목록.</td></tr><tr><td>변경 확인</td><td>31</td><td>- name: backend</td><td>객체 또는 참조 이름. 참조하는 Service, Secret, PVC, 컨테이너 이름과 일치 확인.</td></tr><tr><td>변경 확인</td><td>34</td><td>image: ghcr.io/lonen8188/python-fullstack-backend:manual-1</td><td>실제 GHCR 소유자, 이미지 이름 및 태그 확인. 공개 이미지도 버전 검토.</td></tr><tr><td>유지 권장</td><td>42</td><td>securityContext:</td><td>실행 사용자와 권한 제한 설정.</td></tr><tr><td>유지 권장</td><td>43</td><td>allowPrivilegeEscalation: false</td><td>권한 상승 제한.</td></tr><tr><td>핵심</td><td>49</td><td>resources:</td><td>자원 요청 및 제한 정의.</td></tr><tr><td>핵심</td><td>50</td><td>requests:</td><td>스케줄링 및 HPA 사용률 기준.</td></tr><tr><td>핵심</td><td>53</td><td>limits:</td><td>자원 사용 제한.</td></tr></tbody></table></div></section><details><summary>YAML 설정별 해설 (원본 코드 유지)</summary><table><tr><th>apiVersion</th><td>리소스 API 그룹과 버전</td></tr><tr><th>kind</th><td>생성할 리소스 종류</td></tr><tr><th>metadata</th><td>이름 및 식별 정보</td></tr><tr><th>namespace</th><td>리소스 관리 범위</td></tr><tr><th>imagePullSecrets</th><td>이미지 인증 Secret 참조</td></tr><tr><th>securityContext</th><td>실행 권한 및 보안 설정</td></tr><tr><th>image</th><td>실행할 이미지 및 태그</td></tr><tr><th>resources</th><td>자원 요청 및 제한</td></tr><tr><th>requests</th><td>스케줄링 기준 자원</td></tr><tr><th>limits</th><td>실행 자원 상한</td></tr></table></details></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl apply \
+  --dry-run=server -f rolling-image-study.yaml</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>pod/rolling-image-study created (server dry run)</pre></div><p class="analysis">API 응답에 created 상태가 나타난다. 선언 적용 결과이며 Pod 준비 완료와는 구분한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl apply -f rolling-image-study.yaml</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>pod/rolling-image-study created</pre></div><p class="analysis">API 응답에 created 상태가 나타난다. 선언 적용 결과이며 Pod 준비 완료와는 구분한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl wait --for=condition=Ready \
+  pod/rolling-image-study \
+  -n python-fullstack --timeout=180s</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>pod/rolling-image-study condition met</pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl describe pod rolling-image-study \
+  -n python-fullstack</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>Name:             rolling-image-study
+Namespace:        python-fullstack
+Priority:         0
+Service Account:  default
+Node:             ai1060-7/192.168.0.147
+Start Time:       Mon, 07 Dec 2026 04:17:40 +0000
+Labels:           lab=rolling-image-study
+Annotations:      &lt;none&gt;
+Status:           Running
+SeccompProfile:   RuntimeDefault
+IP:               10.42.0.42
+IPs:
+  IP:  10.42.0.42
+Containers:
+  backend:
+    Container ID:  containerd://e6930bedaf6748218d5fd3682a0ddcc4d0995af107cf6521f84043e4ac2a2a62
+    Image:         ghcr.io/lonen8188/python-fullstack-backend:manual-1
+    Image ID:      ghcr.io/lonen8188/python-fullstack-backend@sha256:7a828249965a158f76929aca8935fae337bc7bd1f8f34c9ca5632135cc1a1ba8
+    Port:          &lt;none&gt;
+    Host Port:     &lt;none&gt;
+    Command:
+      /bin/sh
+      -c
+      sleep infinity
+    State:          Running
+      Started:      Mon, 07 Dec 2026 04:17:46 +0000
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     200m
+      memory:  128Mi
+    Requests:
+      cpu:        10m
+      memory:     32Mi
+    Environment:  &lt;none&gt;
+    Mounts:       &lt;none&gt;
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:                      &lt;none&gt;
+QoS Class:                    Burstable
+Node-Selectors:               &lt;none&gt;
+Tolerations:                  node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                              node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  7s    default-scheduler  Successfully assigned python-fullstack/rolling-image-study to ai1060-7
+  Normal  Pulling    7s    kubelet            spec.containers{backend}: Pulling image "ghcr.io/lonen8188/python-fullstack-backend:manual-1"
+  Normal  Pulled     2s    kubelet            spec.containers{backend}: Successfully pulled image "ghcr.io/lonen8188/python-fullstack-backend:manual-1" in 5.103s (5.103s including waiting). Image size: 45611964 bytes.
+  Normal  Created    2s    kubelet            spec.containers{backend}: Container created
+  Normal  Started    2s    kubelet            spec.containers{backend}: Container started</pre></div><p class="analysis">Running 상태가 출력되었다. READY 열과 재시작 횟수를 함께 확인해야 하며 HTTP 정상 응답은 별도 검증한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl delete -f rolling-image-study.yaml</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>pod "rolling-image-study" deleted from python-fullstack namespace</pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl set image deployment/backend \
+  backend=ghcr.io/lonen8188/python-fullstack-backend:manual-1 \
+  -n python-fullstack</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>deployment.apps/backend image updated</pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl rollout status deployment/backend \
+  -n python-fullstack --timeout=180s</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>Waiting for deployment "backend" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "backend" rollout to finish: 1 old replicas are pending termination...
+deployment "backend" successfully rolled out</pre></div><p class="analysis">롤아웃 완료 메시지가 확인된다. 새 이미지 및 서비스 응답을 추가 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl get deploy,rs,pod \
+  -n python-fullstack \
+  -l component=backend -o wide</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME                      READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                                SELECTOR
+deployment.apps/backend   1/1     1            1           54m   backend      ghcr.io/lonen8188/python-fullstack-backend:manual-1   app=python-fullstack,component=backend
+
+NAME                                 DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES                                                SELECTOR
+replicaset.apps/backend-559f9bc45b   1         1         1       2m39s   backend      ghcr.io/lonen8188/python-fullstack-backend:manual-1   app=python-fullstack,component=backend,pod-template-hash=559f9bc45b
+replicaset.apps/backend-5dbdf5d84b   0         0         0       54m     backend      ghcr.io/lonen8188/python-fullstack-backend:ci-7-1     app=python-fullstack,component=backend,pod-template-hash=5dbdf5d84b
+
+NAME                           READY   STATUS    RESTARTS   AGE     IP           NODE       NOMINATED NODE   READINESS GATES
+pod/backend-559f9bc45b-v6mps   1/1     Running   0          2m39s   10.42.0.43   ai1060-7   &lt;none&gt;           &lt;none&gt;</pre></div><p class="analysis">Running 상태가 출력되었다. READY 열과 재시작 횟수를 함께 확인해야 하며 HTTP 정상 응답은 별도 검증한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl rollout history \
+  deployment/backend -n python-fullstack</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>deployment.apps/backend 
+REVISION  CHANGE-CAUSE
+1         &lt;none&gt;
+2         &lt;none&gt;</pre></div><p class="analysis">리비전 및 rollout 완료 여부를 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>curl -fsS http://192.168.0.147:30082/api/members \
+  | jq -S . | sha256sum</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>7d15374a8ce054841cca59374cc217ce2f7551aafebd99f6898f7d8139b257ac  -</pre></div><p class="analysis">64자리 SHA-256 해시가 출력되었다. 재생성 전후 동일 파일의 해시가 일치하는지 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>curl -fsS http://192.168.0.147:30082/api/members | jq .</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>[
+  {
+    "created_at": "2026-11-26T07:06:12",
+    "email": "minsu@example.com",
+    "id": 1,
+    "name": "김민수",
+    "phone": "010-0000-0001",
+    "updated_at": "2026-11-26T07:06:12"
+  },
+  {
+    "created_at": "2026-11-26T07:06:16",
+    "email": "seoyeon@example.com",
+    "id": 2,
+    "name": "이서연",
+    "phone": "010-0000-0099",
+    "updated_at": "2026-11-26T07:06:35"
+  },
+  {
+    "created_at": "2026-12-07T03:49:31",
+    "email": "k8s-test@example.com",
+    "id": 3,
+    "name": "쿠버네티스수정",
+    "phone": "010-0000-0004",
+    "updated_at": "2026-12-07T03:50:24"
+  }
+]</pre></div><p class="analysis">HTTP 상태 및 응답 본문을 확인한다. 연결 성공과 애플리케이션 정상 응답은 구분한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl get pod,pvc \
+  -n python-fullstack -o wide</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME                           READY   STATUS    RESTARTS   AGE     IP           NODE       NOMINATED NODE   READINESS GATES
+pod/backend-559f9bc45b-v6mps   1/1     Running   0          3m28s   10.42.0.43   ai1060-7   &lt;none&gt;           &lt;none&gt;
+pod/frontend-68848796b-5h6b5   1/1     Running   0          48m     10.42.0.36   ai1060-7   &lt;none&gt;           &lt;none&gt;
+pod/mariadb-77b956d9fd-6ggbq   1/1     Running   0          31m     10.42.0.37   ai1060-7   &lt;none&gt;           &lt;none&gt;
+
+NAME                                 STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS        VOLUMEATTRIBUTESCLASS   AGE    VOLUMEMODE
+persistentvolumeclaim/mariadb-data   Bound    pvc-b9c9b0d2-58d1-41cb-b5d7-d514617da849   5Gi        RWO            local-path-retain   &lt;unset&gt;                 136m   Filesystem</pre></div><p class="analysis">Bound 상태는 PVC와 PV의 연결이 성립했음을 뜻한다. 실제 데이터 보존은 파일 검증으로 별도 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl get endpointslice \
+  -n python-fullstack \
+  -l kubernetes.io/service-name=backend</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME            ADDRESSTYPE   PORTS   ENDPOINTS    AGE
+backend-gmxwp   IPv4          5000    10.42.0.43   50m</pre></div><p class="analysis">NAME, READY, STATUS 및 대상 리소스의 연결 정보를 확인한다. 실제 출력의 상태를 기준으로 판단한다.</p></div></section><section><h3>05 <b>TROUBLESHOOTING — 문제 해결</b></h3><p>실제 오류가 발생하면 대상 네임스페이스와 리소스 이름을 확인하고 describe의 Events 및 logs를 확인한다. 기존 서비스와 저장소를 임의로 삭제하지 않는다.</p></section><section><h3>06 <b>CHECK POINT — 핵심 확인 사항</b></h3><label><input type="checkbox"/> Rolling Update 및 이미지 검증의 역할과 정상 판단 기준을 설명할 수 있다.</label><label><input type="checkbox"/> image tag의 역할과 설정 의미를 설명할 수 있다.</label><br/><label><input type="checkbox"/> ReplicaSet의 역할과 설정 의미를 설명할 수 있다.</label><br/><label><input type="checkbox"/> rollout status의 역할과 설정 의미를 설명할 수 있다.</label><br/></section></article><article id="c10-10-4"><div class="eyebrow">STEP 04</div><h2>Rollback(롤백) 및 선언 파일 비교</h2><section><h3>01 <b>OBJECTIVE — 교육 목적</b></h3><p>Rollback 및 선언 파일 비교의 구성과 검증 방법을 이해한다.</p></section><section><h3>02 <b>THEORY — 이론 및 동작 원리</b></h3><p>undo는 이전 Pod 템플릿을 복원한다. kubectl diff로 선언 파일과 현재 상태의 차이를 확인한다. 데이터베이스 복원 기능은 아니다.</p><h4>구성 요소별 역할 및 필요한 이유</h4><table><thead><tr><th>설정 / 개념</th><th>동작 및 운영상 의미</th></tr></thead><tbody><tr><th>rollout undo</th><td>이전 Pod 템플릿으로 되돌린다.</td></tr><tr><th>revision</th><td>변경 이력을 식별한다.</td></tr><tr><th>diff</th><td>선언 파일과 현재 상태 차이를 보여준다.</td></tr></tbody></table><h4>실습 결과 판단 기준</h4><p>롤백 후 이미지와 선언 파일의 차이를 확인한다.</p><figure class="topology"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 355" width="100%" role="img" aria-label="STEP 10-10-4 구성 관계"><defs><linearGradient id="k163-10-4-g" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#e5effb"/></linearGradient></defs><rect x="2" y="2" width="896" height="351" rx="16" fill="#f4f8fd" stroke="#b6c9e0"/><text x="22" y="28" font-size="16" font-weight="bold" fill="#17365d">K3s · STEP 10-10-4</text><rect x="254" y="45" width="400" height="76" rx="12" fill="#dce5ef"/><rect x="250" y="40" width="400" height="76" rx="12" fill="url(#k163-10-4-g)" stroke="#2563a0" stroke-width="2"/><text x="450.0" y="71" text-anchor="middle" font-size="20" font-weight="bold" fill="#17365d">rollout undo</text><text x="450.0" y="95" text-anchor="middle" font-size="16" fill="#334155">입력 / 조건</text><rect x="254" y="150" width="400" height="76" rx="12" fill="#dce5ef"/><rect x="250" y="145" width="400" height="76" rx="12" fill="url(#k163-10-4-g)" stroke="#b91c1c" stroke-width="3"/><g aria-hidden="true" transform="translate(262 168)"><rect width="30" height="30" rx="7" fill="#ffffff" stroke="#9ab7d4"/><g transform="translate(5 5) scale(.83)" fill="none" stroke="#245b86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7zM12 7v10M7 10l10 5M17 10L7 15"/><circle cx="12" cy="12" r="3"/></g></g><text x="450.0" y="176" text-anchor="middle" font-size="20" font-weight="bold" fill="#17365d">이전 Pod 템플릿</text><text x="450.0" y="200" text-anchor="middle" font-size="16" fill="#334155">현재 학습 대상</text><path d="M450 116 V145 M450 221 V250 H220 V270 M450 250 H680 V270" fill="none" stroke="#2563a0" stroke-width="3"/><text x="465" y="135" font-size="15" fill="#334155">리비전 선택</text><rect x="24" y="275" width="400" height="76" rx="12" fill="#dce5ef"/><rect x="20" y="270" width="400" height="76" rx="12" fill="url(#k163-10-4-g)" stroke="#2563a0" stroke-width="2"/><g aria-hidden="true" transform="translate(32 293)"><rect width="30" height="30" rx="7" fill="#ffffff" stroke="#9ab7d4"/><g transform="translate(5 5) scale(.83)" fill="none" stroke="#245b86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8l10-6 10 6v10l-10 5-10-5zM2 8l10 6 10-6M12 14v9"/></g></g><text x="220.0" y="301" text-anchor="middle" font-size="20" font-weight="bold" fill="#17365d">ReplicaSet / 이미지 복원</text><text x="220.0" y="325" text-anchor="middle" font-size="16" fill="#334155">배포 상태</text><rect x="484" y="275" width="400" height="76" rx="12" fill="#dce5ef"/><rect x="480" y="270" width="400" height="76" rx="12" fill="url(#k163-10-4-g)" stroke="#2563a0" stroke-width="2"/><text x="680.0" y="301" text-anchor="middle" font-size="20" font-weight="bold" fill="#17365d">kubectl diff: 선언 비교</text><text x="680.0" y="325" text-anchor="middle" font-size="16" fill="#334155">파일은 별도 관리</text></svg><figcaption>그림 3523. STEP 10-10-4 구성 관계 개념도 — 연결선은 설정·제어·통신 관계를 나타내며 모두 패킷 경로를 의미하지는 않습니다.</figcaption></figure><h4>핵심 이론 및 실습과의 연결</h4><p>롤백은 이전 Pod 템플릿을 다시 적용한다. 선언 파일이 이전 상태와 다르면 이후 apply에서 다시 변경될 수 있다.</p><h4>핵심 용어 설명</h4><table><thead><tr><th>핵심 용어</th><th>의미 및 역할</th></tr></thead><tbody><tr><td>Declarative Config(선언 설정)</td><td> 목표 상태 파일</td></tr><tr><td>Drift(설정 불일치)</td><td> 파일과 실제 상태 차이</td></tr></tbody></table><h4>기능 및 확인 항목 비교</h4><table><thead><tr><th>항목</th><th>기능 및 특징</th></tr></thead><tbody><tr><td>undo</td><td> 이력 복원</td></tr><tr><td>apply</td><td> 파일 적용</td></tr><tr><td>diff</td><td> 변경 비교</td></tr></tbody></table></section><section><h3>03 <b>ENVIRONMENT — 실습 환경</b></h3><p>ai1060-7 / Ubuntu / K3s. 학생별 IP와 리소스 이름을 실제 조회값으로 변경한다.</p></section><section class="inputs"><h3>04 <b>INPUT / OUTPUT — 실습 및 실행 결과 분석</b></h3><button class="toggle">복사 버튼 숨기기</button><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl rollout undo deployment/backend \
+  --to-revision=1 -n python-fullstack</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>Warning: resource deployments/backend was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.
+deployment.apps/backend rolled back</pre></div><p class="analysis">리비전 및 rollout 완료 여부를 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl rollout status deployment/backend \
+  -n python-fullstack --timeout=180s</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>Waiting for deployment "backend" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "backend" rollout to finish: 1 old replicas are pending termination...
+deployment "backend" successfully rolled out</pre></div><p class="analysis">롤아웃 완료 메시지가 확인된다. 새 이미지 및 서비스 응답을 추가 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>curl -fsS http://192.168.0.147:30082/api/members \
+  | jq -S . | sha256sum</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>7d15374a8ce054841cca59374cc217ce2f7551aafebd99f6898f7d8139b257ac  -</pre></div><p class="analysis">64자리 SHA-256 해시가 출력되었다. 재생성 전후 동일 파일의 해시가 일치하는지 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl get deploy,rs,pod \
+  -n python-fullstack \
+  -l component=backend -o wide</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME                      READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                              SELECTOR
+deployment.apps/backend   1/1     1            1           57m   backend      ghcr.io/lonen8188/python-fullstack-backend:ci-7-1   app=python-fullstack,component=backend
+
+NAME                                 DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES                                                SELECTOR
+replicaset.apps/backend-559f9bc45b   0         0         0       5m28s   backend      ghcr.io/lonen8188/python-fullstack-backend:manual-1   app=python-fullstack,component=backend,pod-template-hash=559f9bc45b
+replicaset.apps/backend-5dbdf5d84b   1         1         1       57m     backend      ghcr.io/lonen8188/python-fullstack-backend:ci-7-1     app=python-fullstack,component=backend,pod-template-hash=5dbdf5d84b
+
+NAME                           READY   STATUS    RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+pod/backend-5dbdf5d84b-wg92k   1/1     Running   0          52s   10.42.0.44   ai1060-7   &lt;none&gt;           &lt;none&gt;</pre></div><p class="analysis">Running 상태가 출력되었다. READY 열과 재시작 횟수를 함께 확인해야 하며 HTTP 정상 응답은 별도 검증한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl rollout history \
+  deployment/backend -n python-fullstack</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>deployment.apps/backend 
+REVISION  CHANGE-CAUSE
+2         &lt;none&gt;
+3         &lt;none&gt;</pre></div><p class="analysis">리비전 및 rollout 완료 여부를 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl diff \
+  -f ../08-fullstack/05-backend-deployment.yaml</code></pre></div></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl diff \
+  -f ../08-fullstack/05-backend-deployment.yaml</code></pre></div></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl get deployment metrics-server \
+  -n kube-system</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+metrics-server   1/1     1            1           5h</pre></div><p class="analysis">NAME, READY, STATUS 및 대상 리소스의 연결 정보를 확인한다. 실제 출력의 상태를 기준으로 판단한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl top pods -n python-fullstack</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME                       CPU(cores)   MEMORY(bytes)   
+backend-5dbdf5d84b-wg92k   2m           57Mi            
+frontend-68848796b-5h6b5   3m           57Mi            
+mariadb-77b956d9fd-6ggbq   7m           83Mi            </pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl get deployment backend \
+  -n python-fullstack \
+  -o jsonpath='{.spec.template.spec.containers[0].resources}'</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>{"limits":{"cpu":"500m","memory":"512Mi"},"requests":{"cpu":"100m","memory":"128Mi"}}</pre></div><p class="analysis">NAME, READY, STATUS 및 대상 리소스의 연결 정보를 확인한다. 실제 출력의 상태를 기준으로 판단한다.</p></div></section><section><h3>05 <b>TROUBLESHOOTING — 문제 해결</b></h3><p>실제 오류가 발생하면 대상 네임스페이스와 리소스 이름을 확인하고 describe의 Events 및 logs를 확인한다. 기존 서비스와 저장소를 임의로 삭제하지 않는다.</p></section><section><h3>06 <b>CHECK POINT — 핵심 확인 사항</b></h3><label><input type="checkbox"/> Rollback 및 선언 파일 비교의 역할과 정상 판단 기준을 설명할 수 있다.</label><label><input type="checkbox"/> rollout undo의 역할과 설정 의미를 설명할 수 있다.</label><br/><label><input type="checkbox"/> revision의 역할과 설정 의미를 설명할 수 있다.</label><br/><label><input type="checkbox"/> diff의 역할과 설정 의미를 설명할 수 있다.</label><br/></section></article><article id="c10-10-5"><div class="eyebrow">STEP 05</div><h2>HPA 구성과 Metrics Server</h2><section><h3>01 <b>OBJECTIVE — 교육 목적</b></h3><p>HPA 구성과 Metrics Server의 구성과 검증 방법을 이해한다.</p></section><section><h3>02 <b>THEORY — 이론 및 동작 원리</b></h3><p>HPA는 측정 CPU 사용량과 requests 대비 목표 비율을 사용한다. 목표 복제본은 현재 복제본 수와 측정값/목표값의 비율에 기반하며 최소·최대 범위와 안정화 정책이 적용된다.</p><h4>구성 요소별 역할 및 필요한 이유</h4><table><thead><tr><th>설정 / 개념</th><th>동작 및 운영상 의미</th></tr></thead><tbody><tr><th>Metrics Server</th><td>Pod 자원 사용량을 제공한다.</td></tr><tr><th>CPU requests</th><td>CPU 사용률 목표 계산의 기준이다.</td></tr><tr><th>min/maxReplicas</th><td>자동 확장 범위를 제한한다.</td></tr></tbody></table><h4>실습 결과 판단 기준</h4><p>kubectl top과 HPA TARGETS가 유효한지 확인한다.</p><figure class="topology"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 355" width="100%" role="img" aria-label="STEP 10-10-5 구성 관계"><defs><linearGradient id="k163-10-5-g" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#e5effb"/></linearGradient></defs><rect x="2" y="2" width="896" height="351" rx="16" fill="#f4f8fd" stroke="#b6c9e0"/><text x="22" y="28" font-size="16" font-weight="bold" fill="#17365d">K3s · STEP 10-10-5</text><rect x="254" y="45" width="400" height="76" rx="12" fill="#dce5ef"/><rect x="250" y="40" width="400" height="76" rx="12" fill="url(#k163-10-5-g)" stroke="#2563a0" stroke-width="2"/><g aria-hidden="true" transform="translate(262 63)"><rect width="30" height="30" rx="7" fill="#ffffff" stroke="#9ab7d4"/><g transform="translate(5 5) scale(.83)" fill="none" stroke="#245b86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="9" rx="2"/><rect x="2" y="13" width="20" height="9" rx="2"/><path d="M6 6h2m-2 11h2m4-11h6m-6 11h6"/></g></g><text x="450.0" y="71" text-anchor="middle" font-size="20" font-weight="bold" fill="#17365d">Metrics Server</text><text x="450.0" y="95" text-anchor="middle" font-size="16" fill="#334155">입력 / 조건</text><rect x="254" y="150" width="400" height="76" rx="12" fill="#dce5ef"/><rect x="250" y="145" width="400" height="76" rx="12" fill="url(#k163-10-5-g)" stroke="#b91c1c" stroke-width="3"/><g aria-hidden="true" transform="translate(262 168)"><rect width="30" height="30" rx="7" fill="#ffffff" stroke="#9ab7d4"/><g transform="translate(5 5) scale(.83)" fill="none" stroke="#245b86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7zM12 7v10M7 10l10 5M17 10L7 15"/><circle cx="12" cy="12" r="3"/></g></g><text x="450.0" y="176" text-anchor="middle" font-size="20" font-weight="bold" fill="#17365d">HPA 목표 계산</text><text x="450.0" y="200" text-anchor="middle" font-size="16" fill="#334155">현재 학습 대상</text><path d="M450 116 V145 M450 221 V250 H220 V270 M450 250 H680 V270" fill="none" stroke="#2563a0" stroke-width="3"/><text x="465" y="135" font-size="15" fill="#334155">측정값</text><rect x="24" y="275" width="400" height="76" rx="12" fill="#dce5ef"/><rect x="20" y="270" width="400" height="76" rx="12" fill="url(#k163-10-5-g)" stroke="#2563a0" stroke-width="2"/><text x="220.0" y="301" text-anchor="middle" font-size="20" font-weight="bold" fill="#17365d">CPU requests 대비 사용률</text><text x="220.0" y="325" text-anchor="middle" font-size="16" fill="#334155">목표 비율</text><rect x="484" y="275" width="400" height="76" rx="12" fill="#dce5ef"/><rect x="480" y="270" width="400" height="76" rx="12" fill="url(#k163-10-5-g)" stroke="#2563a0" stroke-width="2"/><g aria-hidden="true" transform="translate(492 293)"><rect width="30" height="30" rx="7" fill="#ffffff" stroke="#9ab7d4"/><g transform="translate(5 5) scale(.83)" fill="none" stroke="#245b86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7zM12 7v10M7 10l10 5M17 10L7 15"/><circle cx="12" cy="12" r="3"/></g></g><text x="680.0" y="301" text-anchor="middle" font-size="20" font-weight="bold" fill="#17365d">Deployment replicas 조정</text><text x="680.0" y="325" text-anchor="middle" font-size="16" fill="#334155">min / max 제한</text></svg><figcaption>그림 3524. STEP 10-10-5 구성 관계 개념도 — 연결선은 설정·제어·통신 관계를 나타내며 모두 패킷 경로를 의미하지는 않습니다.</figcaption></figure><h4>핵심 이론 및 실습과의 연결</h4><p>HPA는 측정값에 따라 대상의 복제본 수를 조정한다. CPU 사용률 기반 계산에는 CPU requests가 필요하며 Metrics Server는 자원 지표를 제공한다.</p><h4>핵심 용어 설명</h4><table><thead><tr><th>핵심 용어</th><th>의미 및 역할</th></tr></thead><tbody><tr><td>HPA(수평 Pod 자동 확장)</td><td> 복제본 자동 조정</td></tr><tr><td>Metrics Server(지표 서버)</td><td> 자원 지표 제공</td></tr><tr><td>Request(자원 요청)</td><td> 스케줄링 및 사용률 기준</td></tr></tbody></table><h4>기능 및 확인 항목 비교</h4><table><thead><tr><th>항목</th><th>기능 및 특징</th></tr></thead><tbody><tr><td>requests</td><td> 기준 자원</td></tr><tr><td>limits</td><td> 사용 제한</td></tr><tr><td>target utilization</td><td> 목표 사용률</td></tr></tbody></table></section><section><h3>03 <b>ENVIRONMENT — 실습 환경</b></h3><p>ai1060-7 / Ubuntu / K3s. 학생별 IP와 리소스 이름을 실제 조회값으로 변경한다.</p></section><section class="inputs"><h3>04 <b>INPUT / OUTPUT — 실습 및 실행 결과 분석</b></h3><button class="toggle">복사 버튼 숨기기</button><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>cat 01-backend-hpa.yaml</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre># HPA 리소스를 생성하기 위한 Kubernetes API 버전
+# autoscaling/v2는 CPU, 메모리 등 다양한 메트릭과
+# 확장 및 축소 동작 정책을 지원한다.
+apiVersion: autoscaling/v2
+
+# Pod 개수를 자동으로 조절하는 리소스 유형
+kind: HorizontalPodAutoscaler
+
+metadata:
+  # HPA 리소스 이름
+  name: backend-hpa
+
+  # Backend Deployment가 존재하는 Namespace
+  namespace: python-fullstack
+
+  # 리소스 분류 및 관리에 사용하는 레이블
+  labels:
+    app: python-fullstack
+    component: backend
+
+spec:
+
+  # 자동 확장 및 축소 대상 지정
+  scaleTargetRef:
+
+    # Deployment 리소스의 API 버전
+    apiVersion: apps/v1
+
+    # Pod를 관리하는 대상 리소스 유형
+    kind: Deployment
+
+    # 기존 Backend Deployment 이름
+    name: backend
+
+  # 최소 Pod 개수
+  # CPU 사용량이 낮아도 1개는 유지한다.
+  minReplicas: 1
+
+  # 최대 Pod 개수
+  # 실습 서버의 자원 사용량을 제한하기 위해
+  # Backend Pod를 최대 3개까지만 확장한다.
+  maxReplicas: 3
+
+  # 자동 확장 판단에 사용하는 메트릭 설정
+  metrics:
+
+    # CPU와 같은 리소스 사용량을 기준으로 판단
+    - type: Resource
+
+      resource:
+
+        # CPU 사용량을 기준으로 자동 확장
+        name: cpu
+
+        target:
+
+          # CPU Request 대비 사용률을 기준으로 계산
+          type: Utilization
+
+          # 전체 대상 Pod의 평균 CPU 사용률 목표값
+          # 현재 CPU Request가 100m이므로
+          # Pod당 평균 CPU 사용량 50m이 목표이다.
+          averageUtilization: 50
+
+  # 자동 확장 및 축소 동작 정책
+  behavior:
+
+    # Scale Out(수평 확장) 정책
+    scaleUp:
+
+      # 별도의 확장 안정화 대기 시간을 두지 않는다.
+      # 단, 메트릭 수집 및 제어 주기는 적용된다.
+      stabilizationWindowSeconds: 0
+
+      policies:
+
+        # 15초 구간 동안 최대 2개 Pod 추가 허용
+        - type: Pods
+          value: 2
+          periodSeconds: 15
+
+    # Scale In(수평 축소) 정책
+    scaleDown:
+
+      # 부하 감소 후 최근 60초간의 권장 복제본 수를
+      # 고려하여 급격한 Pod 축소를 방지한다.
+      stabilizationWindowSeconds: 60
+
+      policies:
+
+        # 15초 구간 동안 최대 1개 Pod 감소 허용
+        - type: Pods
+          value: 1
+          periodSeconds: 15</pre></div><p class="analysis">실제 파일 내용을 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl apply --dry-run=server \
+  -f 01-backend-hpa.yaml</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>horizontalpodautoscaler.autoscaling/backend-hpa created (server dry run)</pre></div><p class="analysis">API 응답에 created 상태가 나타난다. 선언 적용 결과이며 Pod 준비 완료와는 구분한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl apply -f 01-backend-hpa.yaml</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>horizontalpodautoscaler.autoscaling/backend-hpa created</pre></div><p class="analysis">API 응답에 created 상태가 나타난다. 선언 적용 결과이며 Pod 준비 완료와는 구분한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl get hpa -n python-fullstack</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME          REFERENCE            TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+backend-hpa   Deployment/backend   cpu: 1%/50%   1         3         1          3s</pre></div><p class="analysis">NAME, READY, STATUS 및 대상 리소스의 연결 정보를 확인한다. 실제 출력의 상태를 기준으로 판단한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl describe hpa backend-hpa \
+  -n python-fullstack</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>Name:                                                  backend-hpa
+Namespace:                                             python-fullstack
+Labels:                                                app=python-fullstack
+                                                       component=backend
+Annotations:                                           &lt;none&gt;
+CreationTimestamp:                                     Mon, 07 Dec 2026 04:29:42 +0000
+Reference:                                             Deployment/backend
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  1% (1m) / 50%
+Min replicas:                                          1
+Max replicas:                                          3
+Behavior:
+  Scale Up:
+    Stabilization Window: 0 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 2  Period: 15 seconds
+  Scale Down:
+    Stabilization Window: 60 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 1  Period: 15 seconds
+Deployment pods:    1 current / 1 desired
+Conditions:
+  Type            Status  Reason              Message
+  ----            ------  ------              -------
+  AbleToScale     True    ReadyForNewScale    recommended size matches current size
+  ScalingActive   True    ValidMetricFound    the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  False   DesiredWithinRange  the desired count is within the acceptable range
+Events:           &lt;none&gt;</pre></div><p class="analysis">설정, 상태, Events를 함께 확인하여 실제 리소스 동작을 판단한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/02-deployment$ <button class="copy">복사</button></div><pre><code>sudo kubectl exec -n python-fullstack \
+  deployment/frontend -- node --version</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>[sudo] password for mbc320: 
+v24.22.3</pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/02-deployment$ <button class="copy">복사</button></div><pre><code>sudo kubectl exec -n python-fullstack \
+  deployment/frontend -- node -e \
+  'fetch("http://backend:5000/api/health").then(r=&gt;r.text()).then(console.log)'</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>{"service":"python-fullstack","status":"ok"}</pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div></section><section><h3>05 <b>TROUBLESHOOTING — 문제 해결</b></h3><p>실제 오류가 발생하면 대상 네임스페이스와 리소스 이름을 확인하고 describe의 Events 및 logs를 확인한다. 기존 서비스와 저장소를 임의로 삭제하지 않는다.</p></section><section><h3>06 <b>CHECK POINT — 핵심 확인 사항</b></h3><label><input type="checkbox"/> HPA 구성과 Metrics Server의 역할과 정상 판단 기준을 설명할 수 있다.</label><label><input type="checkbox"/> Metrics Server의 역할과 설정 의미를 설명할 수 있다.</label><br/><label><input type="checkbox"/> CPU requests의 역할과 설정 의미를 설명할 수 있다.</label><br/><label><input type="checkbox"/> min/maxReplicas의 역할과 설정 의미를 설명할 수 있다.</label><br/></section></article><article id="c10-10-6"><div class="eyebrow">STEP 06</div><h2>자동 확장·축소 및 운영 상태 복구</h2><section><h3>01 <b>OBJECTIVE — 교육 목적</b></h3><p>자동 확장·축소 및 운영 상태 복구의 구성과 검증 방법을 이해한다.</p></section><section><h3>02 <b>THEORY — 이론 및 동작 원리</b></h3><p>부하 증가 후 HPA가 복제본을 늘리고 부하 감소 후 안정화 기간을 거쳐 줄인다. SuccessfulRescale 이벤트와 실제 Pod 수를 확인한다. 실습 종료 시 HPA를 제거하고 원래 복제본을 복구한다.</p><h4>구성 요소별 역할 및 필요한 이유</h4><table><thead><tr><th>설정 / 개념</th><th>동작 및 운영상 의미</th></tr></thead><tbody><tr><th>부하 증가</th><td>측정값이 목표를 초과하면 복제본 증가를 검토한다.</td></tr><tr><th>안정화</th><td>짧은 변동으로 인한 반복 축소를 줄인다.</td></tr><tr><th>복구</th><td>HPA 제거 후 원래 복제본 수를 복원한다.</td></tr></tbody></table><h4>실습 결과 판단 기준</h4><p>SuccessfulRescale 이벤트와 실제 Pod 수, 부하 종료 후 상태를 확인한다.</p><figure class="topology"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 355" width="100%" role="img" aria-label="STEP 10-10-6 구성 관계"><defs><linearGradient id="k163-10-6-g" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#e5effb"/></linearGradient></defs><rect x="2" y="2" width="896" height="351" rx="16" fill="#f4f8fd" stroke="#b6c9e0"/><text x="22" y="28" font-size="16" font-weight="bold" fill="#17365d">K3s · STEP 10-10-6</text><rect x="254" y="45" width="400" height="76" rx="12" fill="#dce5ef"/><rect x="250" y="40" width="400" height="76" rx="12" fill="url(#k163-10-6-g)" stroke="#2563a0" stroke-width="2"/><text x="450.0" y="71" text-anchor="middle" font-size="20" font-weight="bold" fill="#17365d">부하 변화</text><text x="450.0" y="95" text-anchor="middle" font-size="16" fill="#334155">입력 / 조건</text><rect x="254" y="150" width="400" height="76" rx="12" fill="#dce5ef"/><rect x="250" y="145" width="400" height="76" rx="12" fill="url(#k163-10-6-g)" stroke="#b91c1c" stroke-width="3"/><g aria-hidden="true" transform="translate(262 168)"><rect width="30" height="30" rx="7" fill="#ffffff" stroke="#9ab7d4"/><g transform="translate(5 5) scale(.83)" fill="none" stroke="#245b86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7zM12 7v10M7 10l10 5M17 10L7 15"/><circle cx="12" cy="12" r="3"/></g></g><text x="450.0" y="176" text-anchor="middle" font-size="20" font-weight="bold" fill="#17365d">HPA 제어 루프</text><text x="450.0" y="200" text-anchor="middle" font-size="16" fill="#334155">현재 학습 대상</text><path d="M450 116 V145 M450 221 V250 H220 V270 M450 250 H680 V270" fill="none" stroke="#2563a0" stroke-width="3"/><text x="465" y="135" font-size="15" fill="#334155">CPU 측정</text><rect x="24" y="275" width="400" height="76" rx="12" fill="#dce5ef"/><rect x="20" y="270" width="400" height="76" rx="12" fill="url(#k163-10-6-g)" stroke="#2563a0" stroke-width="2"/><text x="220.0" y="301" text-anchor="middle" font-size="20" font-weight="bold" fill="#17365d">부하 증가: 확장 검토</text><text x="220.0" y="325" text-anchor="middle" font-size="16" fill="#334155">목표 초과</text><rect x="484" y="275" width="400" height="76" rx="12" fill="#dce5ef"/><rect x="480" y="270" width="400" height="76" rx="12" fill="url(#k163-10-6-g)" stroke="#2563a0" stroke-width="2"/><text x="680.0" y="301" text-anchor="middle" font-size="20" font-weight="bold" fill="#17365d">부하 감소: 안정화 후 축소</text><text x="680.0" y="325" text-anchor="middle" font-size="16" fill="#334155">목표 미만</text></svg><figcaption>그림 3525. STEP 10-10-6 구성 관계 개념도 — 연결선은 설정·제어·통신 관계를 나타내며 모두 패킷 경로를 의미하지는 않습니다.</figcaption></figure><h4>핵심 이론 및 실습과의 연결</h4><p>자동 확장과 축소에는 측정 주기 및 안정화 정책이 적용된다. 실습 종료 시 HPA와 수동 복제본 설정의 충돌을 피하고 원래 운영 상태를 확인한다.</p><h4>핵심 용어 설명</h4><table><thead><tr><th>핵심 용어</th><th>의미 및 역할</th></tr></thead><tbody><tr><td>Stabilization(안정화)</td><td> 급격한 변동 억제</td></tr><tr><td>Desired Replicas(목표 복제본)</td><td> 계산된 수</td></tr></tbody></table><h4>기능 및 확인 항목 비교</h4><table><thead><tr><th>항목</th><th>기능 및 특징</th></tr></thead><tbody><tr><td>HPA</td><td> 자동 조정</td></tr><tr><td>scale</td><td> 수동 변경</td></tr><tr><td>rollout</td><td> 템플릿 교체</td></tr></tbody></table></section><section><h3>03 <b>ENVIRONMENT — 실습 환경</b></h3><p>ai1060-7 / Ubuntu / K3s. 학생별 IP와 리소스 이름을 실제 조회값으로 변경한다.</p></section><section class="inputs"><h3>04 <b>INPUT / OUTPUT — 실습 및 실행 결과 분석</b></h3><button class="toggle">복사 버튼 숨기기</button><div class="terminal"><div class="bar">OUTPUT — 실제 복합 명령 및 실행 결과 (원본 기록)</div><pre>sudo kubectl exec -n python-fullstack \
+  deployment/frontend -- node -e '
+const url = "http://backend:5000/api/health";
+const end = Date.now() + 120000;
+let success = 0;
+let failed = 0;
+
+async function worker() {
+  while (Date.now() &lt; end) {
+    try {
+      const res = await fetch(url, {
+        signal: AbortSignal.timeout(3000)
+      });
+      await res.text();
+
+      if (res.ok) success++;
+      else failed++;
+    } catch {
+      failed++;
+    }
+    await new Promise(r =&gt; setTimeout(r, 20));
+  }
+}
+
+Promise.all(
+  Array.from({length: 5}, () =&gt; worker())
+).then(() =&gt; {
+  console.log({
+    success,
+    failed,
+    total: success + failed
+  });
+});
+'
+{ success: 16079, failed: 0, total: 16079 }</pre></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl get hpa backend-hpa \
+  -n python-fullstack -w</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME          REFERENCE            TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+backend-hpa   Deployment/backend   cpu: 1%/50%   1         3         1          60s
+backend-hpa   Deployment/backend   cpu: 2%/50%   1         3         1          90s
+backend-hpa   Deployment/backend   cpu: 1%/50%   1         3         1          2m15s
+backend-hpa   Deployment/backend   cpu: 247%/50%   1         3         1          2m45s
+backend-hpa   Deployment/backend   cpu: 247%/50%   1         3         3          3m
+backend-hpa   Deployment/backend   cpu: 138%/50%   1         3         3          3m15s
+backend-hpa   Deployment/backend   cpu: 114%/50%   1         3         3          3m30s
+backend-hpa   Deployment/backend   cpu: 116%/50%   1         3         3          3m45s
+backend-hpa   Deployment/backend   cpu: 104%/50%   1         3         3          4m
+backend-hpa   Deployment/backend   cpu: 126%/50%   1         3         3          4m15s
+backend-hpa   Deployment/backend   cpu: 107%/50%   1         3         3          4m30s
+backend-hpa   Deployment/backend   cpu: 37%/50%    1         3         3          4m45s</pre></div><p class="analysis">NAME, READY, STATUS 및 대상 리소스의 연결 정보를 확인한다. 실제 출력의 상태를 기준으로 판단한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/02-deployment$ <button class="copy">복사</button></div><pre><code>sudo kubectl get pods -n python-fullstack \
+  -l component=backend -o wide</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME                       READY   STATUS    RESTARTS   AGE     IP           NODE       NOMINATED NODE   READINESS GATES
+backend-5dbdf5d84b-45cvm   1/1     Running   0          3m15s   10.42.0.46   ai1060-7   &lt;none&gt;           &lt;none&gt;
+backend-5dbdf5d84b-wg92k   1/1     Running   0          10m     10.42.0.44   ai1060-7   &lt;none&gt;           &lt;none&gt;</pre></div><p class="analysis">Running 상태가 출력되었다. READY 열과 재시작 횟수를 함께 확인해야 하며 HTTP 정상 응답은 별도 검증한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/02-deployment$ <button class="copy">복사</button></div><pre><code>sudo kubectl get pods -n python-fullstack \
+  -l component=backend -o wide</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME                       READY   STATUS    RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+backend-5dbdf5d84b-wg92k   1/1     Running   0          10m   10.42.0.44   ai1060-7   &lt;none&gt;           &lt;none&gt;</pre></div><p class="analysis">Running 상태가 출력되었다. READY 열과 재시작 횟수를 함께 확인해야 하며 HTTP 정상 응답은 별도 검증한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/02-deployment$ <button class="copy">복사</button></div><pre><code>sudo kubectl top pods -n python-fullstack</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME                       CPU(cores)   MEMORY(bytes)   
+backend-5dbdf5d84b-wg92k   1m           57Mi            
+frontend-68848796b-5h6b5   1m           57Mi            
+mariadb-77b956d9fd-6ggbq   6m           83Mi            </pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl get hpa backend-hpa   -n python-fullstack -w</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME          REFERENCE            TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+backend-hpa   Deployment/backend   cpu: 1%/50%   1         3         3          5m48s
+backend-hpa   Deployment/backend   cpu: 1%/50%   1         3         2          6m
+backend-hpa   Deployment/backend   cpu: 2%/50%   1         3         1          6m15s
+backend-hpa   Deployment/backend   cpu: 1%/50%   1         3         1          6m45s
+backend-hpa   Deployment/backend   cpu: 2%/50%   1         3         1          7m
+backend-hpa   Deployment/backend   cpu: 1%/50%   1         3         1          7m15s
+^Cmbc320@ai1060-7:~/k8s-lab/09-scaling$ </pre></div><p class="analysis">NAME, READY, STATUS 및 대상 리소스의 연결 정보를 확인한다. 실제 출력의 상태를 기준으로 판단한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl describe hpa backend-hpa \
+  -n python-fullstack</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>Name:                                                  backend-hpa
+Namespace:                                             python-fullstack
+Labels:                                                app=python-fullstack
+                                                       component=backend
+Annotations:                                           &lt;none&gt;
+CreationTimestamp:                                     Mon, 07 Dec 2026 04:29:42 +0000
+Reference:                                             Deployment/backend
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  1% (1m) / 50%
+Min replicas:                                          1
+Max replicas:                                          3
+Behavior:
+  Scale Up:
+    Stabilization Window: 0 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 2  Period: 15 seconds
+  Scale Down:
+    Stabilization Window: 60 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 1  Period: 15 seconds
+Deployment pods:    1 current / 1 desired
+Conditions:
+  Type            Status  Reason              Message
+  ----            ------  ------              -------
+  AbleToScale     True    ReadyForNewScale    recommended size matches current size
+  ScalingActive   True    ValidMetricFound    the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  False   DesiredWithinRange  the desired count is within the acceptable range
+  ScaledToZero    False   NotScaledToZero     the HPA controller did not scale the workload to zero
+Events:
+  Type    Reason             Age    From                       Message
+  ----    ------             ----   ----                       -------
+  Normal  SuccessfulRescale  4m35s  horizontal-pod-autoscaler  New size: 3; reason: cpu resource utilization (percentage of request) above target
+  Normal  SuccessfulRescale  95s    horizontal-pod-autoscaler  New size: 2; reason: All metrics below target
+  Normal  SuccessfulRescale  80s    horizontal-pod-autoscaler  New size: 1; reason: All metrics below target</pre></div><p class="analysis">설정, 상태, Events를 함께 확인하여 실제 리소스 동작을 판단한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl get deploy,hpa \
+  -n python-fullstack</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/backend    1/1     1            1           68m
+deployment.apps/frontend   1/1     1            1           62m
+deployment.apps/mariadb    1/1     1            1           75m
+
+NAME                                              REFERENCE            TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/backend-hpa   Deployment/backend   cpu: 1%/50%   1         3         1          7m24s</pre></div><p class="analysis">NAME, READY, STATUS 및 대상 리소스의 연결 정보를 확인한다. 실제 출력의 상태를 기준으로 판단한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>curl -fsS http://192.168.0.147:30082/api/members \
+  | jq -S -c . | sha256sum</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>60899b11501ef827a1e8aa15b413d97296060cbc169e2ff1dd8120d9bd862641  -</pre></div><p class="analysis">64자리 SHA-256 해시가 출력되었다. 재생성 전후 동일 파일의 해시가 일치하는지 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl delete -f 01-backend-hpa.yaml</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>horizontalpodautoscaler.autoscaling "backend-hpa" deleted from python-fullstack namespace</pre></div><p class="analysis">해당 명령의 실제 출력이다. 위 이론의 정상 판단 기준과 비교한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl get deploy,pod,hpa \
+  -n python-fullstack -o wide</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME                       READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                               SELECTOR
+deployment.apps/backend    1/1     1            1           69m   backend      ghcr.io/lonen8188/python-fullstack-backend:ci-7-1    app=python-fullstack,component=backend
+deployment.apps/frontend   1/1     1            1           63m   frontend     ghcr.io/lonen8188/python-fullstack-frontend:ci-7-1   app=python-fullstack,component=frontend
+deployment.apps/mariadb    1/1     1            1           76m   mariadb      mariadb:11.4                                         app=python-fullstack,component=database
+
+NAME                           READY   STATUS    RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+pod/backend-5dbdf5d84b-wg92k   1/1     Running   0          13m   10.42.0.44   ai1060-7   &lt;none&gt;           &lt;none&gt;
+pod/frontend-68848796b-5h6b5   1/1     Running   0          63m   10.42.0.36   ai1060-7   &lt;none&gt;           &lt;none&gt;
+pod/mariadb-77b956d9fd-6ggbq   1/1     Running   0          45m   10.42.0.37   ai1060-7   &lt;none&gt;           &lt;none&gt;</pre></div><p class="analysis">Running 상태가 출력되었다. READY 열과 재시작 횟수를 함께 확인해야 하며 HTTP 정상 응답은 별도 검증한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl diff \
+  -f ../08-fullstack/05-backend-deployment.yaml</code></pre></div></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl get deploy,rs,pod,svc,ingress,cm,secret,pvc,netpol,hpa \
+  -n python-fullstack</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/backend    1/1     1            1           70m
+deployment.apps/frontend   1/1     1            1           63m
+deployment.apps/mariadb    1/1     1            1           77m
+
+NAME                                 DESIRED   CURRENT   READY   AGE
+replicaset.apps/backend-559f9bc45b   0         0         0       18m
+replicaset.apps/backend-5dbdf5d84b   1         1         1       70m
+replicaset.apps/frontend-68848796b   1         1         1       63m
+replicaset.apps/mariadb-77b956d9fd   1         1         1       77m
+
+NAME                           READY   STATUS    RESTARTS   AGE
+pod/backend-5dbdf5d84b-wg92k   1/1     Running   0          13m
+pod/frontend-68848796b-5h6b5   1/1     Running   0          63m
+pod/mariadb-77b956d9fd-6ggbq   1/1     Running   0          46m
+
+NAME                        TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE
+service/backend             ClusterIP   10.43.50.175   &lt;none&gt;        5000/TCP         65m
+service/db                  ClusterIP   10.43.21.246   &lt;none&gt;        3306/TCP         72m
+service/frontend            ClusterIP   10.43.247.88   &lt;none&gt;        3000/TCP         60m
+service/frontend-nodeport   NodePort    10.43.92.107   &lt;none&gt;        3000:30082/TCP   51m
+
+NAME                                                 CLASS     HOSTS                   ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/python-fullstack-ingress   traefik   python-fullstack.test             80      56m
+
+NAME                         DATA   AGE
+configmap/backend-config     10     96m
+configmap/kube-root-ca.crt   1      153m
+configmap/mariadb-init-sql   3      92m
+
+NAME                         TYPE                             DATA   AGE
+secret/ghcr-secret           kubernetes.io/dockerconfigjson   1      146m
+secret/mariadb-app-secret    Opaque                           1      84m
+secret/mariadb-root-secret   Opaque                           1      86m
+
+NAME                                 STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS        VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mariadb-data   Bound    pvc-b9c9b0d2-58d1-41cb-b5d7-d514617da849   5Gi        RWO            local-path-retain   &lt;unset&gt;                 150m
+
+NAME                                                     POD-SELECTOR                              AGE
+networkpolicy.networking.k8s.io/backend-network-policy   app=python-fullstack,component=backend    43m
+networkpolicy.networking.k8s.io/mariadb-network-policy   app=python-fullstack,component=database   43m</pre></div><p class="analysis">Bound 상태는 PVC와 PV의 연결이 성립했음을 뜻한다. 실제 데이터 보존은 파일 검증으로 별도 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>sudo kubectl get pv,storageclass</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>NAME                                                        CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                           STORAGECLASS        VOLUMEATTRIBUTESCLASS   REASON   AGE
+persistentvolume/pvc-76b42b00-480c-4bfa-8f2e-f0dc3f891cdf   1Gi        RWO            Delete           Bound    k8s-study/storage-study-pvc     local-path          &lt;unset&gt;                          170m
+persistentvolume/pvc-b9c9b0d2-58d1-41cb-b5d7-d514617da849   5Gi        RWO            Retain           Bound    python-fullstack/mariadb-data   local-path-retain   &lt;unset&gt;                          77m
+
+NAME                                               PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+storageclass.storage.k8s.io/local-path (default)   rancher.io/local-path   Delete          WaitForFirstConsumer   false                  5h11m
+storageclass.storage.k8s.io/local-path-retain      rancher.io/local-path   Retain          WaitForFirstConsumer   false                  153m</pre></div><p class="analysis">Bound 상태는 PVC와 PV의 연결이 성립했음을 뜻한다. 실제 데이터 보존은 파일 검증으로 별도 확인한다.</p></div><div class="practice-item"><div class="command"><div class="bar">mbc320@ai1060-7:~/k8s-lab/09-scaling$ <button class="copy">복사</button></div><pre><code>curl -fsS http://192.168.0.147:30082/api/members \
+  | jq .</code></pre></div><div class="terminal"><div class="bar">OUTPUT — 실제 실행 결과</div><pre>[
+  {
+    "created_at": "2026-11-26T07:06:12",
+    "email": "minsu@example.com",
+    "id": 1,
+    "name": "김민수",
+    "phone": "010-0000-0001",
+    "updated_at": "2026-11-26T07:06:12"
+  },
+  {
+    "created_at": "2026-11-26T07:06:16",
+    "email": "seoyeon@example.com",
+    "id": 2,
+    "name": "이서연",
+    "phone": "010-0000-0099",
+    "updated_at": "2026-11-26T07:06:35"
+  },
+  {
+    "created_at": "2026-12-07T03:49:31",
+    "email": "k8s-test@example.com",
+    "id": 3,
+    "name": "쿠버네티스수정",
+    "phone": "010-0000-0004",
+    "updated_at": "2026-12-07T03:50:24"
+  }
+]</pre></div><p class="analysis">HTTP 상태 및 응답 본문을 확인한다. 연결 성공과 애플리케이션 정상 응답은 구분한다.</p></div></section><section><h3>05 <b>TROUBLESHOOTING — 문제 해결</b></h3><p>실제 오류가 발생하면 대상 네임스페이스와 리소스 이름을 확인하고 describe의 Events 및 logs를 확인한다. 기존 서비스와 저장소를 임의로 삭제하지 않는다.</p></section><section><h3>06 <b>CHECK POINT — 핵심 확인 사항</b></h3><label><input type="checkbox"/> 자동 확장·축소 및 운영 상태 복구의 역할과 정상 판단 기준을 설명할 수 있다.</label><label><input type="checkbox"/> 부하 증가의 역할과 설정 의미를 설명할 수 있다.</label><br/><label><input type="checkbox"/> 안정화의 역할과 설정 의미를 설명할 수 있다.</label><br/><label><input type="checkbox"/> 복구의 역할과 설정 의미를 설명할 수 있다.</label><br/></section></article><p><a href="chapter10-unit09.html">이전 단원</a></p><p><a href="chapter11-unit01.html">다음 단원: 11-1</a></p></main><dialog id="viewer"><button id="close">닫기</button><img alt="확대 그림"/></dialog><div id="status"></div><script src="app.js"></script></html>

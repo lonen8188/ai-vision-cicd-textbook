@@ -1,0 +1,4 @@
+mbc320@ai1060-7:~$ hostname
+ai1060-7
+mbc320@ai1060-7:~$ whoami
+mbc320

@@ -1,0 +1,43 @@
+# Service 리소스에서 사용하는 API 버전
+apiVersion: v1
+
+# Pod에 안정적인 네트워크 접속 주소 제공
+kind: Service
+
+metadata:
+  # Frontend의 내부 DNS 이름
+  # http://frontend:3000
+  name: frontend
+
+  # Frontend Deployment와 동일한 Namespace
+  namespace: python-fullstack
+
+  # 리소스 분류 및 관리용 레이블
+  labels:
+    app: python-fullstack
+    component: frontend
+
+spec:
+  # ClusterIP(클러스터 내부 IP)
+  # 외부에 직접 포트를 공개하지 않음
+  # 이후 Traefik Ingress를 통해 외부 요청 처리
+  type: ClusterIP
+
+  # 요청을 전달할 Frontend Pod 선택
+  # Deployment의 Pod 레이블과 일치해야 함
+  selector:
+    app: python-fullstack
+    component: frontend
+
+  ports:
+    # HTTP 통신용 포트 이름
+    - name: http
+
+      # 전송 계층 프로토콜
+      protocol: TCP
+
+      # Service에서 요청을 수신하는 포트
+      port: 3000
+
+      # 실제 Next.js 컨테이너 수신 포트
+      targetPort: 3000

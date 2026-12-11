@@ -1,0 +1,273 @@
+mbc320@ai1060-7:~$ hostname
+ai1060-7
+mbc320@ai1060-7:~$ whoami
+mbc320
+mbc320@ai1060-7:~$ cat /etc/os-release
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+mbc320@ai1060-7:~$ uname -r
+6.8.0-149-generic
+mbc320@ai1060-7:~$ lscpu
+Architecture:                x86_64
+  CPU op-mode(s):            32-bit, 64-bit
+  Address sizes:             39 bits physical, 48 bits virtual
+  Byte Order:                Little Endian
+CPU(s):                      4
+  On-line CPU(s) list:       0-3
+Vendor ID:                   GenuineIntel
+  Model name:                Intel(R) Core(TM) i5-6600 CPU @ 3.30GHz
+    CPU family:              6
+    Model:                   94
+    Thread(s) per core:      1
+    Core(s) per socket:      4
+    Socket(s):               1
+    Stepping:                3
+    CPU(s) scaling MHz:      39%
+    CPU max MHz:             3900.0000
+    CPU min MHz:             800.0000
+    BogoMIPS:                6599.98
+    Flags:                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon
+                              pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe p
+                             opcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1
+                              avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp vnmi md_clear fl
+                             ush_l1d arch_capabilities ibpb_exit_to_user
+Virtualization features:     
+  Virtualization:            VT-x
+Caches (sum of all):         
+  L1d:                       128 KiB (4 instances)
+  L1i:                       128 KiB (4 instances)
+  L2:                        1 MiB (4 instances)
+  L3:                        6 MiB (1 instance)
+NUMA:                        
+  NUMA node(s):              1
+  NUMA node0 CPU(s):         0-3
+Vulnerabilities:             
+  Gather data sampling:      Vulnerable: No microcode
+  Indirect target selection: Not affected
+  Itlb multihit:             KVM: Mitigation: VMX disabled
+  L1tf:                      Mitigation; PTE Inversion; VMX conditional cache flushes, SMT disabled
+  Mds:                       Mitigation; Clear CPU buffers; SMT disabled
+  Meltdown:                  Mitigation; PTI
+  Mmio stale data:           Mitigation; Clear CPU buffers; SMT disabled
+  Reg file data sampling:    Not affected
+  Retbleed:                  Mitigation; IBRS
+  Spec rstack overflow:      Not affected
+  Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+  Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+  Spectre v2:                Mitigation; IBRS; IBPB conditional; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected
+  Srbds:                     Mitigation; Microcode
+  Tsa:                       Not affected
+  Tsx async abort:           Mitigation; TSX disabled
+  Vmscape:                   Mitigation; IBPB before exit to userspace
+mbc320@ai1060-7:~$ 
+mbc320@ai1060-7:~$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.3Gi        11Gi       4.4Mi       3.0Gi        14Gi
+Swap:          4.0Gi          0B       4.0Gi
+mbc320@ai1060-7:~$ swapon --show
+NAME      TYPE SIZE USED PRIO
+/swap.img file   4G   0B   -2
+mbc320@ai1060-7:~$ lsblk
+NAME   MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+sda      8:0    0 476.9G  0 disk 
+├─sda1   8:1    0     1G  0 part /boot/efi
+└─sda2   8:2    0 475.9G  0 part /
+mbc320@ai1060-7:~$ df -hT
+Filesystem     Type      Size  Used Avail Use% Mounted on
+tmpfs          tmpfs     1.6G  1.4M  1.6G   1% /run
+efivarfs       efivarfs  256K  139K  113K  56% /sys/firmware/efi/efivars
+/dev/sda2      ext4      468G   33G  412G   8% /
+tmpfs          tmpfs     7.8G     0  7.8G   0% /dev/shm
+tmpfs          tmpfs     5.0M     0  5.0M   0% /run/lock
+/dev/sda1      vfat      1.1G  6.2M  1.1G   1% /boot/efi
+tmpfs          tmpfs     1.6G   12K  1.6G   1% /run/user/1000
+mbc320@ai1060-7:~$ nvidia-smi
+Wed Nov 25 02:33:32 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce GTX 1060 3GB    Off |   00000000:01:00.0 Off |                  N/A |
+| 37%   33C    P0             29W /  120W |       0MiB /   3072MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+mbc320@ai1060-7:~$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp2s0           UP             192.168.0.147/24 fe80::1e1b:dff:fe78:be59/64 
+mbc320@ai1060-7:~$ ip route
+default via 192.168.0.1 dev enp2s0 proto static 
+192.168.0.0/24 dev enp2s0 proto kernel scope link src 192.168.0.147 
+mbc320@ai1060-7:~$ systemctl list-units --type=service --state=running --no-pager
+  UNIT                             LOAD   ACTIVE SUB     DESCRIPTION                                            
+  cron.service                     loaded active running Regular background program processing daemon
+  dbus.service                     loaded active running D-Bus System Message Bus
+  fwupd.service                    loaded active running Firmware update daemon
+  getty@tty1.service               loaded active running Getty on tty1
+  gpu-exporter.service             loaded active running NVIDIA GPU Prometheus Exporter
+  jupyterhub.service               loaded active running JupyterHub AI Education Server
+  ModemManager.service             loaded active running Modem Manager
+  multipathd.service               loaded active running Device-Mapper Multipath Device Controller
+  NetworkManager.service           loaded active running Network Manager
+  nvidia-persistenced.service      loaded active running NVIDIA Persistence Daemon
+  polkit.service                   loaded active running Authorization Manager
+  prometheus-node-exporter.service loaded active running Prometheus exporter for machine metrics
+  rsyslog.service                  loaded active running System Logging Service
+  smartmontools.service            loaded active running Self Monitoring and Reporting Technology (SMART) Daemon
+  ssh.service                      loaded active running OpenBSD Secure Shell server
+  systemd-journald.service         loaded active running Journal Service
+  systemd-logind.service           loaded active running User Login Management
+  systemd-networkd.service         loaded active running Network Configuration
+  systemd-resolved.service         loaded active running Network Name Resolution
+  systemd-timesyncd.service        loaded active running Network Time Synchronization
+  systemd-udevd.service            loaded active running Rule-based Manager for Device Events and Files
+  thermald.service                 loaded active running Thermal Daemon Service
+  udisks2.service                  loaded active running Disk Manager
+  unattended-upgrades.service      loaded active running Unattended Upgrades Shutdown
+  upower.service                   loaded active running Daemon for power management
+  user@1000.service                loaded active running User Manager for UID 1000
+  wpa_supplicant.service           loaded active running WPA supplicant
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+27 loaded units listed.
+mbc320@ai1060-7:~$ sudo ss -tulnp
+[sudo] password for mbc320: 
+Netid          State           Recv-Q          Send-Q                     Local Address:Port                      Peer Address:Port          Process                                                           
+udp            UNCONN          0               0                             127.0.0.54:53                             0.0.0.0:*              users:(("systemd-resolve",pid=619,fd=16))                        
+udp            UNCONN          0               0                          127.0.0.53%lo:53                             0.0.0.0:*              users:(("systemd-resolve",pid=619,fd=14))                        
+tcp            LISTEN          0               5                                0.0.0.0:9835                           0.0.0.0:*              users:(("python3",pid=1221,fd=3))                                
+tcp            LISTEN          0               128                            127.0.0.1:39463                          0.0.0.0:*              users:(("code-7debcd0e2a",pid=907876,fd=9))                      
+tcp            LISTEN          0               4096                             0.0.0.0:22                             0.0.0.0:*              users:(("sshd",pid=1354,fd=3),("systemd",pid=1,fd=174))          
+tcp            LISTEN          0               511                            127.0.0.1:8001                           0.0.0.0:*              users:(("node",pid=1318,fd=24))                                  
+tcp            LISTEN          0               4096                       127.0.0.53%lo:53                             0.0.0.0:*              users:(("systemd-resolve",pid=619,fd=15))                        
+tcp            LISTEN          0               128                            127.0.0.1:8081                           0.0.0.0:*              users:(("jupyterhub",pid=1255,fd=12))                            
+tcp            LISTEN          0               128                            127.0.0.1:41033                          0.0.0.0:*              users:(("code-7debcd0e2a",pid=907525,fd=11))                     
+tcp            LISTEN          0               511                              0.0.0.0:8000                           0.0.0.0:*              users:(("node",pid=1318,fd=23))                                  
+tcp            LISTEN          0               4096                          127.0.0.54:53                             0.0.0.0:*              users:(("systemd-resolve",pid=619,fd=17))                        
+tcp            LISTEN          0               4096                                [::]:22                                [::]:*              users:(("sshd",pid=1354,fd=4),("systemd",pid=1,fd=175))          
+tcp            LISTEN          0               4096                                   *:9100                                 *:*              users:(("prometheus-node",pid=718,fd=3))                         
+tcp            LISTEN          0               4096                                   *:9090                                 *:*              users:(("systemd",pid=1,fd=177))                                 
+mbc320@ai1060-7:~$ sudo ufw status verbose
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+8000/tcp                   ALLOW IN    Anywhere                  
+9090/tcp                   ALLOW IN    Anywhere                  
+9100/tcp                   ALLOW IN    Anywhere                  
+9835/tcp                   ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+8000/tcp (v6)              ALLOW IN    Anywhere (v6)             
+9090/tcp (v6)              ALLOW IN    Anywhere (v6)             
+9100/tcp (v6)              ALLOW IN    Anywhere (v6)             
+9835/tcp (v6)              ALLOW IN    Anywhere (v6)             
+
+mbc320@ai1060-7:~$ command -v docker containerd kubectl k3s kubeadm kubelet git
+/usr/bin/git
+mbc320@ai1060-7:~$ dpkg -l | grep -Ei 'docker|containerd|runc|kubernetes|kubelet|kubeadm|nvidia-container'
+ii  node-cli-truncate                                2.1.0-5                                          all          Truncate a string to a specific width in the terminal
+mbc320@ai1060-7:~$ 
+mbc320@ai1060-7:~$ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8000/hub/login
+200
+mbc320@ai1060-7:~$ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:9100/metrics
+200
+mbc320@ai1060-7:~$ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:9835/metrics
+200
+mbc320@ai1060-7:~$ stat -fc %T /sys/fs/cgroup
+cgroup2fs
+mbc320@ai1060-7:~$ cat /sys/fs/cgroup/cgroup.controllers
+cpuset cpu io memory hugetlb pids rdma misc
+mbc320@ai1060-7:~$ modinfo -F filename overlay
+/lib/modules/6.8.0-149-generic/kernel/fs/overlayfs/overlay.ko.zst
+mbc320@ai1060-7:~$ modinfo -F filename br_netfilter
+/lib/modules/6.8.0-149-generic/kernel/net/bridge/br_netfilter.ko.zst
+mbc320@ai1060-7:~$ modinfo -F filename vxlan
+/lib/modules/6.8.0-149-generic/kernel/drivers/net/vxlan/vxlan.ko.zst
+mbc320@ai1060-7:~$ sysctl net.ipv4.ip_forward
+net.ipv4.ip_forward = 0
+mbc320@ai1060-7:~$ sysctl net.bridge.bridge-nf-call-iptables
+sysctl: cannot stat /proc/sys/net/bridge/bridge-nf-call-iptables: No such file or directory
+mbc320@ai1060-7:~$ swapon --show
+NAME      TYPE SIZE USED PRIO
+/swap.img file   4G   0B   -2
+mbc320@ai1060-7:~$ cat /etc/fstab
+# /etc/fstab: static file system information.
+#
+# Use 'blkid' to print the universally unique identifier for a
+# device; this may be used with UUID= as a more robust way to name devices
+# that works even if disks are added and removed. See fstab(5).
+#
+# <file system> <mount point>   <type>  <options>       <dump>  <pass>
+# / was on /dev/sda2 during curtin installation
+/dev/disk/by-uuid/33c6d0e1-831f-4f00-b144-5d8ffc2fbedb / ext4 defaults 0 1
+# /boot/efi was on /dev/sda1 during curtin installation
+/dev/disk/by-uuid/75C5-234B /boot/efi vfat defaults 0 1
+/swap.img       none    swap    sw      0       0
+mbc320@ai1060-7:~$ curl -I --max-time 10 https://github.com
+HTTP/2 200 
+date: Wed, 25 Nov 2026 02:45:00 GMT
+content-type: text/html; charset=utf-8
+vary: X-PJAX, X-PJAX-Container, Turbo-Visit, Turbo-Frame, X-Requested-With, X-GitHub-Client-Version, Accept-Language, Sec-Fetch-Site,Accept-Encoding, Accept, X-Requested-With
+content-language: en-US
+etag: W/"12938e5681f8e0d6776f9b6a5b41bf91"
+cache-control: max-age=0, private, must-revalidate
+strict-transport-security: max-age=31536000; includeSubdomains; preload
+x-frame-options: deny
+x-content-type-options: nosniff
+x-xss-protection: 0
+referrer-policy: origin-when-cross-origin, strict-origin-when-cross-origin
+content-security-policy: default-src 'none'; base-uri 'self'; child-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/; connect-src 'self' uploads.github.com www.githubstatus.com collector.github.com raw.githubusercontent.com api.github.com github-cloud.s3.amazonaws.com github-production-repository-file-5c1aeb.s3.amazonaws.com github-production-upload-manifest-file-7fdce7.s3.amazonaws.com github-production-user-asset-6210df.s3.amazonaws.com *.rel.tunnels.api.visualstudio.com wss://*.rel.tunnels.api.visualstudio.com github.githubassets.com objects-origin.githubusercontent.com copilot-proxy.githubusercontent.com proxy.individual.githubcopilot.com proxy.business.githubcopilot.com proxy.enterprise.githubcopilot.com *.actions.githubusercontent.com wss://*.actions.githubusercontent.com productionresultssa0.blob.core.windows.net productionresultssa1.blob.core.windows.net productionresultssa2.blob.core.windows.net productionresultssa3.blob.core.windows.net productionresultssa4.blob.core.windows.net productionresultssa5.blob.core.windows.net productionresultssa6.blob.core.windows.net productionresultssa7.blob.core.windows.net productionresultssa8.blob.core.windows.net productionresultssa9.blob.core.windows.net productionresultssa10.blob.core.windows.net productionresultssa11.blob.core.windows.net productionresultssa12.blob.core.windows.net productionresultssa13.blob.core.windows.net productionresultssa14.blob.core.windows.net productionresultssa15.blob.core.windows.net productionresultssa16.blob.core.windows.net productionresultssa17.blob.core.windows.net productionresultssa18.blob.core.windows.net productionresultssa19.blob.core.windows.net productionresultssa30.blob.core.windows.net productionresultssa31.blob.core.windows.net productionresultssa32.blob.core.windows.net github-production-repository-image-32fea6.s3.amazonaws.com github-production-release-asset-2e65be.s3.amazonaws.com insights.github.com wss://alive.github.com wss://alive-staging.github.com api.githubcopilot.com api.individual.githubcopilot.com api.business.githubcopilot.com api.enterprise.githubcopilot.com wss://*.wps.githubcopilot.com wss://production-copilot-host.webpubsub.azure.com wss://production-copilot-host-centralus.webpubsub.azure.com wss://production-copilot-host-centralus-02.webpubsub.azure.com wss://production-copilot-host-westus.webpubsub.azure.com wss://production-copilot-host-westus3.webpubsub.azure.com wss://production-copilot-host-eastasia.webpubsub.azure.com wss://production-copilot-host-austriaeast.webpubsub.azure.com api.github.com/cmc_internal/api/ edge.fullstory.com rs.fullstory.com; font-src github.githubassets.com; form-action 'self' github.com gist.github.com copilot-workspace.githubnext.com objects-origin.githubusercontent.com; frame-ancestors 'none'; frame-src viewscreen.githubusercontent.com notebooks.githubusercontent.com www.youtube-nocookie.com; img-src 'self' data: blob: github.githubassets.com media.githubusercontent.com camo.githubusercontent.com identicons.github.com avatars.githubusercontent.com private-avatars.githubusercontent.com github-cloud.s3.amazonaws.com objects.githubusercontent.com release-assets.githubusercontent.com secured-user-images.githubusercontent.com user-images.githubusercontent.com private-user-images.githubusercontent.com opengraph.githubassets.com repository-images.githubusercontent.com marketplace-screenshots.githubusercontent.com copilotprodattachments.blob.core.windows.net/github-production-copilot-attachments/ github-production-user-asset-6210df.s3.amazonaws.com customer-stories-feed.github.com spotlights-feed.github.com explore-feed.github.com *.googleusercontent.com objects-origin.githubusercontent.com *.githubusercontent.com images.ctfassets.net/8aevphvgewt8/; manifest-src 'self'; media-src github.com user-images.githubusercontent.com secured-user-images.githubusercontent.com private-user-images.githubusercontent.com github-production-user-asset-6210df.s3.amazonaws.com gist.github.com github.githubassets.com assets.ctfassets.net/8aevphvgewt8/ videos.ctfassets.net/8aevphvgewt8/; script-src github.githubassets.com 'sha256-6nkh0w49y4npXaU0CPIq0z+XDtPnpaDFECgj6Y9vmx4='; style-src 'unsafe-inline' github.githubassets.com; upgrade-insecure-requests; worker-src github.githubassets.com github.com/assets-cdn/worker/ github.com/assets/ gist.github.com/assets-cdn/worker/
+server: github.com
+accept-ranges: bytes
+set-cookie: [마스킹]
+set-cookie: [마스킹]
+set-cookie: [마스킹]
+x-github-request-id: EC68:2AD409:1D230A:2EC995:6B064BB0
+x-github-edge-region: koreacentral
+
+mbc320@ai1060-7:~$ curl -I --max-time 10 https://api.github.com
+HTTP/2 200 
+date: Wed, 25 Nov 2026 02:45:01 GMT
+cache-control: public, max-age=60, s-maxage=60
+vary: Accept,Accept-Encoding, Accept, X-Requested-With
+x-github-api-version-selected: 2022-11-28
+access-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning
+access-control-allow-origin: *
+strict-transport-security: max-age=31536000; includeSubdomains; preload
+x-frame-options: deny
+x-content-type-options: nosniff
+x-xss-protection: 0
+mbc320@ai1060-7:~$ curl -sS -o /dev/null -w '%{http_code}\n' --max-time 10 https://ghcr.io/v2/
+401
+mbc320@ai1060-7:~$ curl -sS -o /dev/null -w '%{http_code}\n' --max-time 10 https://download.docker.com/linux/ubuntu/dists/noble/Release
+200
+mbc320@ai1060-7:~$ curl -sS -o /dev/null -w '%{http_code}\n' --max-time 10 https://registry-1.docker.io/v2/
+401

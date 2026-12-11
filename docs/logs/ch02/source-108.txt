@@ -1,0 +1,13 @@
+mbc320@ai1060-7:~$ sudo docker exec lab-none ip route
+mbc320@ai1060-7:~$ sudo docker exec lab-none ip route show table local
+local 127.0.0.0/8 dev lo scope host  src 127.0.0.1 
+local 127.0.0.1 dev lo scope host  src 127.0.0.1 
+broadcast 127.255.255.255 dev lo scope link  src 127.0.0.1 
+mbc320@ai1060-7:~$ sudo ss -lntup 'sport = :18080'
+Netid                State                Recv-Q                Send-Q                               Local Address:Port                                Peer Address:Port                Process                
+mbc320@ai1060-7:~$ sudo docker exec lab-host busybox httpd --help
+httpd: applet not found
+mbc320@ai1060-7:~$ sudo docker exec lab-none ping -c 1 -W 2 1.1.1.1
+PING 1.1.1.1 (1.1.1.1): 56 data bytes
+ping: sendto: Network unreachable
+mbc320@ai1060-7:~$

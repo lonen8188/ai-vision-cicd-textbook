@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "links": 29144,
+    "secret_hits": 0,
+    "blocks": 279,
+    "source_match": 269,
+    "source_unmatched": 10,
+    "figures": 15,
+    "figure_analysis": 15,
+    "yaml_ok": 14
+  },
+  "missing_relative_paths": [],
+  "scope": "Chapter 12 source comparison uses normalized whitespace substring matching; unmatched blocks require manual review. Link check covers all HTML. No server or browser execution."
+}

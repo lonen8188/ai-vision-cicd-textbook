@@ -1,0 +1,52 @@
+mbc320@ai1060-7:~$ systemctl list-units --type=service --state=running --no-pager
+  UNIT                             LOAD   ACTIVE SUB     DESCRIPTION                                            
+  cron.service                     loaded active running Regular background program processing daemon
+  dbus.service                     loaded active running D-Bus System Message Bus
+  fwupd.service                    loaded active running Firmware update daemon
+  getty@tty1.service               loaded active running Getty on tty1
+  gpu-exporter.service             loaded active running NVIDIA GPU Prometheus Exporter
+  jupyterhub.service               loaded active running JupyterHub AI Education Server
+  ModemManager.service             loaded active running Modem Manager
+  multipathd.service               loaded active running Device-Mapper Multipath Device Controller
+  NetworkManager.service           loaded active running Network Manager
+  nvidia-persistenced.service      loaded active running NVIDIA Persistence Daemon
+  polkit.service                   loaded active running Authorization Manager
+  prometheus-node-exporter.service loaded active running Prometheus exporter for machine metrics
+  rsyslog.service                  loaded active running System Logging Service
+  smartmontools.service            loaded active running Self Monitoring and Reporting Technology (SMART) Daemon
+  ssh.service                      loaded active running OpenBSD Secure Shell server
+  systemd-journald.service         loaded active running Journal Service
+  systemd-logind.service           loaded active running User Login Management
+  systemd-networkd.service         loaded active running Network Configuration
+  systemd-resolved.service         loaded active running Network Name Resolution
+  systemd-timesyncd.service        loaded active running Network Time Synchronization
+  systemd-udevd.service            loaded active running Rule-based Manager for Device Events and Files
+  thermald.service                 loaded active running Thermal Daemon Service
+  udisks2.service                  loaded active running Disk Manager
+  unattended-upgrades.service      loaded active running Unattended Upgrades Shutdown
+  upower.service                   loaded active running Daemon for power management
+  user@1000.service                loaded active running User Manager for UID 1000
+  wpa_supplicant.service           loaded active running WPA supplicant
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+27 loaded units listed.
+mbc320@ai1060-7:~$ sudo ss -tulnp
+[sudo] password for mbc320: 
+Netid          State           Recv-Q          Send-Q                     Local Address:Port                      Peer Address:Port          Process                                                           
+udp            UNCONN          0               0                             127.0.0.54:53                             0.0.0.0:*              users:(("systemd-resolve",pid=619,fd=16))                        
+udp            UNCONN          0               0                          127.0.0.53%lo:53                             0.0.0.0:*              users:(("systemd-resolve",pid=619,fd=14))                        
+tcp            LISTEN          0               5                                0.0.0.0:9835                           0.0.0.0:*              users:(("python3",pid=1221,fd=3))                                
+tcp            LISTEN          0               128                            127.0.0.1:39463                          0.0.0.0:*              users:(("code-7debcd0e2a",pid=907876,fd=9))                      
+tcp            LISTEN          0               4096                             0.0.0.0:22                             0.0.0.0:*              users:(("sshd",pid=1354,fd=3),("systemd",pid=1,fd=174))          
+tcp            LISTEN          0               511                            127.0.0.1:8001                           0.0.0.0:*              users:(("node",pid=1318,fd=24))                                  
+tcp            LISTEN          0               4096                       127.0.0.53%lo:53                             0.0.0.0:*              users:(("systemd-resolve",pid=619,fd=15))                        
+tcp            LISTEN          0               128                            127.0.0.1:8081                           0.0.0.0:*              users:(("jupyterhub",pid=1255,fd=12))                            
+tcp            LISTEN          0               128                            127.0.0.1:41033                          0.0.0.0:*              users:(("code-7debcd0e2a",pid=907525,fd=11))                     
+tcp            LISTEN          0               511                              0.0.0.0:8000                           0.0.0.0:*              users:(("node",pid=1318,fd=23))                                  
+tcp            LISTEN          0               4096                          127.0.0.54:53                             0.0.0.0:*              users:(("systemd-resolve",pid=619,fd=17))                        
+tcp            LISTEN          0               4096                                [::]:22                                [::]:*              users:(("sshd",pid=1354,fd=4),("systemd",pid=1,fd=175))          
+tcp            LISTEN          0               4096                                   *:9100                                 *:*              users:(("prometheus-node",pid=718,fd=3))                         
+tcp            LISTEN          0               4096                                   *:9090                                 *:*              users:(("systemd",pid=1,fd=177))

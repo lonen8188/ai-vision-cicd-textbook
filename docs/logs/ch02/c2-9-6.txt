@@ -1,0 +1,214 @@
+mbc320@ai1060-7:~$ sudo docker network inspect lab-internal --format='{{json .Containers}}'
+{"5236f9bd5dcbaf7a118457d980c71ce10366b065cd3ba8e75146497b6bb67e69":{"Name":"lab-backend","EndpointID":"b735bf2454bac9f1f06629e8514076f623a66374ca8dcff53242843f2523941e","MacAddress":"56:03:ac:bf:96:84","IPv4Address":"172.30.20.2/24","IPv6Address":""}}
+
+mbc320@ai1060-7:~$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp2s0           UP             192.168.0.147/24 fe80::1e1b:dff:fe78:be59/64 
+docker0          UP             172.17.0.1/16 fe80::b873:fff:fe84:bc7e/64 
+veth921794d@if2  UP             fe80::405f:15ff:fec6:15bd/64 
+br-53a18fd70bef  UP             172.30.10.1/24 fe80::5c00:66ff:fe0a:16c0/64 
+vethe346ec4@if2  UP             fe80::58b0:a1ff:fe96:8955/64 
+vethecef072@if2  UP             fe80::58d4:2fff:fe92:9f7/64 
+br-72a849726ca5  UP             172.30.20.1/24 fe80::fc69:d4ff:fe64:f1ab/64 
+veth0356acf@if2  UP             fe80::78c9:e8ff:febc:7787/64
+
+mbc320@ai1060-7:~$ ip route
+default via 192.168.0.1 dev enp2s0 proto static 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 
+172.30.10.0/24 dev br-53a18fd70bef proto kernel scope link src 172.30.10.1 
+172.30.20.0/24 dev br-72a849726ca5 proto kernel scope link src 172.30.20.1 
+192.168.0.0/24 dev enp2s0 proto kernel scope link src 192.168.0.147
+
+mbc320@ai1060-7:~$ sudo docker network rm lab-network
+Error response from daemon: error while removing network: network lab-network has active endpoints (name:"lab-web" id:"3baa87234899", name:"lab-client" id:"eff4013c8a8d")
+exit status 1
+
+mbc320@ai1060-7:~$ sudo docker inspect --format='{{.Name}} StopSignal={{.Config.StopSignal}}' lab-web lab-client lab-backend
+/lab-web StopSignal=SIGQUIT
+/lab-client StopSignal=
+/lab-backend StopSignal=SIGQUIT
+
+mbc320@ai1060-7:~$ sudo docker stop lab-web lab-client lab-backend
+lab-web
+lab-client
+lab-backend
+
+mbc320@ai1060-7:~$ sudo docker ps
+CONTAINER ID   IMAGE          COMMAND                  CREATED       STATUS       PORTS                        NAMES
+1e50133a805b   nginx:alpine   "/docker-entrypoint.…"   2 hours ago   Up 2 hours   192.168.0.147:8080->80/tcp   nginx-web
+
+mbc320@ai1060-7:~$ sudo docker ps -a
+CONTAINER ID   IMAGE           COMMAND                  CREATED          STATUS                       PORTS                        NAMES
+5236f9bd5dcb   nginx:alpine    "/docker-entrypoint.…"   47 minutes ago   Exited (0) 14 seconds ago                                 lab-backend
+05eb76920676   alpine:latest   "sleep infinity"         2 hours ago      Exited (137) 4 seconds ago                                lab-client
+cddbd5e98ebb   nginx:alpine    "/docker-entrypoint.…"   2 hours ago      Exited (0) 14 seconds ago                                 lab-web
+1e50133a805b   nginx:alpine    "/docker-entrypoint.…"   2 hours ago      Up 2 hours                   192.168.0.147:8080->80/tcp   nginx-web
+
+mbc320@ai1060-7:~$ sudo docker rm lab-web lab-client lab-backend
+lab-web
+lab-client
+lab-backend
+
+mbc320@ai1060-7:~$ sudo docker ps -a
+CONTAINER ID   IMAGE          COMMAND                  CREATED       STATUS       PORTS                        NAMES
+1e50133a805b   nginx:alpine   "/docker-entrypoint.…"   2 hours ago   Up 2 hours   192.168.0.147:8080->80/tcp   nginx-web
+
+mbc320@ai1060-7:~$ sudo docker images
+                                                                                                                                                                          i Info →   U  In Use
+IMAGE           ID             DISK USAGE   CONTENT SIZE   EXTRA
+alpine:latest   f59abe656b69         13MB         3.94MB        
+nginx:alpine    b50897d5c7b1        103MB         29.7MB    U
+
+mbc320@ai1060-7:~$ sudo docker images
+                                                                                                                                                                          i Info →   U  In Use
+IMAGE           ID             DISK USAGE   CONTENT SIZE   EXTRA
+alpine:latest   f59abe656b69         13MB         3.94MB        
+nginx:alpine    b50897d5c7b1        103MB         29.7MB    U
+
+mbc320@ai1060-7:~$ sudo docker network ls
+NETWORK ID     NAME           DRIVER    SCOPE
+59ca36cf10c7   bridge         bridge    local
+35ddc17f6766   host           host      local
+72a849726ca5   lab-internal   bridge    local
+53a18fd70bef   lab-network    bridge    local
+64ba092255fa   none           null      local
+
+mbc320@ai1060-7:~$ sudo docker network inspect lab-network --format='{{json .Containers}}'
+{}
+
+mbc320@ai1060-7:~$ sudo docker network inspect lab-internal --format='{{json .Containers}}'
+{}
+
+mbc320@ai1060-7:~$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp2s0           UP             192.168.0.147/24 fe80::1e1b:dff:fe78:be59/64 
+docker0          UP             172.17.0.1/16 fe80::b873:fff:fe84:bc7e/64 
+veth921794d@if2  UP             fe80::405f:15ff:fec6:15bd/64 
+br-53a18fd70bef  DOWN           172.30.10.1/24 fe80::5c00:66ff:fe0a:16c0/64 
+br-72a849726ca5  DOWN           172.30.20.1/24 fe80::fc69:d4ff:fe64:f1ab/64
+
+mbc320@ai1060-7:~$ ip route
+default via 192.168.0.1 dev enp2s0 proto static 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 
+172.30.10.0/24 dev br-53a18fd70bef proto kernel scope link src 172.30.10.1 linkdown 
+172.30.20.0/24 dev br-72a849726ca5 proto kernel scope link src 172.30.20.1 linkdown 
+192.168.0.0/24 dev enp2s0 proto kernel scope link src 192.168.0.147
+
+mbc320@ai1060-7:~$ sudo docker network rm lab-network lab-internal
+lab-network
+lab-internal
+
+mbc320@ai1060-7:~$ sudo docker network ls
+NETWORK ID     NAME      DRIVER    SCOPE
+59ca36cf10c7   bridge    bridge    local
+35ddc17f6766   host      host      local
+64ba092255fa   none      null      local
+
+mbc320@ai1060-7:~$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp2s0           UP             192.168.0.147/24 fe80::1e1b:dff:fe78:be59/64 
+docker0          UP             172.17.0.1/16 fe80::b873:fff:fe84:bc7e/64 
+veth921794d@if2  UP             fe80::405f:15ff:fec6:15bd/64 
+br-53a18fd70bef  DOWN           172.30.10.1/24 fe80::5c00:66ff:fe0a:16c0/64 
+br-72a849726ca5  DOWN           172.30.20.1/24 fe80::fc69:d4ff:fe64:f1ab/64
+
+mbc320@ai1060-7:~$ ip route
+default via 192.168.0.1 dev enp2s0 proto static 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 
+172.30.10.0/24 dev br-53a18fd70bef proto kernel scope link src 172.30.10.1 linkdown 
+172.30.20.0/24 dev br-72a849726ca5 proto kernel scope link src 172.30.20.1 linkdown 
+192.168.0.0/24 dev enp2s0 proto kernel scope link src 192.168.0.147
+
+mbc320@ai1060-7:~$ sudo docker network rm lab-network lab-internal
+lab-network
+lab-internal
+
+mbc320@ai1060-7:~$ sudo docker network ls
+NETWORK ID     NAME      DRIVER    SCOPE
+59ca36cf10c7   bridge    bridge    local
+35ddc17f6766   host      host      local
+64ba092255fa   none      null      local
+
+mbc320@ai1060-7:~$ ip -br addr
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp2s0           UP             192.168.0.147/24 fe80::1e1b:dff:fe78:be59/64 
+docker0          UP             172.17.0.1/16 fe80::b873:fff:fe84:bc7e/64 
+veth921794d@if2  UP             fe80::405f:15ff:fec6:15bd/64
+
+mbc320@ai1060-7:~$ ip route
+default via 192.168.0.1 dev enp2s0 proto static 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 
+192.168.0.0/24 dev enp2s0 proto kernel scope link src 192.168.0.147
+
+mbc320@ai1060-7:~$ bridge link
+12: veth921794d@enp2s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master docker0 state forwarding priority 32 cost 2
+
+mbc320@ai1060-7:~$ sudo docker network ls
+NETWORK ID     NAME      DRIVER    SCOPE
+59ca36cf10c7   bridge    bridge    local
+35ddc17f6766   host      host      local
+64ba092255fa   none      null      local
+
+mbc320@ai1060-7:~$ sudo docker network inspect bridge --format='{{json .Containers}}'
+{"1e50133a805b6830ffd865509f14f8af97151ce56756073dd0a41bdeab60e8d9":{"Name":"nginx-web","EndpointID":"23c8855b52b892f8ceaf09e155ca87a922d125ceb4f9b66fcd7e1138db30c92e","MacAddress":"5a:f8:25:16:96:f7","IPv4Address":"172.17.0.2/16","IPv6Address":""}}
+
+mbc320@ai1060-7:~$ sudo docker ps -a
+CONTAINER ID   IMAGE          COMMAND                  CREATED       STATUS       PORTS                        NAMES
+1e50133a805b   nginx:alpine   "/docker-entrypoint.…"   2 hours ago   Up 2 hours   192.168.0.147:8080->80/tcp   nginx-web
+
+mbc320@ai1060-7:~$ sudo ss -lntup
+Netid        State         Recv-Q         Send-Q                 Local Address:Port                  Peer Address:Port        Process                                                         
+udp          UNCONN        0              0                         127.0.0.54:53                         0.0.0.0:*            users:(("systemd-resolve",pid=619,fd=16))                      
+udp          UNCONN        0              0                      127.0.0.53%lo:53                         0.0.0.0:*            users:(("systemd-resolve",pid=619,fd=14))                      
+tcp          LISTEN        0              5                            0.0.0.0:9835                       0.0.0.0:*            users:(("python3",pid=1221,fd=3))                              
+tcp          LISTEN        0              128                        127.0.0.1:39463                      0.0.0.0:*            users:(("code-7debcd0e2a",pid=907876,fd=9))                    
+tcp          LISTEN        0              4096                         0.0.0.0:22                         0.0.0.0:*            users:(("sshd",pid=1354,fd=3),("systemd",pid=1,fd=106))        
+tcp          LISTEN        0              511                        127.0.0.1:8001                       0.0.0.0:*            users:(("node",pid=1318,fd=24))                                
+tcp          LISTEN        0              4096                   127.0.0.53%lo:53                         0.0.0.0:*            users:(("systemd-resolve",pid=619,fd=15))                      
+tcp          LISTEN        0              128                        127.0.0.1:8081                       0.0.0.0:*            users:(("jupyterhub",pid=1255,fd=12))                          
+tcp          LISTEN        0              128                        127.0.0.1:41033                      0.0.0.0:*            users:(("code-7debcd0e2a",pid=907525,fd=11))                   
+tcp          LISTEN        0              511                          0.0.0.0:8000                       0.0.0.0:*            users:(("node",pid=1318,fd=23))                                
+tcp          LISTEN        0              4096                   192.168.0.147:8080                       0.0.0.0:*            users:(("docker-proxy",pid=925232,fd=8))                       
+tcp          LISTEN        0              4096                      127.0.0.54:53                         0.0.0.0:*            users:(("systemd-resolve",pid=619,fd=17))                      
+tcp          LISTEN        0              4096                            [::]:22                            [::]:*            users:(("sshd",pid=1354,fd=4),("systemd",pid=1,fd=107))        
+tcp          LISTEN        0              4096                               *:9100                             *:*            users:(("prometheus-node",pid=718,fd=3))                       
+tcp          LISTEN        0              4096                               *:9090                             *:*            users:(("systemd",pid=1,fd=110))
+
+mbc320@ai1060-7:~$ curl -I --connect-timeout 3 http://192.168.0.147:8080
+HTTP/1.1 200 OK
+Server: nginx/1.31.10
+Date: Wed, 25 Nov 2026 06:18:09 GMT
+Content-Type: text/html
+Content-Length: 896
+Last-Modified: Thu, 19 Nov 2026 19:39:06 GMT
+Connection: keep-alive
+ETag: "6aff505a-380"
+Accept-Ranges: bytes
+
+mbc320@ai1060-7:~$ sudo iptables -L DOCKER-USER -n -v --line-numbers
+Chain DOCKER-USER (1 references)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        0     0 DROP       6    --  *      *      !192.168.0.0/24       0.0.0.0/0            ctorigdst 192.168.0.147 ctorigdstport 8080 ctdir ORIGINAL
+
+mbc320@ai1060-7:~$ sudo ufw status numbered
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    Anywhere                  
+[ 2] 8000/tcp                   ALLOW IN    Anywhere                  
+[ 3] 9090/tcp                   ALLOW IN    Anywhere                  
+[ 4] 9100/tcp                   ALLOW IN    Anywhere                  
+[ 5] 9835/tcp                   ALLOW IN    Anywhere                  
+[ 6] 22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+[ 7] 8000/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[ 8] 9090/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[ 9] 9100/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[10] 9835/tcp (v6)              ALLOW IN    Anywhere (v6)
+
+mbc320@ai1060-7:~$ systemctl is-enabled docker-lab-firewall.service
+enabled
+
+mbc320@ai1060-7:~$ 
+mbc320@ai1060-7:~$ systemctl is-active docker-lab-firewall.service
+active

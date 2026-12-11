@@ -1,0 +1,97 @@
+mbc320@ai1060-7:~$ sudo readlink /proc/1/ns/net
+net:[4026531840]
+mbc320@ai1060-7:~$ sudo docker run -d --name lab-host --network host alpine:latest sleep infinity
+86adff8169896451887701d9ce16db837a2cffe0c135382fb0ea655f20a09c17
+mbc320@ai1060-7:~$ sudo docker run -d --name lab-none --network none alpine:latest sleep infinity
+e90e5093c799354586ed13b40df9ccc55ee3313cb6050ea70b2b042318ab0904
+mbc320@ai1060-7:~$ sudo docker ps
+CONTAINER ID   IMAGE           COMMAND                  CREATED          STATUS          PORTS                        NAMES
+e90e5093c799   alpine:latest   "sleep infinity"         4 seconds ago    Up 3 seconds                                 lab-none
+86adff816989   alpine:latest   "sleep infinity"         8 seconds ago    Up 7 seconds                                 lab-host
+5236f9bd5dcb   nginx:alpine    "/docker-entrypoint.…"   16 minutes ago   Up 16 minutes   80/tcp                       lab-backend
+05eb76920676   alpine:latest   "sleep infinity"         58 minutes ago   Up 58 minutes                                lab-client
+cddbd5e98ebb   nginx:alpine    "/docker-entrypoint.…"   59 minutes ago   Up 59 minutes   80/tcp                       lab-web
+1e50133a805b   nginx:alpine    "/docker-entrypoint.…"   2 hours ago      Up 2 hours      192.168.0.147:8080->80/tcp   nginx-web
+mbc320@ai1060-7:~$ sudo readlink /proc/1/ns/net
+net:[4026531840]
+mbc320@ai1060-7:~$ sudo docker exec lab-client readlink /proc/1/ns/net
+net:[4026532528]
+mbc320@ai1060-7:~$ sudo docker exec lab-host readlink /proc/1/ns/net
+net:[4026531840]
+mbc320@ai1060-7:~$ sudo docker exec lab-none readlink /proc/1/ns/net
+net:[4026532665]
+mbc320@ai1060-7:~$ sudo docker exec lab-client ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+2: eth0@if15: <BROADCAST,MULTICAST,UP,LOWER_UP,M-DOWN> mtu 1500 qdisc noqueue state UP 
+    link/ether c2:2e:8d:d9:51:a9 brd ff:ff:ff:ff:ff:ff
+    inet 172.30.10.3/24 brd 172.30.10.255 scope global eth0
+       valid_lft forever preferred_lft forever
+mbc320@ai1060-7:~$ sudo docker exec lab-host ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host noprefixroute 
+       valid_lft forever preferred_lft forever
+2: enp2s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP qlen 1000
+    link/ether 1c:1b:0d:78:be:59 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.0.147/24 brd 192.168.0.255 scope global enp2s0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::1e1b:dff:fe78:be59/64 scope link 
+       valid_lft forever preferred_lft forever
+3: docker0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP 
+    link/ether ba:73:0f:84:bc:7e brd ff:ff:ff:ff:ff:ff
+    inet 172.17.0.1/16 brd 172.17.255.255 scope global docker0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::b873:fff:fe84:bc7e/64 scope link 
+       valid_lft forever preferred_lft forever
+12: veth921794d@enp2s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master docker0 state UP 
+    link/ether 42:5f:15:c6:15:bd brd ff:ff:ff:ff:ff:ff
+    inet6 fe80::405f:15ff:fec6:15bd/64 scope link 
+       valid_lft forever preferred_lft forever
+13: br-53a18fd70bef: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP 
+    link/ether 5e:00:66:0a:16:c0 brd ff:ff:ff:ff:ff:ff
+    inet 172.30.10.1/24 brd 172.30.10.255 scope global br-53a18fd70bef
+       valid_lft forever preferred_lft forever
+    inet6 fe80::5c00:66ff:fe0a:16c0/64 scope link 
+       valid_lft forever preferred_lft forever
+14: vethe346ec4@enp2s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-53a18fd70bef state UP 
+    link/ether 5a:b0:a1:96:89:55 brd ff:ff:ff:ff:ff:ff
+    inet6 fe80::58b0:a1ff:fe96:8955/64 scope link 
+       valid_lft forever preferred_lft forever
+15: vethecef072@enp2s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-53a18fd70bef state UP 
+    link/ether 5a:d4:2f:92:09:f7 brd ff:ff:ff:ff:ff:ff
+    inet6 fe80::58d4:2fff:fe92:9f7/64 scope link 
+       valid_lft forever preferred_lft forever
+18: br-72a849726ca5: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP 
+    link/ether fe:69:d4:64:f1:ab brd ff:ff:ff:ff:ff:ff
+    inet 172.30.20.1/24 brd 172.30.20.255 scope global br-72a849726ca5
+       valid_lft forever preferred_lft forever
+    inet6 fe80::fc69:d4ff:fe64:f1ab/64 scope link 
+       valid_lft forever preferred_lft forever
+19: veth0356acf@enp2s0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-72a849726ca5 state UP 
+    link/ether 7a:c9:e8:bc:77:87 brd ff:ff:ff:ff:ff:ff
+    inet6 fe80::78c9:e8ff:febc:7787/64 scope link 
+       valid_lft forever preferred_lft forever
+mbc320@ai1060-7:~$ sudo docker exec lab-none ip addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+    inet6 ::1/128 scope host 
+       valid_lft forever preferred_lft forever
+mbc320@ai1060-7:~$ sudo docker exec lab-client ip route
+default via 172.30.10.1 dev eth0 
+172.30.10.0/24 dev eth0 scope link  src 172.30.10.3 
+mbc320@ai1060-7:~$ sudo docker exec lab-host ip route
+default via 192.168.0.1 dev enp2s0 
+172.17.0.0/16 dev docker0 scope link  src 172.17.0.1 
+172.30.10.0/24 dev br-53a18fd70bef scope link  src 172.30.10.1 
+172.30.20.0/24 dev br-72a849726ca5 scope link  src 172.30.20.1 
+192.168.0.0/24 dev enp2s0 scope link  src 192.168.0.147 
+mbc320@ai1060-7:~$ sudo docker exec lab-none ip route
