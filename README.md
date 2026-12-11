@@ -24,7 +24,7 @@ Kubernetes, Jenkins 기반의 CI/CD 실무 교육 교재입니다.
 
 Chapter 01부터 Chapter 13까지 구성된 실습 중심 웹교재입니다.
 
-[웹교재 시작하기](docs/index.html)
+[웹교재 시작하기]([docs/index.html](https://lonen8188.github.io/ai-vision-cicd-textbook/index.html))
 
 웹교재는 HTML, CSS, JavaScript 기반으로 구성되어 있으며
 다운로드 후 웹 브라우저에서 학습할 수 있습니다.
